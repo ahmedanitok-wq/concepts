@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Trayful: every message in its tray (demo site)</title>
+<meta name="description" content="Demo site for a made-up company. Type a customer message and watch it get filed, marked urgent or not, and answered.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@800&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,600&display=swap">
+<style>
+:root{
+  --ink:#0b0b0b; --quiet:#4a4a4a; --paper:#fff; --tray:#ffb70f;
+  --display:"Supreme",Arial,sans-serif; --text:"Switzer",system-ui,sans-serif;
+  --gutter:clamp(20px,2.8vw,48px); --line:2px solid var(--ink); --strip:40px;
+  --row:38px; --name:clamp(56px,min(6.2vw,9.8svh),104px); --shut:.25; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--text);padding-bottom:calc(var(--strip) + env(safe-area-inset-bottom));overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+ul,ol{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,.name,.price{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.92}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+@media (hover:hover){.btn:hover{background:#3a3a3a}.sample:not([aria-pressed=true]):hover{background:#f1f1f1}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:.25em}}
+
+/* first screen */
+.hero{display:flex;flex-direction:column;min-height:calc(100svh - var(--strip))}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter)}
+.brand{font:800 30px/1 var(--display);letter-spacing:-.035em;text-decoration:none}
+nav{display:flex;align-items:center;gap:32px}
+nav a:not(.btn){text-decoration:none;padding:10px 0}
+.say{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:8px var(--gutter) clamp(20px,3.4vh,40px)}
+h1{font-size:clamp(50px,min(10.2vw,16.5svh),196px);letter-spacing:-.045em;line-height:.86;margin-left:-.05em}
+h1 span{display:block;white-space:nowrap}
+.say p{flex:0 1 18.5em;text-wrap:pretty}
+
+/* the tool: message on the left, rack of trays on the right */
+.tool{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);min-height:470px;border-top:var(--line);border-bottom:var(--line)}
+.write{display:flex;flex-direction:column;min-width:0}
+.box{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.box label,.clear{font-size:16px;line-height:24px;color:var(--quiet)}
+.box label{padding:16px var(--gutter) 0}
+.clear{position:absolute;right:8px;top:4px;padding:12px;text-decoration:underline;text-underline-offset:.2em}
+.msg{flex:1 1 0;overflow:auto;padding:10px var(--gutter) 20px;font-size:clamp(22px,2.3vw,38px);line-height:1.36;letter-spacing:-.01em;white-space:pre-wrap;overflow-wrap:anywhere;outline:0;cursor:text;-webkit-user-select:text;user-select:text}
+.msg.empty::before{content:attr(data-hint);color:#6b6b6b;pointer-events:none;float:left;height:0}
+.box:focus-within{box-shadow:inset 0 0 0 3px var(--ink)}
+::highlight(hit){background-color:#ffb70f;color:#0b0b0b}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--line)}
+.sample{min-height:52px;padding:6px 10px;text-align:center;font-weight:600;font-size:17px;line-height:1.2;outline-offset:-5px}
+.sample+.sample{border-left:var(--line)}
+.sample[aria-pressed=true]{background:var(--tray)}
+
+.rack{container-type:size;background:var(--tray);border-left:var(--line);overflow:clip}
+.tray{position:relative;height:calc(100cqh/7);overflow:clip;transition:height .42s var(--ease)}
+.tray+.tray{box-shadow:inset 0 2px var(--ink)}
+.rack.has .tray{height:var(--row)}
+.rack.has .tray.open{height:calc(100cqh - 6*var(--row))}
+.pick{position:absolute;inset:0 0 auto;height:100%;width:100%;outline-offset:-5px}
+.name{position:absolute;left:24px;top:50%;font-size:var(--name);line-height:1;white-space:nowrap;transform-origin:0 50%;transform:translateY(-50%) scale(var(--shut));letter-spacing:-.02em;transition:transform .42s var(--ease),top .42s var(--ease),letter-spacing .42s}
+.open .name{top:calc(12px + var(--name)/2);transform:translate(-.05em,-50%);letter-spacing:-.045em}
+@media (hover:hover){.tray:not(.open) .pick:hover .name{transform:translateY(-50%) translateX(8px) scale(var(--shut))}}
+.inside{position:absolute;left:24px;right:24px;top:calc(var(--name) + 16px);bottom:20px;display:flex;flex-direction:column;gap:12px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .12s}
+.open .inside{visibility:visible;opacity:1;transition:opacity .25s .16s}
+.where b{font-weight:600}
+.where{font-size:20px;line-height:1.3}
+@media (orientation:landscape) and (min-width:1000px){.inside{top:calc(var(--name) + 24px);bottom:16px} .where{position:absolute;right:0;bottom:calc(100% + 18px);text-align:right} .where b{display:block}}
+.sheet{flex:0 1 auto;min-height:0;overflow:auto;pointer-events:auto;background:#fff;padding:14px 18px 16px;transform:translateY(40px);transition:transform .5s var(--ease)}
+.open .sheet{transform:none;transition-delay:.08s}
+.sheet p{max-width:46em}
+.sheet small{display:block;font-size:15px;color:var(--quiet)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* rest of the page */
+section{padding:clamp(80px,13vh,150px) var(--gutter) 0}
+h2{font-size:clamp(44px,6.6vw,120px);max-width:11em;text-wrap:balance}
+h3{font-size:clamp(30px,3vw,48px);line-height:1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,72px);margin-top:clamp(40px,8vh,88px)}
+.steps p{margin-top:14px;max-width:23em;color:var(--quiet)}
+.who{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:end;padding-left:0}
+.who img{width:100%;height:100%;min-height:min(80vh,760px);object-fit:cover;object-position:0 0}
+.who h2{font-size:clamp(40px,4.6vw,84px)}
+.who li{margin-top:28px;color:var(--quiet)}
+.who li b{display:block;font-weight:600;font-size:20px;color:var(--ink)}
+.prices{margin-top:clamp(36px,7vh,72px);border-bottom:var(--line)}
+.prices li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:8px 32px;align-items:baseline;padding:22px 0 26px;border-top:var(--line)}
+.prices p{color:var(--quiet);max-width:26em}
+.price{font-size:clamp(44px,5.4vw,96px);font-variant-numeric:tabular-nums lining-nums;text-align:right}
+.price small{font:400 18px/1 var(--text);letter-spacing:0}
+.fine{margin-top:20px;color:var(--quiet)}
+.contact{margin-top:clamp(80px,13vh,150px);padding-block:clamp(56px,9vh,104px);background:var(--tray);border-top:var(--line)}
+.contact h2{font-size:clamp(50px,10.2vw,196px);letter-spacing:-.045em;line-height:.88;max-width:none;margin-left:-.05em}
+.contact div{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;margin-top:clamp(28px,5vh,56px)}
+.contact p{max-width:26em;text-wrap:balance}
+.contact .btn{min-height:60px;padding:0 32px;font-size:20px}
+footer{padding:28px var(--gutter) 36px;color:var(--quiet);font-size:16px;display:flex;flex-wrap:wrap;gap:6px 28px}
+footer a{padding:10px 0;margin:-10px 0}
+.strip{position:fixed;inset:auto 0 0;z-index:9;min-height:var(--strip);padding:9px var(--gutter) calc(9px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;font-size:15px;line-height:22px;text-align:center;text-wrap:balance}
+
+@media (max-width:1100px) and (orientation:portrait){
+  :root{--row:44px;--open:300px;--name:80px}
+  .say{display:block}
+  h1{font-size:clamp(42px,13.7vw,150px)}
+  .say p{margin-top:16px;max-width:32em}
+  .tool{display:block;flex:none}
+  .box{flex:none;height:196px}
+  .rack{border:0;border-top:var(--line);height:calc(6*var(--row) + var(--open))}
+  .who{grid-template-columns:1fr;padding-inline:0}
+  .who>div{padding:0 var(--gutter)}
+  .who img{min-height:0;height:auto;aspect-ratio:1.3}
+}
+@media (min-width:1000px) and (max-width:1250px) and (orientation:landscape){:root{--name:50px;--shut:.4}}
+@media (max-width:600px) and (orientation:portrait){
+  :root{--row:36px;--open:268px;--name:46px;--shut:.42}
+  body{font-size:17px}
+  header{padding-block:8px}
+  .brand{font-size:26px}
+  h1{font-size:13.3vw}
+  nav a:not(.btn){display:none}
+  .btn{min-height:44px;padding:0 16px}
+  .say{padding:10px var(--gutter) 18px}
+  .say p{margin-top:12px;line-height:1.4}
+  .box{height:170px}
+  .box label{padding-top:10px}
+  .clear{top:-2px}
+  .msg{font-size:20px;line-height:1.35;padding:4px var(--gutter) 10px}
+  .sample{min-height:46px;font-size:16px;padding:4px}
+  .name{left:20px}
+  .inside{left:20px;right:20px;top:calc(var(--name) + 14px);bottom:16px;gap:10px}
+  .where{font-size:17px}
+  .sheet{padding:10px 14px 12px;font-size:16px;line-height:1.42}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .prices li{grid-template-columns:1fr auto}
+  .prices p{grid-column:1;grid-row:2}
+  .price{grid-row:1/3;grid-column:2;align-self:center}
+  .price small{display:block;margin-top:6px;font-size:15px}
+  /* keyboard is up: only the open tray stays, right under the message. The margin keeps the page below still */
+  .tool:has(.msg:focus) .samples{display:none}
+  .tool:has(.msg:focus) .box{height:128px}
+  .tool:has(.msg:focus) .rack{margin-bottom:90px}
+  .tool:has(.msg:focus) .rack.has{--row:0px;background:#fff}
+  .tool:has(.msg:focus) .rack.has .tray.open{height:var(--open);background:var(--tray)}
+}
+@media (max-height:500px) and (orientation:landscape){
+  :root{--row:26px;--name:40px;--shut:.42;--strip:34px}
+  body{font-size:16px}
+  .strip{font-size:13px;line-height:18px;padding-block:8px}
+  header{padding-block:6px} .brand{font-size:24px} .btn{min-height:40px;padding:0 16px}
+  .say{padding-block:2px 12px}
+  h1{font-size:8.4vw}
+  .say p{flex-basis:17em;font-size:15px;line-height:1.35}
+  .tool{height:calc(100svh - var(--strip));min-height:340px;flex:none}
+  .box label{padding-top:8px} .clear{top:-4px}
+  .msg{font-size:18px;padding-block:2px 8px}
+  .sample{min-height:44px;font-size:15px;padding:4px}
+  .name{left:16px}
+  .inside{left:16px;right:16px;top:calc(var(--name) + 10px);bottom:8px;gap:6px}
+  .open .name{top:calc(6px + var(--name)/2)}
+  .where{font-size:16px}
+  .sheet{padding:6px 12px 8px;font-size:15px;line-height:1.35}
+  .sheet small{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+<div class="hero" id="top">
+  <header>
+    <a class="brand" href="#top">Trayful</a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="btn" href="#contact">Write to us</a></nav>
+  </header>
+  <div class="say">
+    <h1><span>Every message</span> <span>in its tray</span></h1>
+    <p>Trayful reads what customers send you, files it and drafts the first reply. Type a message and watch. Nothing you type leaves this page.</p>
+  </div>
+  <div class="tool" id="tool">
+    <div class="write">
+      <div class="box">
+        <label id="msg-label">A customer writes</label>
+        <button class="clear" id="clear" type="button" hidden>Clear</button>
+        <div class="msg empty" id="msg" role="textbox" aria-multiline="true" aria-labelledby="msg-label" tabindex="0" spellcheck="false" data-hint="Type what a customer might send you"></div>
+      </div>
+      <div class="samples" role="group" aria-label="Sample messages" id="samples">
+        <button class="sample" type="button" data-tray="0" aria-pressed="false">Charged twice</button>
+        <button class="sample" type="button" data-tray="1" aria-pressed="false">Late package</button>
+        <button class="sample" type="button" data-tray="4" aria-pressed="false">Broken button</button>
+      </div>
+    </div>
+    <ol class="rack" id="rack" aria-label="Trays"></ol>
+    <p class="vh" id="live" role="status"></p>
+  </div>
+</div>
+
+<section id="how">
+  <h2>Sorted before you sit down</h2>
+  <ol class="steps">
+    <li><h3>It reads</h3><p>Email, chat and your contact form, as each message lands. It marks the words it went on, so you can see why.</p></li>
+    <li><h3>It files</h3><p>One tray, one team, and whether it can wait. You write the rules in plain words and change them when you like.</p></li>
+    <li><h3>It drafts</h3><p>A first reply with the name and order number already in it. Nothing goes out until a person presses send.</p></li>
+  </ol>
+</section>
+
+<section class="who">
+  <img src="img/trays.webp" srcset="img/trays-small.webp 900w, img/trays.webp 1800w" sizes="(orientation:portrait) 100vw, 58vw" width="1800" height="1286" loading="lazy" alt="A wall of yellow metal mailboxes, each with its own number">
+  <div>
+    <h2>One inbox, too many topics</h2>
+    <ul>
+      <li><b>Online shops</b>Packages, returns and refunds, all sent to the same address.</li>
+      <li><b>Software teams</b>Real faults buried under password resets.</li>
+      <li><b>Clinics, gyms and studios</b>Cancellations, payments and “are you open on Sunday?”</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pay by the inbox</h2>
+  <ul class="prices">
+    <li><h3>One inbox</h3><p>For one or two people who answer everything.</p><div class="price">$19 <small>a month</small></div></li>
+    <li><h3>Five inboxes</h3><p>For a support team that wants its own trays, rules and reply drafts.</p><div class="price">$59 <small>a month</small></div></li>
+    <li><h3>Six or more</h3><p>For several brands or countries. We set it up with you.</p><div class="price">Ask us</div></li>
+  </ul>
+  <p class="fine">These prices are examples. Trayful is made up, so there is nothing to buy.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Show us your messiest inbox</h2>
+  <div>
+    <button class="btn" id="write" type="button">Write to us</button>
+    <p id="said" role="status">Tell us what lands in it and we will set up the first trays with you.</p>
+  </div>
+</section>
+</main>
+
+<footer><span>Trayful is an invented company.</span><a href="credits.html">Picture and font credits</a></footer>
+<aside class="strip" aria-label="Notice">Demo site for a made-up company, made as a portfolio piece.</aside>
+
+<script id="sorter">
+/* The whole sorter: plain keyword rules, no server. sort(text) always returns a tray, or null for an empty box.
+   Each rule: tray, weight, words, reply, heat (adds to urgency). Checked by _test.js. */
+const TRAYS = [
+  ['Payments', 'the billing team', 'Hi, I was charged twice for order 20391, $84 each time. Can you refund one of them today please? Dana'],
+  ['Deliveries', 'the shipping team', 'Where is my package? It was meant to come on Friday and the tracking hasn’t moved since.'],
+  ['Returns', 'the returns team', 'The jacket is lovely but it’s too small. Can I send it back? Order 11872. Sam'],
+  ['Sign-in', 'the accounts team', 'I got a new phone and now I can’t log in. The code never arrives.'],
+  ['Faults', 'the technical team', 'The export button stopped working after the update. No rush, I can do it by hand for now.'],
+  ['Cancellations', 'the care team', 'Please cancel my plan at the end of the month. It’s good, I just don’t use it enough. Priya'],
+  ['Everything else', 'a person, to read', 'Are you open on Sunday? I’d like to bring my mom in.']
+];
+const ELSE = 6;
+const RULES = [
+  [0, 5, "(?:charged|billed|paid|debited|charging) (?:\\w+ ){0,3}?(?:twice|two times|double)|double[- ]?charged?|charged? double|(?:two|2|duplicate|double) (?:charges?|payments?)|(?:taken|took) (?:\\w+ ){0,3}?twice", d => `Sorry about that. You should only have been charged once${d.on}. We are checking both payments and will send the extra ${d.amount || 'one'} back to your card.`, 1],
+  [0, 5, "overcharged|wrong (?:amount|price|total)|charged (?:me )?too much|(?:don'?t|do not|didn'?t) recogni[sz]e (?:this|the|a) (?:charge|payment)", d => `Thanks for spotting this. We are checking the ${d.amount || 'amount'}${d.on} against your bill and will fix anything that is off.`],
+  [0, 5, "(?:card|payment|paypal) (?:\\w+ ){0,3}?(?:declined|rejected|failing|failed|fails|refused|not going through)|can'?t pay|(?:won'?t|not) (?:take|accept) my card", () => `Sorry the payment did not go through. Could you try once more, and tell us which kind of card it is if it fails again? We are checking it from our side too.`],
+  [0, 5, "(?:discount|promo|voucher|coupon) codes?|gift cards?", d => `Sorry the code is giving you trouble. Send it to us and we will check it and take the discount off${d.on || ' your order'} ourselves.`],
+  [0, 4, "invoices?|receipts?|vat", d => `Of course. We are getting that paperwork ready${d.for} and will send it to this address. Tell us if it needs a company name on it.`],
+  [0, 3, "refund(?:ed|s|ing)?|money back|reimburse\\w*", d => `Thanks for writing. We are looking at your refund${d.for} now and will tell you what happens next, and when to expect ${d.amount || 'the money'}.`],
+  [0, 2, "charge[ds]?|bill(?:ed|s|ing)?|pay(?:ments?|ing)?|paid|credit card|debit card|bank", d => `Thanks for writing. We are looking at your payment${d.for} and will come back to you with a clear answer.`],
+
+  [1, 6, "(?:do|can|could|will|would) you (?:guys )?(?:deliver|ship|post)|(?:deliver|ship|shipping|delivery) to|how long (?:does|is|will|do) (?:\\w+ )?(?:delivery|shipping|postage)", () => `Thanks for asking. Tell us the town and country it is going to, and we will tell you the cost and how long it takes.`, -1],
+  [1, 6, "(?:says|marked|shows|showing)(?: as| it was| it's)? delivered|left (?:it )?(?:\\w+ )?with (?:a |the |my )?neighbou?r", d => `Sorry, that is frustrating. We are asking the carrier where they left your package${d.for}. If it does not turn up, we will send another.`],
+  [1, 5, "(?:change|update|wrong|correct) (?:\\w+ ){0,3}?address", d => `No problem. Send us the right address and we will change it${d.on}, as long as the package has not left yet.`],
+  [1, 5, "where(?:'?s| is| are) (?:my|our|the) (?:\\w+ )?(?:parcel|package|order|delivery|stuff|items?|box|things?)|(?:hasn'?t|has not|haven'?t|not|never|didn'?t|did not|nothing has) (?:yet |even )?(?:arrived?|come|came|turned up|been delivered|shown up|showed up|shipped|rec(?:ei|ie)ved?)(?: yet)?", d => `Sorry for the wait. We are asking the carrier where your package${d.for} is, and will write back with a delivery day.`],
+  [1, 3, "parcels?|packages?|deliver(?:y|ies|ed|ing)?|tracking(?: number)?|couriers?|shipping|shipped|shipment|dispatch(?:ed)?|postage", d => `Thanks for writing. We are checking the delivery${d.for} and will tell you exactly where it is.`],
+  [1, 1, "my order|late|delay(?:ed|s)?|waiting", d => `Thanks for your patience. We are checking what has happened${d.order ? d.for : ' to your order'} and will write back with a date.`],
+
+  [2, 6, "(?:arrived|came|turned up|delivered|it's|was|is|were|are)(?: \\w+)? (?:damaged|smashed|cracked|torn|ripped|dented|shattered)|(?:arrived|came|turned up) (?:\\w+ )?broken", d => `Sorry it reached you like that. Please send us a photo and we will send a new one${d.for}. There is no need to send the damaged one back first.`],
+  [2, 6, "wrong (?:size|colou?r|item|one|product|thing|order)|(?:doesn'?t|does not|didn'?t|don'?t|won'?t) fit|too (?:small|big|large|tight|loose|long|short)|missing (?:an? |the |one |some )?(?:parts?|pieces?|items?)", d => `Sorry it was not right. We are sending you a return label${d.for}. If you would like a different one instead, tell us which and we will put it aside.`],
+  [2, 5, "return(?:s|ing|ed)?(?! (?:an? )?(?:error|blank|\\d))|exchang(?:e|ed|ing)|(?:send|sent|sending|ship) (?:it|this|them|these|one) back|swap", d => `No problem. We are sending you a return label${d.for}. Once the package is back with us, we will swap it or refund it, whichever you prefer.`],
+
+  [3, 8, "hacked|(?:someone|somebody) (?:\\w+ ){0,4}?(?:my|our) account|(?:account|password) (?:\\w+ ){0,2}?stolen|unauthori[sz]ed", () => `Thank you for telling us. We are locking your account now so nobody else can use it. We will then help you set a new password.`, 2],
+  [3, 5, "log(?:ged|ging)?[- ]?(?:in|on)(?:to)?|sign(?:ed|ing)?[- ]?in(?:to)?|locked out|(?:forgot|forgotten|reset|lost|wrong) (?:\\w+ )?pass ?word", () => `Sorry you are locked out. We are sending a new sign-in link to this address. If it does not arrive, check your junk folder, then tell us.`],
+  [3, 3, "pass ?words?|pass ?codes?|(?:security |login |verification |reset |sms )?code|two[- ]factor|2fa|verif(?:y|ication)|username|access", () => `Thanks for writing. We are checking your sign-in details and will send you a fresh link to this address.`],
+  [3, 1, "(?:my|our) account", () => `Thanks for writing. We are looking at your account now. Could you tell us what you were trying to do?`],
+
+  [4, 12, "smok(?:e|ing)|(?:caught|on|catch) fire|sparks?|sparking|burning|smell(?:s|ed)? (?:\\w+ )?burn\\w*|electric(?:al)? shock|overheat\\w*|explod\\w*", () => `Please switch it off, unplug it if that is safe, and do not use it again. Someone on our team is picking this up first and will write to you about a replacement.`, 4],
+  [4, 5, "crash(?:es|ed|ing)?|(?:stopped|stops|not|isn'?t|doesn'?t|does not|won'?t|will not|quit|can'?t|cannot) (?:even )?(?:work(?:ing|s)?|load(?:ing|s)?|open(?:ing)?|sav(?:e|ing)|start(?:ing)?|sync(?:ing)?|turn on|switch on|charg(?:e|ing)|connect(?:ing)?|print(?:ing)?|upload|download|export)|fr(?:ee|o)z(?:e|es|en|ing)|bugs?|glitch(?:es|y)?|blank (?:page|screen)", () => `Sorry about this. Our technical team has your message and is trying to make the same thing happen here. Which phone, computer or model are you using?`],
+  [4, 3, "errors?(?: message| code)?|brok(?:e|en)|faulty?|outage|(?:is|are|site|app|website|went) down|really slow|so slow|malfunction\\w*", () => `Sorry something is not working. Could you tell us what you did just before it went wrong? A photo of it helps if you have one.`],
+
+  [5, 7, "cancel(?:l?ed|l?ing|l?ation)? (?:my |the |this |our )?(?:orders?|purchase)", d => `No problem. We are stopping ${d.order ? 'order ' + d.order : 'your order'} now. If it has already left, we will send you a return label instead.`],
+  [5, 6, "cancel(?:l?ed|l?ing|l?ations?|s)?|unsubscribe|(?:close|delete|remove) (?:my |our |the )?(?:account|profile|data|membership)|(?:stop|end|quit) (?:my |our |the )?(?:subscription|membership|contract|plan)|downgrade", () => `That is no problem. We will stop it so you are not charged again, and write to confirm the end date. If something went wrong, we would like to hear it.`],
+
+  [6, 50, "suicid\\w*|kill(?:ing)? myself|hurt(?:ing)? myself|self[- ]harm\\w*|want to die|end my life", () => `We are so sorry you are going through this. A person should read this now, not a rule. If you are in danger, please call your local emergency number straight away.`, 9],
+  [6, 4, "how much (?:is|does|do|are|would|for)|pric(?:es|ing|e list)|quotes?|discounts?|bulk|(?:buy|order) \\d{2,3}|wholesale|free trial|book a demo", () => `Thanks for asking. Tell us roughly how many you need and when, and we will send you a clear price.`, -1],
+  [6, 4, "(?:are|is) (?:you|the shop|it) open|open(?:ing)? (?:hours|times?|on)|what time|when do you (?:open|close)|phone number|parking|do you (?:have|sell|stock|offer|do)|book(?:ing)?|appointment", () => `Thanks for asking. One of us is checking and will write back with a proper answer, not a link.`, -1],
+  [6, 4, "jobs?|hiring|vacanc(?:y|ies)|my cv|my resume|work for you", () => `Thank you for thinking of us. We have passed your message to the person who does the hiring.`, -1],
+  [6, 2, "terrible|awful|worst|useless|disgusting|appalling|(?:bull)?shit\\w*|fuck\\w*|crap|rubbish|hate|ridiculous|scam\\w*|rip[- ]?off|never again|unacceptable|disappoint\\w*", () => `We are sorry. That is not how this should have gone. Tell us what happened in your own words, and one person will stay with it until it is fixed.`, 1]
+];
+const THANKS = "thank(?:s| you) (?:so much|for (?:the (?!refund)|all|being|everything))|love (?:it|this|the|your|my)|lovely|amazing|brilliant|excellent|great (?:service|job|work|product|stuff)|well done|fantastic|perfect|made my day";
+const HOT = [
+  [2, "urgent(?:ly)?|asap|as soon as possible|immediately|right now|right away|emergency|lawyers?|solicitors?|sue|legal action|chargeback|trading standards"],
+  [1, "today|tonight|this (?:morning|afternoon|evening)|(?:second|third|fourth|fifth|2nd|3rd|4th) time|still (?:waiting|no|nothing|not)|for weeks|weeks ago|for days|(?:no one|nobody) (?:replies|answers|has)"]
+];
+const CALM = "no (?:rush|hurry|worries)|not urgent|(?:isn't|not) an emergency|when(?:ever)? you (?:get|have) (?:a )?(?:chance|moment|minute|time)|just (?:wondering|curious)|take your time|for now";
+const PLAIN = /\b(?:the|a|an|i|i'm|you|is|are|my|to|it|and|what|how|can|do|we|please|help|need|want|was|have|not|this|that|your|for|with)\b/i;
+const HELLO = /^\W*(?:hi|hello|hey|good (?:morning|afternoon|evening)|yo|hiya)(?: there| team| all)?\W*$/i;
+const NOT_NAMES = /^(?:Please|Thanks?|Cheers|Regards|Help|Urgent|Hello|Asap|Now|Today|Tomorrow|Sincerely|Best|Yes|No|Ok|Okay|Why|What|Sorry|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Again|Anyone|Love|Ridiculous|Unacceptable)$/;
+
+const find = (words, text) => [...text.matchAll(new RegExp(`\\b(?:${words})(?!\\w)`, 'gi'))].map(m => [m.index, m.index + m[0].length]);
+
+function details(t) {
+  const order = (t.match(/\b(?:order|ref|reference|booking|invoice)(?: number| no\.?| id)?\s*[#:]?\s*([a-z]{0,3}-?\d[\w-]{2,14})/i) || t.match(/#([a-z]{0,3}-?\d[\w-]{2,14})/i) || [])[1] || '';
+  const amount = (t.match(/[$£€]\s?\d+(?:,\d{3})*(?:\.\d\d)?(?!\d)/) || [''])[0];
+  let name = (t.match(/\bmy name(?: is|'s) ([A-Z][a-z]{1,14})\b/) || t.match(/\S\s+\S[\s\S]*(?:[.!?,]\s+|\n\s*|\b(?:[Tt]hanks|[Cc]heers|[Rr]egards)\s+)([A-Z][a-z]{1,14})[.!]?\s*$/) || [])[1] || '';
+  if (NOT_NAMES.test(name)) name = '';
+  return { order, amount, name, on: order && ` on order ${order}`, for: order && ` for order ${order}` };
+}
+
+function sort(raw) {
+  const t = String(raw).slice(0, 4000).replace(/[‘’`´]/g, "'");   /* same length, so the marks line up */
+  if (!/\S/.test(t)) return null;
+  const d = details(t), hits = [], score = TRAYS.map(() => 0);
+  for (const rule of RULES) {
+    const at = find(rule[2], t);
+    if (at.length) { hits.push({ rule, at }); score[rule[0]] += rule[1] * Math.min(at.length, 2); }
+  }
+  const calm = find(CALM, t);
+  let rest = t;                                                    /* "not urgent" must not count as "urgent" */
+  for (const [a, b] of calm) rest = rest.slice(0, a) + ' '.repeat(b - a) + rest.slice(b);
+  const hot = HOT.map(([n, words]) => ({ n, at: find(words, rest) })).filter(h => h.at.length);
+  const letters = t.replace(/[^a-z]/gi, ''), shouting = /!!/.test(t) || (letters.length > 14 && letters === letters.toUpperCase());
+  let heat = hot.reduce((n, h) => n + h.n, 0) + (shouting ? 1 : 0) - (calm.length ? 3 : 0);
+
+  const praise = find(THANKS, t);
+  let tray = ELSE, say, marks = [], sure = true;
+  if (praise.length && !hits.some(h => h.rule[1] > 3 || (h.rule[0] === ELSE && h.rule[4] > 0))) {
+    marks = praise; heat -= 1;
+    say = `Thank you, that is good to hear. We will pass it on to the people who did the work.`;
+  } else if (hits.length) {
+    tray = score.indexOf(Math.max(...score));
+    const mine = hits.filter(h => h.rule[0] === tray), lead = mine.reduce((a, b) => b.rule[1] > a.rule[1] ? b : a).rule;
+    marks = mine.flatMap(h => h.at); say = lead[3](d);
+    heat += lead[4] || 0;
+    if (lead[4] > 3) heat = 9;                                     /* safety beats "no rush" */
+  } else if (HELLO.test(t)) {
+    sure = false; say = `Thanks for getting in touch. What can we help you with?`; heat -= 1;
+  } else if (PLAIN.test(t)) {
+    sure = false;
+    say = `Thanks for writing. A person is reading your message and will answer it properly. If it is about an order, the number helps us find it.`;
+  } else {
+    sure = false; heat -= 1;
+    say = `Thanks for writing. We want to get this right and could not quite follow it. Could you tell us in a sentence or two what you need?`;
+  }
+  return { tray, sure, name: TRAYS[tray][0], team: TRAYS[tray][1], urgency: heat >= 2 ? 'Urgent' : heat < 0 ? 'Can wait' : 'Soon',
+    reply: `${d.name ? `Hi ${d.name},` : 'Hello,'} ${say[0].toLowerCase()}${say.slice(1)}`.replace(/, i /, ', I '), marks: [...marks, ...hot.flatMap(h => h.at), ...calm] };
+}
+</script>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id), msg = $('msg'), rack = $('rack'), tool = $('tool'), samples = [...$('samples').children];
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let demo = true, demoText = true, timers = [], openTray = -1, slow, speak;
+
+  rack.innerHTML = TRAYS.map((t, i) => `<li class="tray"><button class="pick" type="button" data-tray="${i}" aria-label="${t[0]}: show an example"><span class="name" aria-hidden="true">${t[0]}</span></button><div class="inside"><p class="where"><b></b> <span></span></p><div class="sheet"><small>Draft reply</small><p></p></div></div></li>`).join('');
+  const trays = [...rack.children];
+  try { msg.contentEditable = 'plaintext-only'; } catch { msg.contentEditable = 'true'; }
+
+  /* text nodes and line breaks as one string, so marks can be placed back on the right letters */
+  function read() {
+    const bits = []; let text = '';
+    const walk = document.createTreeWalker(msg, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    for (let n; (n = walk.nextNode());) {
+      if (n.nodeType === 3) { bits.push([text.length, n]); text += n.data; }
+      else if (n.tagName === 'BR' || (n.tagName === 'DIV' && text)) text += '\n';
+    }
+    return { text, bits };
+  }
+  function mark(marks, bits) {
+    if (!window.Highlight || !CSS.highlights) return;
+    const ranges = marks.map(([a, b]) => {
+      const at = i => { let hit = bits[0]; for (const x of bits) if (x[0] <= i) hit = x; return [hit[1], Math.min(i - hit[0], hit[1].length)]; };
+      const r = new Range(), [n1, o1] = at(a), [n2, o2] = at(b - 1);
+      r.setStart(n1, o1); r.setEnd(n2, Math.min(o2 + 1, n2.length)); return r;
+    });
+    CSS.highlights.set('hit', new Highlight(...ranges));
+  }
+  function show(r) {
+    const i = r ? r.tray : -1;
+    if (r) {
+      const t = trays[i];
+      t.querySelector('b').textContent = r.urgency + '.';
+      t.querySelector('span:not(.name)').textContent = 'Goes to ' + r.team + '.';
+      t.querySelector('.sheet p').textContent = r.reply;
+    }
+    if (i !== openTray) { trays.forEach((t, n) => t.classList.toggle('open', n === i)); rack.classList.toggle('has', i >= 0); openTray = i; }
+    clearTimeout(speak);
+    if (!demo) speak = setTimeout(() => { $('live').textContent = r ? `${r.name}. ${r.urgency}. Goes to ${r.team}. Draft reply: ${r.reply}` : 'No message yet.'; }, 900);
+  }
+  function update() {
+    const { text, bits } = read(), r = sort(text), empty = text.replace(/\n/g, '') === '';
+    msg.classList.toggle('empty', empty); $('clear').hidden = empty;
+    samples.forEach(s => s.setAttribute('aria-pressed', TRAYS[s.dataset.tray][2].startsWith(text) && text.length > 3));
+    mark(r ? r.marks : [], bits); clearTimeout(slow);
+    /* a half-typed word is not "everything else": wait for a pause before saying so */
+    if (!r || r.sure) show(r); else slow = setTimeout(show, 650, r);
+  }
+  function put(text) { msg.textContent = text; msg.scrollTop = 0; update(); }
+
+  /* on load three samples type themselves, once; any touch of the tool ends it */
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  function type(list) {
+    const text = TRAYS[list[0]][2]; let n = 0;
+    (function next() {
+      msg.textContent = text.slice(0, n += 1); update();
+      if (n < text.length) later(next, 26);
+      else if (list.length > 1) later(() => type(list.slice(1)), 4200);
+    })();
+  }
+  function stop() { demo = false; timers.forEach(clearTimeout); timers = []; }
+  function pick(e) {
+    const b = e.target.closest('[data-tray]'); if (!b) return;
+    stop(); demoText = false; put(TRAYS[b.dataset.tray][2]);
+  }
+
+  tool.addEventListener('pointerdown', stop);
+  $('samples').addEventListener('click', pick); rack.addEventListener('click', pick);
+  msg.addEventListener('focus', () => {
+    stop();
+    if (demoText) { demoText = false; put(''); }
+    /* phone: bring the box to the top so the keyboard covers neither it nor the open tray */
+    if (matchMedia('(max-width:600px),(max-height:500px)').matches) [60, 450].forEach(ms => setTimeout(() => document.activeElement === msg && tool.scrollIntoView({ block: 'start', behavior: 'instant' }), ms));
+  });
+  msg.addEventListener('input', update);
+  msg.addEventListener('paste', e => {                             /* plain words only, in every browser */
+    const text = e.clipboardData && e.clipboardData.getData('text/plain'); e.preventDefault();
+    if (text) document.execCommand('insertText', false, text.slice(0, 4000));
+  });
+  msg.addEventListener('drop', e => e.preventDefault());
+  $('clear').addEventListener('click', () => { stop(); demoText = false; put(''); msg.focus(); });
+  $('write').addEventListener('click', () => { $('said').textContent = 'This is a demo, so the button stops here. On a real site it would open a message to the team.'; });
+
+  if (still) put(TRAYS[0][2]); else type([0, 1, 4]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sepal, breathwork in Port Ansel (demo site)</title>
+<meta name="description" content="Demo site for a made-up breathwork studio. Press and hold to breathe in, let go to breathe out.">
+<meta name="theme-color" content="#0b100f">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@300,400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=synonym@400,500&display=swap">
+<link rel="preload" as="image" href="img/open/04.webp">
+<style>
+:root{
+  --night:#0b100f; --paper:#eef0ea; --ink:#17211d; --quiet:#55615a; --line:#cdd3c8; --seed:#f3f5ee; --leaf:#d3e2b0; --stem:#456325;
+  --display:"Gambetta",Georgia,serif; --text:"Synonym",system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,80px); --strip:40px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--night)}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--text);padding-bottom:calc(var(--strip) + env(safe-area-inset-bottom));overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+p,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(42px,5vw,76px);text-wrap:balance}
+.btn{display:inline-block;font:500 17px/1 var(--text);padding:16px 22px;border:0;border-radius:6px;background:var(--leaf);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s}
+@media (hover:hover){.btn:hover{background:#e4efc9}}
+
+/* first screen: a real meadow, a real seed head, two words */
+.hero{--o:0;position:relative;height:calc(100svh - var(--strip));min-height:560px;overflow:clip;background:var(--night);color:var(--seed);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.hero:focus-visible{outline-offset:-6px}
+.meadow,.flower{position:absolute;pointer-events:none}
+.meadow{inset:-3%;width:106%;max-width:none;height:106%;object-fit:cover;object-position:42% 50%;will-change:transform,opacity}
+.flower{--h:min(85%,calc(84vw*.8));height:var(--h);aspect-ratio:1200/960;max-width:none;left:50%;bottom:-1px;transform:translateX(-49.4%);transform-origin:50% 100%;z-index:2}
+.bar{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;gap:32px;padding:22px var(--gutter);pointer-events:none}
+.bar a{pointer-events:auto}
+.brand{margin-right:auto;font:400 30px/1 var(--display);letter-spacing:-.01em;text-decoration:none;padding:8px 0}
+.brand small{display:block;margin-top:7px;font:400 15px/1.2 var(--text);letter-spacing:0;white-space:nowrap}
+.more{text-decoration:none;padding:12px 0}
+.bar .btn{padding:14px 18px}
+.say{position:absolute;inset:0;z-index:1;pointer-events:none}
+h1{position:absolute;inset:auto 0 41%;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(200px,37vh,460px);text-transform:uppercase;font-size:clamp(50px,7.1vw,128px);letter-spacing:-.025em;line-height:1;opacity:calc(1 - clamp(0,(var(--o) - .4)*3.4,1))}
+h1 span:first-child{text-align:right}
+.count{position:absolute;z-index:3;left:50%;top:clamp(80px,11.4vh,124px);transform:translateX(-50%);width:min(92vw,620px);text-align:center;font-size:20px;line-height:1.45;text-wrap:balance;pointer-events:none;transition:opacity .2s}
+.count span{display:inline-block}
+.count.swap{opacity:0}
+.count i{font-style:normal;font-variant-numeric:tabular-nums lining-nums;display:inline-block;min-width:1.5em;opacity:.36;transition:opacity .25s}
+.count i.on{opacity:1}
+
+/* classes */
+section{scroll-margin-top:0}
+.pad{padding:clamp(88px,15vh,168px) var(--gutter)}
+.list{list-style:none;padding:0;margin-top:clamp(44px,8vh,84px)}
+.list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+h3{font-size:clamp(28px,2.5vw,38px)}
+.list p,.day p,.fine{color:var(--quiet)}
+.when{font-variant-numeric:tabular-nums lining-nums}
+
+/* first visit */
+.room{width:100%;height:clamp(220px,36vw,620px);object-fit:cover;object-position:60% 60%}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:40px clamp(24px,4vw,64px)}
+.two h2{font-size:clamp(42px,3.9vw,64px)}
+.day{display:grid;gap:34px;max-width:720px}
+.day div{display:grid;grid-template-columns:104px 1fr;align-items:baseline}
+.day dt,.cost b{font:400 26px/1.2 var(--display);font-variant-numeric:tabular-nums lining-nums}
+.day dd{margin:0}
+.cost{list-style:none;padding:0;max-width:720px}
+.cost li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.cost b{font-size:30px}
+.fine{margin-top:22px;max-width:34em;font-size:16px}
+.prices{padding-top:0}
+
+/* where */
+.where{position:relative;overflow:clip;background:var(--night);color:var(--seed);min-height:min(820px,100svh);display:flex;flex-direction:column;justify-content:space-between;gap:72px}
+.where>*{position:relative}
+.where .dusk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.where .head{position:absolute;right:-9vw;bottom:-19vw;width:min(78vw,1200px);height:auto;max-width:none}
+.where h2{font-size:clamp(48px,6.6vw,108px);max-width:8.5em}
+.where p{max-width:21em;margin-top:24px}
+.where .btn{margin-top:32px}
+.told{min-height:1.6em;font-size:16px}
+.where footer{font-size:15px;max-width:29vw}
+.where footer a{display:inline-block;padding:12px 0;margin:-12px 0}
+
+.strip{position:fixed;inset:auto 0 0;z-index:9;min-height:var(--strip);padding:9px var(--gutter) calc(9px + env(safe-area-inset-bottom));background:var(--seed);border-top:1px solid var(--line);color:var(--ink);font-size:14px;line-height:22px;display:grid;place-items:center;text-align:center;text-wrap:balance}
+
+@media (max-width:820px) and (orientation:portrait){
+  :root{--strip:56px}
+  .strip{font-size:13px;line-height:19px}
+  .bar{padding-top:18px;gap:20px}
+  h1{inset:clamp(104px,13svh,150px) 0 auto;display:block;text-align:center;font-size:clamp(58px,18vw,150px);line-height:.94;opacity:1}
+  h1 span{display:block}
+  h1 span:first-child{text-align:center}
+  .count{top:calc(clamp(104px,13svh,150px) + clamp(58px,18vw,150px)*1.88 + 18px);width:min(84vw,440px);font-size:19px}
+  .flower{--h:min(calc(100% - clamp(104px,13svh,150px) - clamp(58px,18vw,150px)*1.88 - 52px),calc(168vw*.8))}
+  .list li{grid-template-columns:1fr;gap:6px}
+  .two{grid-template-columns:1fr}
+  .where{min-height:0;justify-content:flex-start;gap:32px;padding-bottom:84vw}
+  .where footer{max-width:none}
+  .where .head{width:132vw;right:-34vw;bottom:-32vw}
+}
+@media (max-width:480px){.bar{gap:12px}.brand small{font-size:14px}.day div{grid-template-columns:84px 1fr}.more{display:none}}
+@media (max-width:345px){.brand small{display:none}}
+@media (max-height:500px){
+  .hero{min-height:0}
+  .bar{padding-top:12px}
+  .bar .btn{padding:12px 16px}
+  h1{bottom:30%;column-gap:150px;font-size:clamp(44px,7.4vw,70px)}
+  .brand small{margin-top:4px;font-size:14px}
+  .count{top:68px;font-size:17px}
+  .flower{--h:74%}
+  .where{min-height:420px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero" id="top" tabindex="0" aria-label="Breathe with the page. Press and hold, or hold the space bar, to breathe in. Let go to breathe out.">
+  <img class="meadow" id="meadow" src="img/meadow.webp" width="1600" height="1003" alt="" draggable="false">
+  <div class="say"><h1><span>Three</span> <span>breaths</span></h1></div>
+  <img class="flower" id="still" src="img/open/04.webp" width="1200" height="960" alt="A dandelion seed head, still closed" draggable="false">
+  <canvas class="flower" id="flower" width="1200" height="960" aria-hidden="true"></canvas>
+  <p class="count" id="count" aria-live="polite"><span>Press and hold to breathe in.</span> <span>Let go to breathe out.</span></p>
+  <header class="bar"><a class="brand" href="#top">Sepal<small>Breathwork in Port Ansel</small></a><a class="more" href="#classes">Classes</a><a class="btn" href="#book">Book a class</a></header>
+</section>
+
+<section class="pad" id="classes">
+  <h2>Five classes a week, and a short one at lunch</h2>
+  <ul class="list">
+    <li><h3>First Breath</h3><p class="when">Monday and Wednesday, 6:30 pm<br>45 minutes</p><p>Lying down, counting together. The one to begin with, whatever you have or have not tried before.</p></li>
+    <li><h3>Slow Count</h3><p class="when">Tuesday and Thursday, 7:15 am<br>30 minutes</p><p>Sitting up, before work. Four in, six out, and not much talking.</p></li>
+    <li><h3>Sunday Long</h3><p class="when">Sunday, 9:30 am<br>75 minutes</p><p>The whole morning light, one long practice, then tea for whoever wants to stay.</p></li>
+    <li><h3>Ten Minutes</h3><p class="when">Weekdays, 12:10 pm and 1:10 pm<br>10 minutes</p><p>A guided session in your work clothes. Shoes off, sit down, back by half past.</p></li>
+  </ul>
+</section>
+
+<img class="room" src="img/room.webp" srcset="img/room-s.webp 1100w, img/room.webp 2000w" sizes="100vw" width="2000" height="718" loading="lazy" alt="A wooden-floored room with two rows of mats, folded blankets and cork blocks in low sunlight">
+
+<section class="pad two">
+  <h2>Your first visit</h2>
+  <dl class="day">
+    <div><dt>6:20</dt><dd>Come up the stairs. Shoes on the rack, phone in the basket. Someone will ask your name and show you a mat.</dd></div>
+    <div><dt>6:30</dt><dd>The door closes. You lie down, take a blanket if you are cold, and listen to the teacher count.</dd></div>
+    <div><dt>6:45</dt><dd>The middle part is quiet. If you lose the count, or want to stop, breathe the way you normally do and rejoin when you like.</dd></div>
+    <div><dt>7:15</dt><dd>Lights up slowly. Nobody asks you to share anything. Put the blanket back and go home.</dd></div>
+    <p>Wear anything you can lie down in. If you are pregnant, or have a heart or lung condition, ask your doctor before you come.</p>
+  </dl>
+</section>
+
+<section class="pad two prices">
+  <h2>What it costs</h2>
+  <div>
+    <ul class="cost">
+      <li>Your first class, any class <b>$12</b></li>
+      <li>One class <b>$22</b></li>
+      <li>Ten Minutes <b>$8</b></li>
+      <li>Ten classes, good for six months <b>$180</b></li>
+    </ul>
+    <p class="fine">Example prices, made up for this demo.</p>
+  </div>
+</section>
+
+<section class="where pad" id="book">
+  <img class="dusk" src="img/meadow.webp" width="1600" height="1003" loading="lazy" alt="">
+  <img class="head" src="img/open/39.webp" width="1200" height="960" loading="lazy" alt="">
+  <div>
+    <h2>9 Ropewalk Lane, Port Ansel</h2>
+    <p>Second floor, above the bicycle shop. The blue door is open fifteen minutes before each class.</p>
+    <button class="btn" type="button" id="booking">Book a first class</button>
+    <p class="told" id="told" role="status"></p>
+  </div>
+  <footer>Sepal is a made-up studio. <a href="credits.html">Where every picture came from</a></footer>
+</section>
+</main>
+
+<aside class="strip" aria-label="Notice">Demo site for a made-up company, made as a portfolio piece. Nothing here can be booked.</aside>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id), hero = $('top'), meadow = $('meadow'), cv = $('flower'), cx = cv.getContext('2d'), line = $('count');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (a, b, v) => (v = clamp((v - a) / (b - a), 0, 1)) * v * (3 - 2 * v);
+
+  /* Forty real photos of one seed head opening. Coarse ones load first, so it can breathe before the rest arrive. */
+  const N = 40, shot = Array(N), ready = i => shot[i] && shot[i].ok;
+  const order = calm ? [4, 39] : [...new Set([4, 0, 39, 12, 24, 8, 18, 31, ...Array.from({ length: 20 }, (_, i) => i * 2), ...Array(N).keys()])];
+  let queue = 0;
+  function load() {
+    if (queue >= order.length) return; const i = order[queue++], im = shot[i] = new Image();
+    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { im.ok = true; wake(); load(); }); im.onerror = load;
+    im.src = `img/open/${String(i).padStart(2, '0')}.webp`;
+  }
+
+  const IN = 4.6, OUT = 5.4;                        // seconds for a full breath in, and out
+  let o = .12, v = 0, held = false, idle = !calm, clock = 0, t0 = 0, since = 0, peak = 0, from = 0, owed = false, breaths = 0, full = false, said = '', last = 0, raf = 0, seen = true;
+
+  function draw() {
+    let a, b, t;
+    if (calm) { a = 4; b = 39; t = ease(0, 1, o); }
+    else { const f = clamp(o, 0, 1) * (N - 1); a = Math.floor(f); b = Math.min(a + 1, N - 1);
+      while (a > 0 && !ready(a)) a--; while (b < N - 1 && !ready(b)) b++; t = b > a ? (f - a) / (b - a) : 0; }
+    if (!ready(a)) a = b; if (!ready(b)) b = a; if (!ready(a)) return;
+    cx.globalCompositeOperation = 'copy'; cx.globalAlpha = 1 - t; cx.drawImage(shot[a], 0, 0);
+    if (t > 0 && b !== a) { cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = t; cx.drawImage(shot[b], 0, 0); }
+    else if (t > 0) { cx.globalAlpha = 1; cx.drawImage(shot[a], 0, 0); }
+    cx.globalCompositeOperation = 'source-atop'; cx.globalAlpha = .1 * (1 - ease(0, .8, o)); cx.fillStyle = '#0b100f'; cx.fillRect(0, 0, 1200, 960); cx.globalAlpha = 1;
+    meadow.style.opacity = .42 + .52 * ease(0, 1, o);
+    if (!calm) { meadow.style.transform = `scale(${1 + .07 * o})`; cv.style.transform = `translateX(-49.4%) scale(${1 + .06 * ease(0, 1, o)})`; }
+    hero.style.setProperty('--o', o.toFixed(3)); $('still').style.visibility = 'hidden';
+  }
+
+  const tell = (html, key = html) => { if (said === key) return; said = key; line.setAttribute('aria-live', 'polite'); line.classList.add('swap'); setTimeout(() => { if (said === key) { line.innerHTML = html; line.classList.remove('swap'); } }, calm ? 0 : 180); };
+  function tally(word, n, of) {                     // "In 1 2 3 4 5": later numbers are already there, only dimmer, so the line never shifts
+    if (said !== word) { said = word; line.setAttribute('aria-live', 'off'); line.classList.remove('swap'); line.innerHTML = word + '&ensp;' + Array.from({ length: of }, (_, i) => `<i>${i + 1}</i>`).join(''); }
+    [...line.querySelectorAll('i')].forEach((e, i) => e.classList.toggle('on', i < n));
+  }
+  function finish() {
+    owed = false; breaths++;
+    if (breaths < 3) { tell(breaths === 1 ? 'That was one. Press again when you are ready.' : 'Two. One more.'); return; }
+    const s = Math.round((performance.now() - t0) / 1000); breaths = 0;
+    tell(`<span>Three breaths. That took ${s} seconds.</span> <span>A first class is 45 minutes of this.</span>`);
+  }
+
+  function press() {
+    if (held) return; if (owed) finish();
+    if (breaths === 0) t0 = performance.now();
+    held = true; idle = false; full = false; since = 0; from = peak = o; last = last || performance.now(); wake();
+  }
+  function release() {
+    if (!held) return; held = false; since = 0; owed = peak > .5 && peak - from > .25;
+    if (!owed) tell('Hold a little longer, as long as you are breathing in.');
+  }
+
+  function frame(now) {
+    raf = 0; const dt = clamp((now - last) / 1000, .001, .05); last = now; since += dt;
+    let want;
+    if (held) {
+      want = 1 / IN * clamp((1 - o) / .1, 0, 1); peak = Math.max(peak, o);
+      if (o > .985) { if (!full) { full = true; tell('Full. Let go when you are ready.'); } } else if (!full) tally('In', 1 + Math.floor(since), 5);
+    } else if (idle) {
+      clock += dt; want = (.08 + .3 * (.5 - .5 * Math.cos(clock * 2 * Math.PI / 8.5)) - o) * 2.4;      // nobody touching: it breathes by itself
+    } else {
+      want = -1 / OUT * clamp(o / .1, 0, 1);
+      if (owed) { if (o < .03) finish(); else if (since > .15) tally('Out', 1 + Math.floor(since), 6); }
+      else if (o < .09 && since > 4 && !calm) { idle = true; clock = 0; }
+    }
+    v += (want - v) * (1 - Math.exp(-dt / .16)); o = clamp(o + v * dt, 0, 1);
+    draw(); if (seen && (held || idle || o > .002 || !calm)) wake();
+  }
+  const wake = () => { if (!raf && seen) raf = requestAnimationFrame(frame); };
+
+  /* touch, mouse, space bar */
+  let finger = null, down = 0;
+  hero.addEventListener('pointerdown', e => {
+    if (e.button || finger !== null || e.target.closest('a,button')) return;
+    finger = e.pointerId; down = performance.now(); if (e.pointerType !== 'touch') hero.setPointerCapture(e.pointerId); press();
+  });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerId === finger) { finger = null; release(); } });
+  hero.addEventListener('touchmove', e => { if (held && performance.now() - down > 200 && e.cancelable) e.preventDefault(); }, { passive: false });   // a quick swipe still scrolls, a hold never does
+  for (const n of ['contextmenu', 'selectstart', 'dragstart']) hero.addEventListener(n, e => e.preventDefault());
+  addEventListener('keydown', e => {
+    if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('a,button') || scrollY > innerHeight * .5) return;
+    e.preventDefault(); if (!e.repeat) press();
+  });
+  addEventListener('keyup', e => { if (e.code === 'Space' && finger === null) release(); });
+  addEventListener('blur', () => { finger = null; release(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { last = performance.now(); wake(); } else { finger = null; release(); } }).observe(hero);
+
+  $('booking').onclick = () => { $('told').textContent = 'This is a demo, so nothing was booked.'; };
+  load(); load(); load(); load();
+})();
+</script>
+</body>
+</html>

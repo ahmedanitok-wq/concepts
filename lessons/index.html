@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ya Casi: an eight-week Spanish course</title>
+<meta name="description" content="Demo site for a made-up Spanish course. Take a four-phrase lesson and see which week you would start in.">
+<meta name="theme-color" content="#b80f1a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chubbo@1&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@400,500&display=swap">
+<style>
+:root{
+  --red:#cb0f1b; --deep:#8f0a14; --white:#fff;
+  --rose:#ffe1de; --butter:#fdeebb; --lime:#e0f0d2; --sky:#d9ebf7;
+  --page:var(--rose);
+  --display:"Chubbo",Rockwell,Georgia,serif; --text:"Supreme",system-ui,sans-serif;
+  --gutter:clamp(20px,4vw,64px); --strip:36px; --radius:14px;
+  --out:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--strip) + 24px);background:var(--page);transition:background-color .6s}
+body{color:var(--deep);font:400 18px/1.5 var(--text);padding-top:var(--strip);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);color:var(--red);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+[hidden]{display:none!important}
+
+.strip{position:fixed;inset:0 0 auto;z-index:9;height:var(--strip);display:flex;align-items:center;justify-content:center;gap:.5em;padding:0 12px;background:var(--deep);color:#fff;font-size:14px;line-height:1.2;white-space:nowrap}
+.strip a{padding:9px 4px;margin:-9px -4px}
+
+/* the lesson */
+.lesson{height:calc(100svh - var(--strip));min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-inline:var(--gutter)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:72px}
+.name{font:600 26px/1 var(--display);color:var(--red);letter-spacing:-.02em;text-decoration:none}
+.bar a{padding:12px 0}
+.stage{display:grid;place-content:center;min-height:0;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:default}
+#word{text-align:center;white-space:nowrap;line-height:.98;letter-spacing:0;text-wrap:nowrap}
+#word:focus{outline:none}
+#word .line{display:block}
+#word i{display:inline-block;letter-spacing:-.02em;font-style:normal;font-variation-settings:"wght" var(--w,200)}
+#word .gap{width:.24em}
+.desk{height:212px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.ask{margin-bottom:18px;text-align:center;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(100%,960px)}
+.tile{min-height:84px;padding:12px 20px;border-radius:var(--radius);background:var(--white);color:var(--deep);font-weight:500;font-size:24px;line-height:1.15;transition:background-color .15s,color .15s,transform .15s var(--out)}
+.tile:active{transform:scale(.97)}
+.unsure{margin-top:8px;padding:12px 16px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+@media (hover:hover){.tile:hover{background:var(--red);color:#fff}}
+
+.answer{display:grid;justify-items:center;text-align:center;width:100%}
+.meaning{font:700 clamp(30px,3.6vw,48px)/1.05 var(--display);color:var(--red);letter-spacing:-.02em;transform-origin:50% 50%}
+.note{margin:10px 0 18px;max-width:62ch;text-wrap:balance}
+.go{display:inline-block;min-height:52px;padding:13px 28px;border-radius:var(--radius);background:var(--red);color:#fff;font-weight:500;text-decoration:none;transition:background-color .15s,transform .15s var(--out)}
+.go:active{transform:scale(.97)}
+
+/* the result takes the same two rows, with more room for words */
+.done .desk{height:auto;padding-bottom:clamp(24px,5vh,56px)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);width:min(100%,1080px);align-items:start}
+p{text-wrap:pretty}
+.result .go{margin-top:20px}
+.again{margin:20px 0 0 12px;padding:12px 8px;text-decoration:underline;text-underline-offset:.2em}
+.score{list-style:none;border-top:1px solid currentColor}
+.score li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:9px 0;border-bottom:1px solid currentColor;align-items:baseline}
+.score b{font:300 22px/1.1 var(--display);color:var(--red)}
+.score .yes b{font-weight:700}
+
+/* the course */
+.sec{padding:clamp(72px,11vw,150px) var(--gutter) 0}
+.sec h2{font-size:clamp(44px,7.4vw,108px);font-weight:700;max-width:13ch}
+.lead{max-width:56ch;margin-top:clamp(28px,3vw,44px)}
+.weeks{list-style:none;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--red)}
+.weeks li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:40px;align-items:center;padding:16px 0 18px;border-bottom:1px solid var(--red)}
+.weeks h3{font-size:clamp(34px,5.2vw,76px);font-weight:200;line-height:1.05;transition:font-weight .35s var(--out)}
+.weeks p span{display:block;color:var(--red);font-weight:500;font-variant-numeric:tabular-nums}
+.weeks li.here h3{font-weight:700}
+@media (hover:hover){.weeks li:hover h3{font-weight:700} .go:hover{background:var(--deep)}}
+
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
+.days h3{font-size:clamp(38px,4.6vw,68px);font-weight:200;margin-bottom:16px}
+
+.price{margin-top:clamp(80px,11vw,150px);padding:clamp(56px,8vw,110px) var(--gutter) clamp(40px,5vw,64px);background:var(--red);color:#fff}
+.price h2{color:inherit;font-size:min(39vw,520px,85svh);font-weight:700;line-height:.8;letter-spacing:-.015em;font-variant-numeric:lining-nums;margin-left:-.03em}
+.price .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:clamp(36px,5vw,64px)}
+.price .cols p{max-width:46ch}
+.price .go{background:#fff;color:var(--deep)}
+.quiet{margin-top:14px;min-height:3em}
+.foot a{padding:10px 0;margin:-10px 0}
+.foot{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:clamp(56px,8vw,110px);font-size:16px}
+.price :focus-visible{outline-color:#fff}
+
+@media (max-width:700px){
+  body{font-size:17px}
+  .strip{font-size:13px}
+  .bar{height:60px}
+  .name{font-size:24px}
+  .desk{height:316px}
+  .ask{margin-bottom:12px}
+  .tiles{grid-template-columns:1fr;gap:8px}
+  .tile{min-height:60px;font-size:21px}
+  .unsure{margin-top:4px}
+  .done.lesson{height:auto;grid-template-rows:auto minmax(150px,24svh) auto}
+  .result{grid-template-columns:1fr;gap:24px}
+  .score{order:-1}
+  .weeks li{grid-template-columns:1fr;row-gap:8px}
+  .days{grid-template-columns:1fr;gap:36px}
+  .price .cols{grid-template-columns:1fr}
+}
+@media (hover:hover){.price .go:hover{background:var(--butter)}}
+/* sideways phone */
+@media (max-height:500px) and (min-width:600px){
+  .lesson{min-height:0}
+  .bar{height:44px}
+  .desk{height:146px}
+  .ask{margin-bottom:8px;font-size:16px}
+  .tile{min-height:56px;font-size:19px;padding:8px 12px}
+  .unsure{margin-top:0;font-size:16px;padding:12px}
+  .meaning{font-size:28px}
+  .note{margin:4px 0 10px;font-size:16px;line-height:1.35}
+  .go{min-height:44px;padding:9px 24px}
+  .done.lesson{height:auto;grid-template-rows:auto 150px auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<p class="strip">Demo site for a made-up company. Portfolio piece. <a href="credits.html">Credits</a></p>
+
+<main>
+<section class="lesson" id="lesson" aria-label="A four-phrase Spanish lesson">
+  <div class="bar"><a class="name" href="#lesson" lang="es">Ya Casi</a><a href="#course">The course</a></div>
+  <div class="stage" id="stage"><h1 id="word" lang="es" tabindex="-1">¿Qué tal?</h1></div>
+  <div class="desk" id="desk">
+    <noscript><p class="ask">The lesson needs JavaScript. The course itself is described below.</p></noscript>
+  </div>
+</section>
+
+<section class="sec" id="course">
+  <h2>Eight weeks, one phrase at a time</h2>
+  <p class="lead">Ya Casi is an online Spanish course for English speakers, taught start to finish by one teacher, Inés Carvallo. Each week is built around a phrase people say all day and textbooks explain badly. Ya casi means “almost there”.</p>
+  <ol class="weeks" id="weeks"></ol>
+</section>
+
+<section class="sec">
+  <h2>What a week asks of you</h2>
+  <div class="days">
+    <div><h3 lang="es">lunes</h3><p>Monday. A recorded lesson, about 25 minutes. Inés takes the phrase apart and shows you the grammar hiding in it.</p></div>
+    <div><h3 lang="es">miércoles</h3><p>Wednesday. You send a one-minute voice message using the phrase. Inés answers with one of her own.</p></div>
+    <div><h3 lang="es">viernes</h3><p>Friday. Forty minutes of live conversation in a group of six. Miss it and you can join the Sunday group.</p></div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <h2>$240</h2>
+  <div class="cols">
+    <p>For all eight weeks: the lessons, the voice messages and the Friday conversations. This is an example price, because the course is made up.</p>
+    <div>
+      <button class="go" id="start" type="button">Start in week 1</button>
+      <p class="quiet" id="startNote" role="status">No payment on this page.</p>
+    </div>
+  </div>
+  <p class="foot"><span>Ya Casi is a made-up course and Inés Carvallo is a made-up teacher.</span><a href="credits.html">Credits</a></p>
+</section>
+</main>
+
+<script>
+// The course. `test` weeks are the four phrases in the lesson; `right` is always the first entry's meaning.
+const WEEKS = [
+  {es:'¿Qué tal?', can:'Say hello and keep going past hello.', test:{
+    tint:'rose', right:'How’s it going?', tiles:['What size?','How’s it going?','How tall?'],
+    note:'Word for word it is “what such?”, which is no help. Use it with anyone, any time of day.'}},
+  {es:'¿Me traes la cuenta?', can:'Order, change your mind and ask for the bill.'},
+  {es:'Ya voy', can:'Come, go and run late, with the little word ya.', test:{
+    tint:'butter', right:'I’m coming', tiles:['I’m coming','I already went','You go first'],
+    note:'Word for word, “already I go”. Where English comes to the door, Spanish goes to it.'}},
+  {es:'Se me olvidó', can:'Explain that you forgot, broke or lost it.'},
+  {es:'No pasa nada', can:'Apologise, and let other people off.', test:{
+    tint:'lime', right:'No worries', tiles:['I can’t swim','Nobody came','No worries'],
+    note:'Word for word, “nothing happens”. Say it when someone steps on your foot and means well.'}},
+  {es:'¿Te acuerdas?', can:'Tell a story with both past tenses in it.'},
+  {es:'Ojalá', can:'Hope for things, and meet the subjunctive calmly.'},
+  {es:'Menos mal', can:'React like someone who has been listening.', test:{
+    tint:'sky', right:'Thank goodness', tiles:['Not so good','Thank goodness','Less and less'],
+    note:'Word for word, “less bad”. It sounds like a complaint. It is pure relief.'}},
+];
+const LESSON = WEEKS.map((w,i)=>({...w,week:i+1})).filter(w=>w.test);
+const $ = id => document.getElementById(id);
+const el = (tag,cls,text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text)e.textContent=text; return e; };
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const THIN=200, FAT=700;
+
+/* ---------- the giant word: every letter has its own weight ---------- */
+const word=$('word'), stage=$('stage');
+let letters=[], base=THIN, waveFrom=null, waveAt=0, pointer=null, frame=0, phrase='';
+
+// Line spacing by eye: close the gap where no tail hangs down from above and nothing tall reaches up from below.
+const LH=.98, tail=t=>/[gjpqyQ¿]/.test(t), tall=t=>/[^acemnopqrsuvwxyzgñ ]/.test(t);
+const tuck=(a,b)=>(tail(a)?0:.13)+(tall(b)?0:.17);
+
+// Try every way of breaking the phrase into lines and keep the one that gives the biggest type.
+function fit(){
+  const words=phrase.split(' '), n=words.length;
+  const W=stage.clientWidth, H=stage.clientHeight;
+  const probe=el('span'); probe.style.cssText='position:absolute;width:max-content;visibility:hidden;white-space:nowrap;font-size:100px;--w:700';
+  word.append(probe);
+  const width=t=>{ probe.replaceChildren(...[...t].map(letter)); return probe.getBoundingClientRect().width/100; };
+  let best={size:0};
+  for(let m=0;m<1<<(n-1);m++){
+    const lines=[[words[0]]];
+    for(let i=1;i<n;i++) m>>(i-1)&1 ? lines.push([words[i]]) : lines.at(-1).push(words[i]);
+    const text=lines.map(l=>l.join(' '));
+    const size=Math.min(W/Math.max(...text.map(width)), H/(text.reduce((h,t,i)=>h+LH-(i?tuck(text[i-1],t):0),0)+(tail(text.at(-1))?.16:.04)));
+    if(size>best.size) best={size,text};
+  }
+  word.style.fontSize=best.size+'px';
+  word.style.paddingBottom=tail(best.text.at(-1))?'.16em':'.04em';
+  const old=letters.map(l=>l.w);
+  word.replaceChildren(...best.text.map((t,i)=>{ const s=el('span','line'); s.setAttribute('aria-hidden','true'); if(i) s.style.marginTop=-tuck(best.text[i-1],t)+'em'; s.append(...[...t].map(letter)); return s; }));
+  letters=[...word.querySelectorAll('i:not(.gap)')].map((e,i)=>({e,w:old[i]??THIN}));
+  letters.forEach(l=>l.e.style.setProperty('--w',l.w));
+  measure();
+}
+function letter(c){ return c===' ' ? el('i','gap') : el('i','',c); }
+function measure(){ for(const l of letters){ const r=l.e.getBoundingClientRect(); l.x=r.left+r.width/2; l.y=r.top+r.height/2+scrollY; } }
+
+function setWord(text,weight,from){
+  if(text!==phrase){ phrase=text; letters=[]; word.setAttribute('aria-label',text); fit(); }
+  if(weight===THIN) pointer={x:letters[0].x,y:letters[0].y-scrollY};
+  waveFrom=from||null; waveAt=performance.now(); base=weight; wake();
+}
+function wake(){ if(!frame) frame=requestAnimationFrame(tick); }
+function tick(now){
+  frame=0; let moving=false;
+  const reach=Math.max(140,parseFloat(word.style.fontSize)*.85);
+  for(const l of letters){
+    let goal=base;
+    if(waveFrom){ // the swell starts where you tapped and runs outwards
+      const d=Math.hypot(l.x-waveFrom.x,l.y-scrollY-waveFrom.y);
+      if(now-waveAt<d*.45 && !calm.matches){ goal=l.w; moving=true; }
+    }
+    if(pointer && base===THIN && !calm.matches)
+      goal=THIN+(FAT-THIN)*Math.max(0,1-Math.hypot(l.x-pointer.x,l.y-scrollY-pointer.y)/reach);
+    l.w = calm.matches ? goal : l.w+(goal-l.w)*.16;
+    if(Math.abs(goal-l.w)>1) moving=true; else l.w=goal;
+    l.e.style.setProperty('--w',l.w.toFixed(0));
+  }
+  if(moving) wake();
+}
+stage.addEventListener('pointermove',e=>{ pointer={x:e.clientX,y:e.clientY}; wake(); });
+stage.addEventListener('pointerdown',e=>{ pointer={x:e.clientX,y:e.clientY}; wake(); });
+
+// One pass across the letters on load, ending on the first one, so they are seen to be alive before anyone touches them.
+function hello(){
+  if(calm.matches) return;
+  const a=letters.at(-1), b=letters[0], t0=performance.now();
+  let mine;
+  (function step(now){
+    const k=Math.min(1,Math.max(0,(now-t0)/1100));
+    if(base!==THIN||(mine&&pointer!==mine)) return; // the visitor got there first
+    pointer=mine={x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k-scrollY}; wake();
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- the lesson ---------- */
+const desk=$('desk'), lesson=$('lesson');
+let step=0, known=[];
+
+function ask(focus){
+  const {es,test}=LESSON[step];
+  document.documentElement.style.setProperty('--page',`var(--${test.tint})`);
+  lesson.classList.remove('done');
+  const q=el('p','ask',step?`What does this one mean? ${step+1} of 4`:'Your first Spanish lesson. What does this mean?');
+  const tiles=el('div','tiles');
+  for(const t of test.tiles){ const b=el('button','tile',t); b.type='button'; b.onclick=e=>answer(t,b,e); tiles.append(b); }
+  const no=el('button','unsure','I don’t know this one'); no.type='button'; no.onclick=e=>answer(null,no,e);
+  desk.replaceChildren(q,tiles,no);
+  word.lang='es';
+  setWord(es,THIN);
+  if(focus) word.focus({preventScroll:true});
+}
+
+function answer(pick,btn){
+  const {es,test}=LESSON[step], ok=pick===test.right;
+  known[step]=ok;
+  const source=[...desk.querySelectorAll('.tile')].find(b=>b.textContent===test.right);
+  const a=source.getBoundingClientRect(), from=btn.getBoundingClientRect();
+  const box=el('div','answer'); box.setAttribute('role','status');
+  const m=el('p','meaning',test.right);
+  const note=el('p','note',(ok?'Yes. ':pick?`Not “${pick}”. `:'Now you do. ')+test.note);
+  const next=el('button','go',step<3?'Next phrase':'See where you start'); next.type='button';
+  next.onclick=()=>{ step++; step<4?ask(true):finish(); };
+  box.append(m,note,next); desk.replaceChildren(box);
+  if(!calm.matches){ // the right meaning flies from its tile into place under the phrase
+    const b=m.getBoundingClientRect();
+    m.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(.5)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
+    for(const x of [note,next]) x.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration:450});
+  }
+  setWord(es,FAT,{x:from.left+from.width/2,y:from.top});
+  next.focus({preventScroll:true});
+}
+
+// Honest placement: the first phrase you missed is the week you start. All four right means you may not need the course.
+function placement(known){ const i=known.indexOf(false); return i<0?null:LESSON[i].week; }
+
+function finish(){
+  const week=placement(known), n=known.filter(Boolean).length;
+  lesson.classList.add('done');
+  const box=el('div','result'), left=el('div');
+  left.append(el('p','',
+    week===null ? 'You knew all four, and the last one comes from week 8. You probably don’t need this course. If you want the conversation practice, join for the final week.'
+    : `You knew ${['none','one','two','three'][n]} of the four. ${week===1
+        ? 'Begin at the beginning: “¿Qué tal?” is the first lesson.'
+        : `“${LESSON.find(l=>l.week===week).es}” is the first one you missed, and it is taught in week ${week}.`} Four phrases is a rough guide, and a lucky guess counts as knowing it.`));
+  const go=el('a','go','See the eight weeks'); go.href='#course';
+  const again=el('button','again','Try again'); again.type='button'; again.onclick=()=>{ step=0; known=[]; mark(1); ask(true); };
+  left.append(go,again);
+  const list=el('ul','score');
+  LESSON.forEach((l,i)=>{ const li=el('li',known[i]?'yes':''), b=el('b','',l.es); b.lang='es'; li.append(b,el('span','',known[i]?'You knew it':'New to you')); list.append(li); });
+  box.append(left,list); desk.replaceChildren(box);
+  word.lang='en'; letters=[]; phrase='';
+  setWord(week===null?'Too easy':`Start in week ${week}`,FAT,{x:innerWidth/2,y:innerHeight});
+  mark(week||8);
+  word.focus({preventScroll:true});
+}
+
+/* ---------- the rest ---------- */
+WEEKS.forEach((w,i)=>{
+  const li=el('li'), h=el('h3','',w.es), p=el('p'); h.lang='es';
+  p.append(el('span','',`Week ${i+1}`),w.can); li.append(h,p); $('weeks').append(li);
+});
+function mark(week){
+  [...$('weeks').children].forEach((li,i)=>{ const on=known.length===4&&i+1===week; li.classList.toggle('here',on); li.querySelector('span').textContent=`Week ${i+1}`+(on?', where you would start':''); });
+  $('start').textContent=`Start in week ${week}`;
+}
+$('start').onclick=()=>{ $('startNote').textContent='This is a demo, so the button stops here. On a real site it would open the checkout.'; };
+
+let lastW=0, lastH=0;
+new ResizeObserver(()=>{ const w=stage.clientWidth,h=stage.clientHeight; if(phrase&&(w!==lastW||Math.abs(h-lastH)>2)){ lastW=w; lastH=h; fit(); } }).observe(stage);
+ask();
+document.fonts.load('700 100px Chubbo').then(()=>{ fit(); pointer={x:letters[0].x,y:letters[0].y-scrollY}; hello(); });
+
+console.assert(placement([true,false,true,false])===3 && placement([false,true,true,true])===1 && placement([true,true,true,true])===null,'placement');
+console.assert(LESSON.length===4 && LESSON.every(l=>l.test.tiles.includes(l.test.right)),'every phrase has its right answer');
+</script>
+</body>
+</html>
