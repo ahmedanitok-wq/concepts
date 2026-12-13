@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Longhand: tax and books for freelancers in Toledo (demo site)</title>
+<meta name="description" content="Demo site for a made-up accounting firm. Drag two sliders for a rough idea of what to set aside for tax each quarter.">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=author@400,500&display=swap">
+<style>
+:root{
+  --paper:#fff; --ink:#16130f; --muted:#5f574d; --line:#d9d2c8; --kraft:#f1e8dc; --accent:#d4380f;
+  --display:"Boska",Georgia,serif; --text:"Author",Arial,sans-serif; --weight:500;
+  --gutter:clamp(20px,4.2vw,72px); --strip:38px; --space:clamp(72px,10vw,152px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--text);font-variant-numeric:lining-nums tabular-nums;padding-bottom:calc(var(--strip) + env(safe-area-inset-bottom));overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--accent);color:#fff}
+h1,h2,h3,p,ol,ul,dl,dd,table{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:var(--weight);letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(44px,6.2vw,92px);line-height:.98}
+h3{font-size:clamp(28px,2.6vw,38px);line-height:1.08}
+p{text-wrap:pretty}
+b,strong,.btn{font-variant-numeric:lining-nums tabular-nums!important}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--gutter);top:-80px;background:var(--ink);color:#fff;padding:12px 18px;z-index:10}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:11px 22px;background:var(--ink);color:#fff;border:0;border-radius:0;font:500 18px/1.2 var(--text);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--accent)}
+
+/* First screen */
+.hero{min-height:calc(100svh - var(--strip));display:flex;flex-direction:column;padding-inline:var(--gutter)}
+.head{display:flex;align-items:center;gap:20px 28px;padding-block:22px}
+.logo{font:var(--weight) 32px/1 var(--display);letter-spacing:-.025em;text-decoration:none}
+.what{color:var(--muted);line-height:1.3;max-width:24em;text-wrap:balance}
+.nav{margin-left:auto;display:flex;align-items:center;gap:30px}
+.nav a:not(.btn){text-decoration:none;padding-block:12px}
+.nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+
+/* Thirty real envelopes, $5,000 each, laid left to right in two rows (three on a phone). */
+.table{container-type:inline-size;margin-block:auto}
+.pile{--cols:15;--rows:2;--ew:clamp(150px,18.6vw,320px);--eh:calc(var(--ew)*.682);--step:calc((100cqw - var(--ew))/(var(--cols) - 1));
+  display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--cols),var(--step));grid-template-rows:repeat(var(--rows),var(--eh));gap:14px 0}
+.pile i{position:relative;width:var(--ew);height:var(--eh);border-radius:2px;background:var(--k) 0/100% 100%;rotate:var(--tilt);box-shadow:-5px 3px 9px rgb(40 24 8/.28);opacity:0;translate:calc(var(--step)*-.7) 0;visibility:hidden;transition:opacity .16s,translate .32s var(--ease),visibility 0s .2s}
+.pile i::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--o) 0/100% 100%;opacity:0;transition:opacity .22s}
+.pile i.in{opacity:1;translate:0 0;visibility:visible;transition-delay:0s}
+.pile i.tax::after{opacity:1}
+.key{margin-top:16px;color:var(--muted);font-size:16px}
+
+h1{white-space:nowrap;font-size:clamp(50px,7.15vw,140px);line-height:.95;letter-spacing:-.035em;margin-block:clamp(14px,2.2vh,28px) clamp(16px,3vh,34px)}
+h1 b{font-weight:inherit;color:var(--accent)}
+.ask{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:24px clamp(28px,4vw,72px);padding-bottom:26px}
+.slide label{display:block;font-size:19px;line-height:1.3}
+.slide b{font-weight:500}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;line-height:1.2}
+input[type=range]{--p:50%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:4px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:36px;margin-top:-16px;background:var(--accent);border:0;border-radius:0;transition:scale .15s}
+input[type=range]::-moz-range-thumb{width:26px;height:36px;background:var(--accent);border:0;border-radius:0}
+input[type=range]:active::-webkit-slider-thumb{scale:1.12}
+input[type=range]:focus-visible{outline-offset:0}
+.fit{font-size:19px;line-height:1.4;min-height:calc(40px + 2.8em)} /* room for two lines, so the sliders never move */
+.fit strong{display:block;font:var(--weight) 30px/1.05 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.rule{grid-column:1/-1;color:var(--muted);font-size:16px;line-height:1.4}
+
+/* Services */
+section{padding-inline:var(--gutter);margin-top:var(--space)}
+.services{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,104px);align-items:start}
+.services h2{margin-bottom:clamp(28px,4vw,56px)}
+.services li{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding-block:26px 28px;border-top:1px solid var(--line)}
+.services li::before{content:"";position:absolute;top:-2px;left:0;width:100%;height:3px;background:var(--accent);scale:0 1;transform-origin:0 50%;transition:scale .45s var(--ease)}
+.services li.on::before{scale:1 1}
+.services li p{max-width:33em}
+.services .price{font-size:20px;line-height:1.1;text-align:right;white-space:nowrap}
+.services .price b{font:var(--weight) clamp(28px,2.6vw,38px)/1.08 var(--display);letter-spacing:-.02em;margin-right:.08em}
+.services .yours{color:var(--accent);font-weight:500;text-align:right;visibility:hidden}
+.services li.on .yours{visibility:visible}
+.fine{color:var(--muted);font-size:16px}
+
+/* First month */
+.month{padding-inline:0}
+.month>div{padding-inline:var(--gutter)}
+.month img{height:clamp(300px,46vw,720px);object-fit:cover;object-position:50% 3%}
+.month ol{display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(24px,3.4vw,60px);margin-top:clamp(28px,4vw,56px);margin-bottom:clamp(40px,5vw,80px)}
+.month .wk{color:var(--muted)}
+.month h3{margin-block:4px 10px}
+
+/* Visit */
+.visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,104px);margin-bottom:var(--space)}
+.visit h2{margin-bottom:clamp(20px,2.4vw,34px)}
+.visit .say{max-width:30em;font-size:20px;margin-bottom:26px}
+.visit .said{min-height:1.5em;margin-top:12px;color:var(--muted)}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,3vw,48px);margin-top:clamp(32px,4vw,60px);padding-top:26px;border-top:1px solid var(--line)}
+.where h3{font:500 18px/1.5 var(--text);letter-spacing:0}
+address{font-style:normal}
+.where a{display:inline-block;padding-block:6px}
+table{border-collapse:collapse}
+th{font-weight:400;text-align:left;padding:0 22px 0 0;white-space:nowrap}
+td{padding:0}
+
+.foot{padding:22px var(--gutter) 26px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+.strip{position:fixed;inset:auto 0 0;z-index:9;min-height:var(--strip);padding:7px var(--gutter) calc(7px + env(safe-area-inset-bottom));background:var(--kraft);font-size:15px;line-height:24px;text-align:center}
+.strip a{padding:8px 4px;margin:-8px -4px -8px 4px}
+
+@media (min-width:901px) and (max-height:800px) and (min-height:481px){.pile{--ew:clamp(150px,14.5vw,230px)}h1{font-size:clamp(50px,6.6vw,104px)}}
+@media (max-width:1180px) and (min-width:901px){.what{display:none}}
+
+/* Tablet and phone */
+@media (max-width:900px){
+  .head{padding-block:16px}
+  .nav a:not(.btn){display:none}
+  .what{font-size:16px}
+  .pile{--cols:10;--rows:3;--ew:clamp(96px,27cqw,152px);--eh:calc(var(--ew)*.682);gap:10px 0}
+  .ask{grid-template-columns:1fr 1fr}
+  .fit{grid-column:1/-1}
+  h1 .ans{display:block}
+  h1{font-size:clamp(46px,12.6vw,104px)}
+  .services,.visit{grid-template-columns:1fr}
+  .services figure{order:2}
+  .services img{aspect-ratio:4/3;object-fit:cover;object-position:50% 38%}
+  .month ol{grid-template-columns:1fr 1fr}
+  .visit img{aspect-ratio:1;object-fit:cover}
+}
+@media (max-width:640px){
+  :root{--strip:52px}
+  body{font-size:17px}
+  .strip{font-size:13.5px;line-height:19px;text-wrap:balance}
+  .head{flex-wrap:wrap;gap:0 16px;padding-block:12px 10px}
+  .logo{font-size:29px}
+  .nav .btn{min-height:44px;padding:9px 16px;font-size:16px}
+  .what{order:3;width:100%;max-width:none;font-size:15px}
+  .pile{gap:7px 0}
+  .key{margin-top:9px;font-size:14px;line-height:1.35;text-wrap:balance}
+  .ask{grid-template-columns:1fr;gap:2px;padding-bottom:14px}
+  .slide label,.fit{font-size:17px}
+  .ends{display:none}
+  input[type=range]{height:44px}
+  .fit{margin-top:6px}.fit{min-height:calc(32px + 2.8em)}.fit strong{font-size:26px;margin-bottom:4px}
+  .rule{font-size:14px;margin-top:6px}
+  h1{margin-block:10px 10px}
+  .services li{grid-template-columns:1fr auto;gap:6px 16px}
+  .services li p:not(.price){grid-column:1/-1}
+  .services .yours{text-align:left;display:none}
+  .services li.on .yours{display:block}
+  .month ol,.where{grid-template-columns:1fr}
+}
+@media (min-width:700px) and (max-width:900px){.fit{min-height:calc(40px + 1.4em)}}
+/* Sideways phone: envelopes and answer on the left, sliders on the right */
+@media (max-height:480px) and (min-width:641px){
+  :root{--strip:32px}
+  .strip{font-size:13px;line-height:18px}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:36px}
+  .head{grid-column:1/-1;padding-block:8px}
+  .nav .btn{min-height:44px;padding:8px 16px;font-size:16px}
+  .table{margin-block:0;align-self:center}
+  .pile{--ew:78px;gap:6px 0}
+  .key{font-size:13px;margin-top:6px}
+  h1{grid-column:1;font-size:38px;margin-block:6px 10px}
+  h1 .ans{display:block}
+  .fit{min-height:calc(40px + 2.8em)}
+  .ask{grid-column:2;grid-row:2/span 2;grid-template-columns:1fr;gap:0;align-content:center;padding-bottom:8px}
+  .slide label,.fit{font-size:16px}
+  .ends{display:none}
+  input[type=range]{height:44px}
+  .rule{font-size:13px;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+  <header class="head">
+    <a class="logo" href="#main">Longhand</a>
+    <p class="what">Tax and bookkeeping for freelancers and small businesses in Toledo, Ohio</p>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#month">First month</a>
+      <a class="btn" href="#visit">Ask a question</a>
+    </nav>
+  </header>
+
+  <div class="table" aria-hidden="true">
+    <div class="pile" id="pile"></div>
+    <p class="key">Each envelope is about $5,000 of your year. The orange ones are for tax.</p>
+  </div>
+
+  <h1 id="main" tabindex="-1">Set aside <span id="about">about </span><span class="ans"><b id="sum">$5,400</b> a&nbsp;quarter</span></h1>
+
+  <form class="ask" id="ask" aria-label="Rough tax estimate">
+    <div class="slide">
+      <label for="income">You earn <output for="income"><b id="income-out">$96,000</b></output> a year</label>
+      <input type="range" id="income" min="20000" max="150000" step="1000" value="96000" autocomplete="off">
+      <div class="ends" aria-hidden="true"><span>$20,000</span><span>$150,000</span></div>
+    </div>
+    <div class="slide">
+      <label for="own"><output id="own-out" for="own"><b>75%</b> from your own work, 25% from a salary</output></label>
+      <input type="range" id="own" min="0" max="100" step="5" value="75" autocomplete="off">
+      <div class="ends" aria-hidden="true"><span>All salary</span><span>All your own work</span></div>
+    </div>
+    <p class="fit" id="fit"></p>
+    <p class="rule">A rough example, not tax advice. The sum is 30% of what you earn outside a salary, split into four. 30% is a round number we picked, not a real tax rate.</p>
+  </form>
+  <p class="sr" role="status" id="status"></p>
+</div>
+
+<main>
+  <section class="services" id="services" aria-labelledby="services-h">
+    <figure style="margin:0"><img src="img/note.webp" srcset="img/note-s.webp 800w, img/note.webp 1400w" sizes="(max-width:900px) 92vw, 36vw" width="1400" height="1560" loading="lazy" alt="A hand with a pen beside an orange pad of sticky notes on a pale grey desk"></figure>
+    <div>
+      <h2 id="services-h">Three services, three fixed prices</h2>
+      <ul id="plans">
+        <li>
+          <h3>Yearly return</h3><p class="price"><b>$30</b> a month</p>
+          <p>For a salary with a little work on the side. We prepare your federal and state returns and go through them with you before they are sent.</p>
+          <p class="yours">Fits your answer</p>
+        </li>
+        <li>
+          <h3>Freelance</h3><p class="price"><b>$150</b> a month</p>
+          <p>For people who send invoices for a living. We keep your books each month, work out four quarterly amounts and prepare the yearly return.</p>
+          <p class="yours">Fits your answer</p>
+        </li>
+        <li>
+          <h3>Company</h3><p class="price"><b>$340</b> a month</p>
+          <p>For a business with a few people on the payroll. Everything in Freelance, plus payroll and the company return.</p>
+          <p class="yours">Fits your answer</p>
+        </li>
+      </ul>
+      <p class="fine">Example prices, made up for this demo.</p>
+    </div>
+  </section>
+
+  <section class="month" id="month" aria-labelledby="month-h">
+    <div>
+      <h2 id="month-h">How the first month works</h2>
+      <ol>
+        <li><p class="wk">Week 1</p><h3>A half-hour call</h3><p>You tell us what you do and how you get paid. We tell you which service fits and what it costs.</p></li>
+        <li><p class="wk">Week 2</p><h3>Send the pile</h3><p>Receipts, bank statements, last year’s return. Photos are fine, and so is a box of paper.</p></li>
+        <li><p class="wk">Week 3</p><h3>We sort it</h3><p>We put the year so far in order and email you one list of questions about anything we can’t place.</p></li>
+        <li><p class="wk">Week 4</p><h3>Your first page</h3><p>One sheet of paper with what you made, what to set aside this quarter and the day to pay it.</p></li>
+      </ol>
+    </div>
+    <img src="img/office.webp" srcset="img/office-s.webp 800w, img/office.webp 1980w" sizes="100vw" width="1980" height="1805" loading="lazy" alt="Meeting room with an orange wall, pale tables, dark chairs and a shelf of folders">
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div>
+      <h2 id="visit-h">Bring us your number</h2>
+      <p class="say" id="carry"></p>
+      <button class="btn" type="button" id="send">Ask about Freelance</button>
+      <p class="said" id="said" role="status"></p>
+      <div class="where">
+        <div>
+          <h3>Office</h3>
+          <address>22 Tallow Street<br>Toledo, Ohio<br><a href="tel:+14195550142">(419) 555-0142</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+        </div>
+        <div>
+          <h3>Open</h3>
+          <table>
+            <tr><th scope="row">Monday to Thursday</th><td>9 to 5</td></tr>
+            <tr><th scope="row">Friday</th><td>9 to 1</td></tr>
+            <tr><th scope="row">Weekend</th><td>Closed</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <img src="img/shop.webp" srcset="img/shop-s.webp 800w, img/shop.webp 1600w" sizes="(max-width:900px) 92vw, 36vw" width="1600" height="1979" loading="lazy" alt="Bright orange shopfront with dark windows and a wooden bench along the wall">
+  </section>
+</main>
+
+<footer class="foot">Longhand, its address and its prices are made up. Photos are credited on the <a href="credits.html">credits page</a>.</footer>
+<p class="strip">Demo site for a made-up accounting firm, made as a portfolio piece. <a href="credits.html">Credits</a></p>
+
+<script id="sum-rules">
+// The whole sum: 30% of what is earned outside a salary, split into four, rounded to $50.
+const RATE = .3, UNIT = 5000;
+const PLANS = [
+  {name: 'Yearly return', fee: 30, upTo: 15000, why: 'One return a year is enough for now.'},
+  {name: 'Freelance', fee: 150, upTo: 100000, why: 'Books each month, and this number worked out properly four times a year.'},
+  {name: 'Company', fee: 340, upTo: Infinity, why: 'At this size, ask us about payroll and a company return.'},
+];
+function estimate(income, own) {
+  const earned = income * own / 100, year = earned * RATE;
+  return {
+    quarter: Math.round(year / 4 / 50) * 50,
+    envelopes: Math.round(income / UNIT),
+    tax: year ? Math.max(1, Math.round(year / UNIT)) : 0,
+    plan: PLANS.findIndex(p => earned <= p.upTo),
+  };
+}
+</script>
+<script>
+const $ = id => document.getElementById(id), usd = n => '$' + n.toLocaleString('en-US');
+const income = $('income'), own = $('own'), pile = $('pile'), plans = [...$('plans').children];
+
+for (let n = 0; n < 30; n++) {
+  const e = document.createElement('i');
+  e.style.cssText = `--k:url(img/k${n * 3 % 4 + 1}.webp);--o:url(img/o${n * 3 % 4 + 1}.webp);--tilt:${[-.7, .5, -.2, .9, -.5, .2, .7][n % 7]}deg`;
+  pile.append(e);
+}
+
+let said;
+function show() {
+  const i = +income.value, o = +own.value, r = estimate(i, o), plan = PLANS[r.plan];
+  const split = o == 0 ? 'All of it from a salary' : o == 100 ? 'All of it from your own work' : `${o}% from your own work, ${100 - o}% from a salary`;
+  $('sum').textContent = usd(r.quarter);
+  $('about').hidden = !r.quarter;
+  $('income-out').textContent = usd(i);
+  $('own-out').innerHTML = split.replace(/^(\d+%|All)/, '<b>$1</b>');
+  income.setAttribute('aria-valuetext', usd(i) + ' a year');
+  own.setAttribute('aria-valuetext', split);
+  for (const s of [income, own]) s.style.setProperty('--p', (s.value - s.min) / (s.max - s.min) * 100 + '%');
+  [...pile.children].forEach((e, n) => {
+    e.classList.toggle('in', n < r.envelopes);
+    e.classList.toggle('tax', n >= r.envelopes - r.tax);
+  });
+  $('fit').innerHTML = `<strong>${plan.name}, $${plan.fee} a month</strong> ${o == 0 ? 'Your employer already takes tax out of your pay, so one return a year is enough.' : plan.why}`;
+  plans.forEach((p, n) => p.classList.toggle('on', n == r.plan));
+  $('carry').textContent = `At ${usd(i)} a year, ${split[0].toLowerCase() + split.slice(1)}, our rough answer is ${usd(r.quarter)} a quarter. On the first call we start replacing it with a real one.`;
+  $('send').textContent = `Ask about ${plan.name}`;
+  $('said').textContent = '';
+  clearTimeout(said);
+  if (!gliding) said = setTimeout(() => $('status').textContent = `Set aside about ${usd(r.quarter)} a quarter. ${plan.name}, $${plan.fee} a month, fits.`, 600);
+}
+
+// On load both sliders glide to a starting answer. Any touch or key stops them where they are.
+let gliding = 0;
+const stop = () => { cancelAnimationFrame(gliding); gliding = 0; };
+for (const s of [income, own]) {
+  s.addEventListener('pointerdown', stop);
+  s.addEventListener('keydown', stop);
+  s.addEventListener('input', () => { stop(); show(); });
+}
+$('ask').addEventListener('submit', e => e.preventDefault());
+$('send').addEventListener('click', () => $('said').textContent = 'This is a demo, so nothing was sent.');
+
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, Math.max(0, now - start) / 1500), k = 1 - (1 - t) ** 3;
+    income.value = 20000 + 76000 * k;
+    own.value = 75 * k;
+    gliding = t < 1 ? requestAnimationFrame(step) : 0;
+    show();
+  };
+  gliding = requestAnimationFrame(step);
+  income.value = 20000; own.value = 0;
+}
+show();
+</script>
+</body>
+</html>
