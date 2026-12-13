@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-flavor="orange">
+<head>
+<meta charset="utf-8">
+<title>Fanta, unofficial design concept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Unofficial design concept. Grab a can of Fanta and swing it into the letters.">
+<link rel="icon" href="img/can-orange-thumb.webp">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=pally@700&display=block">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap">
+<style>
+:root{
+  --display:Pally,"Arial Rounded MT Bold",system-ui,sans-serif;
+  --text:Satoshi,system-ui,sans-serif;
+  --paper:#fff9ea;
+  --ink:#10269c;              /* the blue of the Fanta badge, darkened for small text */
+  --m:64px;                   /* outer margin, also where the upright rules stand */
+  --strip:32px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+[data-flavor=orange]    {--c:#ff5a00;--on:#0b1a6b}
+[data-flavor=grape]     {--c:#7d17a6;--on:#fff}
+[data-flavor=pineapple] {--c:#ffc400;--on:#10269c}
+[data-flavor=strawberry]{--c:#e60f2b;--on:#fff}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;height:100vh;height:100svh;overflow:hidden;font:500 17px/1.4 var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.strip{position:absolute;z-index:9;inset:0 0 auto;height:var(--strip);display:flex;align-items:center;justify-content:center;gap:.6em;background:var(--ink);color:#fff;font-size:13px;line-height:1;white-space:nowrap}
+.strip a{text-underline-offset:3px;padding:14px 10px;margin:-14px -10px}
+.strip .s{display:none}
+
+/* ruled sheet */
+.rule{position:absolute;background:var(--c);transition:background .35s linear}
+.v{width:1px;top:var(--strip);bottom:0;left:0;transform:translateX(var(--x,0))}
+.h{height:1px;left:0;right:0;top:0;transform:translateY(var(--y,0));transition:background .35s linear,transform .6s var(--ease)}
+
+/* giant word */
+#word{position:absolute;inset:0;pointer-events:none;font:700 100px/1 var(--display);color:var(--c);text-transform:uppercase;white-space:nowrap}
+#word .row{position:absolute;left:0;top:0;transform-origin:0 0}
+#word i{-webkit-text-stroke:.085em var(--c);display:inline-block;margin-right:.07em;font-style:normal;transform-origin:50% 82%;will-change:transform}
+
+.fruit{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 14px 14px rgba(96,44,0,.2))}
+.fruit img{display:block;width:100%;height:auto}
+#can{position:absolute;left:0;top:0;z-index:3;touch-action:none;cursor:grab;will-change:transform;border-radius:14% / 8%}
+#can.held{cursor:grabbing}
+#can img{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 26px 24px rgba(84,36,0,.28))}
+.front{z-index:4}
+
+.copy{position:absolute;z-index:2;left:calc(var(--m) + 28px);top:calc(var(--strip) + 44px);width:min(27vw,380px);pointer-events:none}
+.copy h2{font:700 clamp(30px,3.1vw,46px)/1.02 var(--display);letter-spacing:-.005em;text-wrap:balance}
+.copy span{white-space:nowrap}
+.copy h2 span{display:inline-block}
+.copy p{margin-top:16px;max-width:27ch;text-wrap:pretty}
+
+.flavors{position:absolute;z-index:2;right:var(--m);top:var(--strip);width:min(25vw,320px);border-left:1px solid var(--c);transition:border-color .35s linear}
+.flavors button{display:flex;align-items:center;gap:18px;width:100%;height:72px;padding:0 24px;border-bottom:1px solid var(--c);font:700 24px/1 var(--display);text-align:left;transition:border-color .35s linear,background .2s linear,color .2s linear}
+.flavors img{height:52px;width:auto}
+.flavors button[aria-checked=true]{background:var(--c);color:var(--on)}
+@media (hover:hover){.flavors button[aria-checked=false]:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}}
+
+/* portrait: words on top, can, word, flavours along the bottom */
+@media (orientation:portrait){
+  :root{--m:40px}
+  .copy{left:calc(var(--m) + 24px);top:calc(var(--strip) + 28px);width:34vw}
+  .copy h2{font-size:38px}
+  .flavors{left:0;right:0;top:auto;bottom:0;width:auto;display:grid;grid-template-columns:repeat(4,1fr);border:0;border-top:1px solid var(--c);height:var(--bar)}
+  .flavors button{flex-direction:column;justify-content:center;gap:8px;height:100%;padding:0;border-bottom:0;border-right:1px solid var(--c);font-size:20px}
+  .flavors button:last-child{border-right:0}
+  .flavors img{height:74px}
+  :root{--bar:136px}
+  .v{bottom:var(--bar)}
+}
+@media (orientation:portrait) and (max-width:600px){
+  :root{--m:14px;--bar:calc(92px + env(safe-area-inset-bottom));--strip:42px}
+  .strip{display:block;padding:5px 20px;font-size:12px;line-height:16px;text-align:center;white-space:normal;text-wrap:balance}
+  .copy{left:calc(var(--m) + 12px);right:var(--m);width:auto;top:calc(var(--strip) + 14px)}
+  .copy h2{font-size:27px}
+  .copy p{margin-top:6px;font-size:15px;max-width:none}
+  .flavors button{font-size:13px;gap:5px;padding-bottom:env(safe-area-inset-bottom)}
+  .flavors img{height:50px}
+}
+@media (max-width:900px){.strip .l{display:none}.strip .s{display:inline}}
+/* sideways phone */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--m:max(20px,env(safe-area-inset-left));--strip:24px}
+  .strip{font-size:11.5px}
+  .copy{left:calc(var(--m) + 14px);top:calc(var(--strip) + 14px);width:27vw}
+  .copy h2{font-size:22px}
+  .copy p{font-size:13px;margin-top:6px;line-height:1.3}
+  .flavors{width:25vw}
+  .flavors button{height:42px;font-size:16px;gap:10px;padding:0 12px}
+  .flavors img{height:32px}
+}
+</style>
+</head>
+<body>
+<p class="strip"><span class="l">Unofficial design concept. Not affiliated with or endorsed by Fanta or The Coca-Cola Company. Nothing is for sale.</span><span class="s">Unofficial design concept, not affiliated with or endorsed by Fanta. Nothing is for sale.</span> <a href="credits.html">Credits</a></p>
+
+<main>
+  <i class="rule v" id="v1"></i><i class="rule v" id="v2"></i><i class="rule h" id="h1"></i><i class="rule h" id="h2"></i><i class="rule h" id="h3"></i>
+  <h1 id="word"></h1>
+  <div id="fruits" aria-hidden="true"></div>
+  <button id="can" type="button"><img src="img/can-orange.webp" alt="" draggable="false"></button>
+  <div class="copy">
+    <h2><span>Grab the can.</span> <span>Swing it.</span></h2>
+    <p id="facts" aria-live="polite"></p>
+  </div>
+  <div class="flavors" id="flavors" role="radiogroup" aria-label="Flavour"></div>
+</main>
+
+<script>
+// calories are the figures printed on each can
+const FLAVORS = {
+  orange:     { name:'Orange',     rows:['ORA','NGE'],     cal:160, fruit:['orange-3','orange-2','orange-5'] },
+  grape:      { name:'Grape',      rows:['GRAPE'],        cal:170, fruit:['grape-bunch','grape-a','grape-b'] },
+  pineapple:  { name:'Pineapple',  rows:['PINE','APPLE'],  cal:180, fruit:['pineapple-4','pineapple-5','pineapple-1'] },
+  strawberry: { name:'Strawberry', rows:['STRAW','BERRY'], cal:160, fruit:['strawberry-2','strawberry-5','strawberry-4'] },
+};
+const $ = s => document.querySelector(s), root = document.documentElement;
+const wordEl = $('#word'), canEl = $('#can'), canImg = $('#can img'), fruitsEl = $('#fruits'), listEl = $('#flavors');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const q = new URLSearchParams(location.search);
+let flavor = FLAVORS[q.get('flavor')] ? q.get('flavor') : 'orange';
+
+const REST = 14 * Math.PI / 180;          // resting tilt
+const L = {};                             // layout numbers, set by layout()
+const can = { x:0, y:0, a:REST, vx:0, vy:0, va:0 };
+let letters = [], fruits = [], held = null, touched = false, leaving = false;
+
+/* ---------- picker ---------- */
+for (const id in FLAVORS) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.id = id; b.setAttribute('role', 'radio');
+  b.innerHTML = `<img src="img/can-${id}-thumb.webp" alt="" width="111" height="220">${FLAVORS[id].name}`;
+  b.onclick = () => pick(id);
+  listEl.append(b);
+}
+listEl.onkeydown = e => {
+  const d = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key]; if (!d) return;
+  e.preventDefault();
+  const ids = Object.keys(FLAVORS); pick(ids[(ids.indexOf(flavor) + d + ids.length) % ids.length]);
+  listEl.querySelector('[aria-checked=true]').focus();
+};
+
+/* ---------- build one flavour ---------- */
+function show() {
+  const f = FLAVORS[flavor];
+  root.dataset.flavor = flavor;
+  wordEl.setAttribute('aria-label', 'Fanta ' + f.name);
+  canEl.setAttribute('aria-label', `Fanta ${f.name} can. Press to swing it.`);
+  canImg.srcset = `img/can-${flavor}-900.webp 455w, img/can-${flavor}.webp 808w`;
+  canImg.src = `img/can-${flavor}.webp`;
+  $('#facts').innerHTML = `Fanta ${f.name}, <span>12 fl oz.</span> <span>${f.cal} calories, no caffeine.</span>`;
+  fruitsEl.innerHTML = f.fruit.map((n, i) => `<div class="fruit${i === 1 ? ' front' : ''}"><img src="img/${n}.webp" alt=""></div>`).join('');
+  fruits = [...fruitsEl.children].map(el => ({ el, x:0, y:0, r:0, vx:0, vy:0, vr:0, s:calm.matches ? 1 : 0, vs:0 }));
+  layout(true);
+}
+function mark() {
+  for (const b of listEl.children) { const on = b.dataset.id === flavor; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+}
+
+/* ---------- layout: the word is fitted to the rules, the can hangs over it ---------- */
+const ctx = document.createElement('canvas').getContext('2d');
+const STROKE = .085, GAP = .1, TRACK = .07;
+function layout(rebuild) {
+  const W = innerWidth, H = document.body.clientHeight, cs = getComputedStyle(root);
+  const px = n => { const p = document.createElement('div'); p.style.cssText = `position:absolute;width:var(${n})`; document.body.append(p); const v = p.offsetWidth; p.remove(); return v; };
+  const m = px('--m'), strip = px('--strip'), tall = H > W, bar = tall ? px('--bar') : 0;
+  const f = FLAVORS[flavor], phone = tall && W < 600, rows = phone && (f.name.length > 7 || H > W * 1.9) ? f.rows : [f.rows.join('')];
+  if (rebuild || wordEl.children.length !== rows.length) {
+    wordEl.innerHTML = rows.map(r => `<span class="row" aria-hidden="true">${[...r].map(c => `<i>${c}</i>`).join('')}</span>`).join('');
+    letters = [...wordEl.querySelectorAll('i')].map((el, i) => ({ el, i, x:0, y:0, r:0, vx:0, vy:0, vr:0, s:calm.matches ? 1 : 0, vs:0 }));
+  }
+  ctx.font = `700 100px ${cs.getPropertyValue('--display')}`;
+  const t = ctx.measureText('H');
+  const base = (1 - (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent) / 100) / 2 + t.fontBoundingBoxAscent / 100;
+  const inner = W - 2 * m, maxCap = H * (H < 520 ? .38 : .32);
+  let y = H - bar - (tall ? m : Math.max(m * .75, 18));
+  L.bottom = y;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const el = wordEl.children[i], n = el.children.length;
+    el.style.fontSize = ''; for (const c of el.children) c.style.marginRight = '';
+    // Pally's letters bounce, so the rules sit at their average top and foot, and the outer ink touches the uprights
+    const ink = [...rows[i]].map(c => ctx.measureText(c)), mean = k => ink.reduce((v, g) => v + g[k], 0) / n / 100, z = ink[n - 1];
+    const foot = mean('actualBoundingBoxDescent') + STROKE / 2, cap = mean('actualBoundingBoxAscent') + STROKE / 2 + foot;
+    const lead = -ink[0].actualBoundingBoxLeft / 100 - STROKE / 2, tail = (z.width - z.actualBoundingBoxRight) / 100 - STROKE / 2;
+    const w = el.offsetWidth / 100 - TRACK - lead - tail, fs = Math.min(inner / w, maxCap / cap);
+    // a row stopped by the height limit is tracked out so it still touches both rules
+    const extra = (inner - w * fs) / (n - 1);
+    el.style.fontSize = fs + 'px';
+    [...el.children].forEach((c, k) => c.style.marginRight = k < n - 1 ? TRACK * fs + extra + 'px' : 0);
+    el.style.transform = `translate(${m - lead * fs}px,${y - (base + foot) * fs}px)`;
+    L.top = y - cap * fs; L.cap = cap * fs;
+    y = L.top - GAP * L.cap;
+  }
+  const headroom = phone ? $('.copy').getBoundingClientRect().bottom + 2 : strip + H * .035;
+  const foot = L.top + L.cap * (tall ? .74 : .62);
+  L.h = Math.min((foot - headroom) / 1.07, W * (phone ? 1.35 : tall ? .92 : .6)); L.w = L.h * 808 / 1600;
+  L.x = W * (tall && !phone ? .57 : .5); L.y = foot - L.h * .525; L.W = W; L.H = H;
+  canEl.style.width = L.w + 'px'; canEl.style.height = L.h + 'px';
+  canImg.sizes = Math.ceil(L.w) + 'px';
+  const set = (id, n, v) => $(id).style.setProperty(n, Math.round(v) + 'px');
+  set('#v1', '--x', m); set('#v2', '--x', W - m); set('#h1', '--y', L.top); set('#h2', '--y', L.bottom); set('#h3', '--y', tall ? y + GAP * L.cap : L.bottom);
+  // fruit sits around the can: [across, down, width, turn] in can heights
+  const reach = Math.min(1, Math.min(L.x, W - L.x) / (L.h * .62));
+  const spots = { 'grape-bunch':[-.47,-.02,.25,9], 'pineapple-4':[-.46,.02,.27,-12], 'orange-5':[.4,-.2,.13,38], 'grape-a':[.45,.27,.13,18], 'grape-b':[.4,-.2,.11,-10], 'pineapple-5':[.43,.2,.17,12], 'pineapple-1':[.4,-.2,.12,-16] };
+  const def = [[-.46,.13,.36,-12],[.46,.26,.3,14],[.4,-.2,.16,-18]];
+  fruits.forEach((o, i) => {
+    const [dx, dy, w, turn] = spots[f.fruit[i]] || def[i];
+    o.hx = L.x + dx * reach * L.h; o.hy = L.y + (dy + (tall && !phone && !i ? .13 : 0)) * L.h; o.w = w * L.h * (reach < .8 ? .86 : 1); o.turn = turn; o.el.style.width = o.w + 'px';
+    const im = o.el.firstChild, set = () => { o.h = o.w * im.naturalHeight / im.naturalWidth || o.w; };
+    if (!tall && o.hx + o.w / 2 > listEl.offsetLeft) o.hy = Math.max(o.hy, listEl.offsetTop + listEl.offsetHeight + o.w * .7);   // keep clear of the flavour list
+    im.complete ? set() : im.onload = set; o.h ||= o.w;
+  });
+  // centre of each letter at rest
+  for (const o of letters) { const s = o.el.style.transform; o.el.style.transform = 'none'; const b = o.el.getBoundingClientRect(); o.el.style.transform = s; o.hx = b.left + b.width / 2; o.hy = b.top + b.height * .5; o.R = b.width / 2; }
+  if (calm.matches) Object.assign(can, { x:L.x, y:L.y, a:REST });
+  draw(0);
+}
+
+/* ---------- weight ---------- */
+const turnDiff = a => { const d = (a - REST) % (2 * Math.PI); return d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d; };
+function step(dt) {
+  const k = L.h / 700;                                    // same feel on every screen
+  let ax = 0, ay = 0, aa = 0;
+  if (held) {
+    // the finger pulls on the exact spot it grabbed; the rest of the can hangs from there
+    const c = Math.cos(can.a), s = Math.sin(can.a), rx = held.lx * c - held.ly * s, ry = held.lx * s + held.ly * c;
+    const fx = 1100 * (held.x - can.x - rx) - 46 * (can.vx - can.va * ry), fy = 1100 * (held.y - can.y - ry) - 46 * (can.vy + can.va * rx);
+    const I = (L.w * L.w + L.h * L.h) / 12;
+    ax = fx; ay = fy + 2600 * k; aa = (rx * fy - ry * fx) / I - 2.6 * can.va;
+  } else {
+    const hy = leaving ? -L.h * .8 : L.y, kp = leaving ? 190 : 88;
+    ax = kp * (L.x - can.x) - 10.5 * can.vx; ay = kp * (hy - can.y) - 10.5 * can.vy;
+    aa = -46 * turnDiff(can.a) - 3.4 * can.va;
+  }
+  can.vx += ax * dt; can.vy += ay * dt; can.va = Math.max(-16, Math.min(16, can.va + aa * dt));
+  can.x += can.vx * dt; can.y += can.vy * dt; can.a += can.va * dt;
+
+  // whatever the can sweeps through gets carried along, then springs home
+  const ux = -Math.sin(can.a), uy = Math.cos(can.a), half = L.h / 2 - L.w / 2;
+  const push = (o, R, give, stiff, damp) => {
+    const px = o.hx + o.x - can.x, py = o.hy + o.y - can.y, t = Math.max(-half, Math.min(half, px * ux + py * uy));
+    const dx = px - ux * t, dy = py - uy * t, d = Math.hypot(dx, dy) || 1, near = 1 - d / (L.w / 2 + R * .8);
+    if (near > 0) {
+      const cvx = can.vx - can.va * py, cvy = can.vy + can.va * px, g = give * Math.min(1, near * 1.8) * dt;
+      o.vx += cvx * g; o.vy += cvy * g; o.vr += (dx * cvy - dy * cvx) / d * g * .035 / k;
+    }
+    o.vx += (-stiff * o.x - damp * o.vx) * dt; o.vy += (-stiff * o.y - damp * o.vy) * dt; o.vr += (-stiff * o.r - damp * o.vr) * dt;
+    o.x += o.vx * dt; o.y += o.vy * dt; o.r += o.vr * dt;
+    o.vs += (260 * (1 - o.s) - 17 * o.vs) * dt; o.s += o.vs * dt;
+  };
+  for (const o of letters) if (!(o.wait > 0)) push(o, o.R, 30, 170, 8); else o.wait -= dt;
+  for (const o of fruits) if (!(o.wait > 0)) push(o, o.w / 2, 12, 60, 5); else o.wait -= dt;
+}
+function draw(t) {
+  canEl.style.transform = `translate3d(${can.x - L.w / 2}px,${can.y - L.h / 2}px,0) rotate(${can.a}rad)`;
+  for (const o of letters) o.el.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r}deg) scale(${Math.max(0, o.s)})`;
+  fruits.forEach((o, i) => {
+    const bob = calm.matches ? 0 : Math.sin(t / 1100 + i * 2.1);
+    o.el.style.transform = `translate3d(${o.hx + o.x - o.w / 2}px,${o.hy + o.y + bob * 7 - o.h / 2}px,0) rotate(${o.turn + o.r + bob * 2}deg) scale(${Math.max(0, o.s)})`;
+  });
+}
+let last = 0, acc = 0, idle = 0;
+function frame(t) {
+  acc += Math.min(.05, (t - last) / 1000 || 0); last = t;
+  for (; acc > 1 / 240; acc -= 1 / 240) step(1 / 240);
+  if (!touched && t - idle > 5200) { idle = t; can.va += 3.4; can.vx += L.w * 1.2; }   // a nudge until someone grabs it
+  draw(t); requestAnimationFrame(frame);
+}
+
+/* ---------- hands ---------- */
+canEl.onpointerdown = e => {
+  if (e.button || leaving) return;
+  canEl.setPointerCapture(e.pointerId); touched = true;
+  const dx = e.clientX - can.x, dy = e.clientY - can.y, c = Math.cos(can.a), s = Math.sin(can.a);
+  held = { id:e.pointerId, x:e.clientX, y:e.clientY, lx:dx * c + dy * s, ly:-dx * s + dy * c };
+  canEl.classList.add('held');
+};
+canEl.onpointermove = e => {
+  if (!held || e.pointerId !== held.id) return;
+  if (calm.matches) { can.x += e.clientX - held.x; can.y += e.clientY - held.y; draw(0); }
+  held.x = e.clientX; held.y = e.clientY;
+};
+canEl.onpointerup = canEl.onpointercancel = canEl.onlostpointercapture = () => {
+  if (!held) return; held = null; canEl.classList.remove('held');
+  if (calm.matches) { can.x = L.x; can.y = L.y; draw(0); }
+};
+canEl.onclick = e => { if (!e.detail && !calm.matches) { touched = true; can.va += 9; can.vx += L.w * 3; } };   // keyboard
+canEl.ondragstart = e => e.preventDefault();
+
+/* ---------- change flavour: the can is pulled out, the next one drops in ---------- */
+const stagger = () => { letters.forEach((o, i) => o.wait = i * .035); fruits.forEach((o, i) => o.wait = .25 + i * .09); };
+function drop() { Object.assign(can, { x:L.x + L.w * .1, y:-L.h * .62, a:REST + .5, vx:0, vy:L.h * 3.2, va:-2 }); }
+let swap;
+function pick(id) {
+  if (id === flavor) return;
+  flavor = id; touched = true; mark();
+  if (calm.matches) return show();
+  held = null; leaving = true; can.va += 5; clearTimeout(swap);
+  const next = new Image(); next.src = `img/can-${id}${L.w * devicePixelRatio > 455 ? '' : '-900'}.webp`;
+  Promise.all([next.decode().catch(() => {}), new Promise(r => swap = setTimeout(r, 230))]).then(() => {
+    if (flavor !== id) return;
+    leaving = false; show(); stagger(); drop();
+  });
+}
+
+/* ---------- start ---------- */
+mark();
+const face = document.fonts.load('700 100px Pally', 'ORANGE').catch(() => {});
+Promise.race([face, new Promise(r => setTimeout(r, 2500))]).then(() => {     // never wait on the font host for long
+  show();
+  face.then(() => layout());
+  addEventListener('resize', () => layout());
+  if (calm.matches) return;
+  stagger(); Object.assign(can, { y:-L.h }); draw(0);
+  canImg.decode().catch(() => {}).then(() => { drop(); requestAnimationFrame(t => { last = idle = t; frame(t); }); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1f3f">
+<title>Crunch louder: an unofficial Vlasic design concept</title>
+<meta name="description" content="Unofficial design concept for a pickle jar you open with your finger. Not affiliated with Vlasic. Nothing is for sale.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bevellier@900&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700&display=swap">
+<link rel="icon" href="img/chip-b.webp">
+<link rel="preload" as="image" href="img/jar.webp">
+<style>
+:root{
+  --green:#2f6b1c; --green-deep:#17390d; --brine:#f1efc4; --navy:#0b1f3f; --yellow:#ffe70a;
+  --display:'Bevellier',Impact,sans-serif; --text:'Switzer',system-ui,sans-serif;
+  --strip:34px; --jh:min(84svh,60vw); --jw:calc(var(--jh)*.633);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--green)}
+body{font:500 17px/1.5 var(--text);color:var(--brine);background:var(--green);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:4px}
+
+.strip{position:fixed;inset:0 0 auto;z-index:50;min-height:var(--strip);padding:7px 16px;background:var(--navy);color:#fff;font-size:13px;line-height:20px;text-align:center}
+
+/* ---- the jar ---- */
+.hero{position:relative;height:100svh;min-height:340px;overflow:clip;isolation:isolate;user-select:none;-webkit-user-select:none}
+h1{position:absolute;inset:var(--strip) 0 0;z-index:1;display:flex;flex-direction:column;justify-content:center;font:900 var(--fs)/.8 var(--display);letter-spacing:-.01em;color:var(--brine);--fs:min(28vw,46svh)}
+h1 .ln{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--jw)*.7)}
+h1 .ln b{font-weight:inherit;display:block;will-change:transform}
+h1 .ln b:first-child{text-align:right}
+.layer{position:absolute;inset:0;pointer-events:none}
+#back{z-index:2}#front{z-index:4}
+.layer img{position:absolute;left:0;top:0;max-width:none;will-change:transform;visibility:hidden}
+.jar{position:absolute;z-index:3;left:50%;bottom:max(16px,2.6svh);width:var(--jw);height:var(--jh);margin-left:calc(var(--jw)/-2);transform-origin:50% 100%;will-change:transform}
+.jar>img{width:100%;height:100%;filter:drop-shadow(calc(var(--jw)*.05) calc(var(--jw)*.035) calc(var(--jw)*.03) rgb(12 38 4/.5))}
+#lid{position:absolute;left:4.62%;top:2.55%;width:89.92%;aspect-ratio:1070/147;will-change:transform;z-index:2}
+#lid canvas{display:block;width:100%;height:100%}
+.jar button{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:inherit}
+#grip{inset:-45px -14px -34px;cursor:grab;touch-action:pan-y}
+#grip:active{cursor:grabbing}
+#body{left:0;right:0;top:15%;bottom:0;touch-action:pan-y}
+
+/* the label's own speech bubble, saying what to do */
+.cue{position:absolute;z-index:5;width:132px;height:104px;pointer-events:none;color:var(--navy);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.cue svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--yellow)}
+.cue span{position:absolute;inset:0 0 22px;display:grid;place-items:center;text-align:center;font:900 25px/.92 var(--display)}
+.cue{left:calc(50% + var(--jw)*.34);bottom:calc(max(16px,2.6svh) + var(--jh)*.985);transform-origin:20% 100%}
+.cue.off{opacity:0;transform:scale(.6)}
+.open .cue{left:calc(50% + var(--jw)*.47);bottom:calc(max(16px,2.6svh) + var(--jh)*.26);transform-origin:0 100%}
+
+/* ---- the range ---- */
+.range{background:var(--brine);color:var(--green-deep);padding:clamp(64px,9vw,128px) clamp(20px,5vw,72px) clamp(56px,7vw,104px)}
+.wrap{max-width:1240px;margin:auto}
+h2{font:900 clamp(56px,9.4vw,148px)/.84 var(--display);text-wrap:balance}
+.jars{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(36px,5vw,72px)}
+.jars img{width:100%;height:auto;aspect-ratio:.65;object-fit:contain;object-position:50% 100%;filter:drop-shadow(10px 8px 10px rgb(60 70 10/.28))}
+h3{font:900 clamp(30px,3.4vw,52px)/.9 var(--display);margin-top:clamp(16px,2vw,28px)}
+.jars p{margin-top:8px;max-width:30ch;color:#2d4a22;text-wrap:balance}
+footer{background:var(--green-deep);padding:32px clamp(20px,5vw,72px) 40px;font-size:15px;color:#dfe3b4}
+footer p{max-width:70ch}
+
+@media (max-aspect-ratio:1/1){
+  :root{--jh:min(64svh,134vw)}
+  h1{--fs:min(36.4vw,22svh);justify-content:flex-end;padding-bottom:calc(var(--jh)*.895 + 2.6svh)}
+  h1 .ln{display:flex;justify-content:center;column-gap:0}
+}
+@media (max-width:640px){
+  :root{--strip:48px}
+  .strip{font-size:12px;line-height:17px}
+  .cue{width:112px;height:88px;left:auto;right:8px}.cue span{font-size:21px;bottom:18px}
+  .open .cue{left:auto;right:8px;bottom:calc(max(16px,2.6svh) + var(--jh)*.04)}
+  .jars{grid-template-columns:1fr;gap:36px}
+  .jars li{display:grid;grid-template-columns:44% 1fr;gap:20px;align-items:center}
+  h3{margin-top:0;font-size:40px}
+}
+@media (max-aspect-ratio:1/1){   /* no free space beside the lid here: the bubble sits on the glass under it, pointing up, clear of the headline */
+  .hero:not(.open) .cue{left:calc(50% - var(--jw)*.43);right:auto;bottom:calc(max(16px,2.6svh) + var(--jh)*.70);height:calc(var(--jh)*.17);width:calc(var(--jh)*.215);transform-origin:20% 0}
+  .hero:not(.open) .cue svg{transform:scaleY(-1)}
+  .hero:not(.open) .cue span{inset:21% 0 0;font-size:calc(var(--jh)*.04)}
+}
+@media (max-aspect-ratio:1/1) and (max-height:640px){:root{--jh:58svh}}   /* small phones: the notice runs to three lines */
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+  .strip{font-size:12px;line-height:16px;padding-block:5px}:root{--strip:26px}
+  .cue{width:100px;height:79px;bottom:calc(max(16px,2.6svh) + var(--jh)*.78);left:calc(50% + var(--jw)*.5)}.cue span{font-size:19px;bottom:16px}
+}
+</style>
+</head>
+<body>
+<p class="strip">Unofficial design concept. Not affiliated with or endorsed by Vlasic or Conagra Brands. Nothing is for sale. <a href="credits.html">Credits</a></p>
+
+<main>
+<section class="hero" id="hero">
+  <h1 aria-label="Crunch louder">
+    <span class="ln" aria-hidden="true"><b>CRU</b><b>NCH</b></span>
+    <span class="ln" aria-hidden="true"><b>LOU</b><b>DER</b></span>
+  </h1>
+  <div class="layer" id="back"></div>
+  <div class="jar" id="jar">
+    <img src="img/jar.webp" width="1190" height="1880" alt="A 24 ounce jar of Vlasic Kosher Dill Spears" draggable="false">
+    <button id="body" aria-label="Tap the jar: more pickles jump out" tabindex="-1"></button>
+    <div id="lid"><canvas width="1070" height="147"></canvas><button id="grip" aria-label="Twist the lid off"></button></div>
+  </div>
+  <div class="layer" id="front"></div>
+  <p class="cue" id="cue" aria-live="polite">
+    <svg viewBox="0 0 132 104" preserveAspectRatio="none" aria-hidden="true"><path d="M66 0c38 0 66 17 66 41S104 82 66 82c-8 0-16-.8-23-2.3L9 104l10-34C7 63 0 53 0 41 0 17 28 0 66 0z"/></svg>
+    <span>Twist the<br>lid off</span>
+  </p>
+</section>
+
+<section class="range">
+  <div class="wrap">
+    <h2>Speared, sliced or left alone</h2>
+    <ul class="jars">
+      <li><img src="img/jar-spears.webp" width="650" height="1000" loading="lazy" alt="Jar of Vlasic Kosher Dill Spears"><div><h3>Kosher Dill Spears</h3><p>Cut lengthwise, to eat straight from the jar.</p></div></li>
+      <li><img src="img/jar-stackers.webp" width="644" height="1000" loading="lazy" alt="Jar of Vlasic Stackers Kosher Dill"><div><h3>Stackers Kosher&nbsp;Dill</h3><p>Long flat slices, made for sandwiches.</p></div></li>
+      <li><img src="img/jar-wholes.webp" width="655" height="1000" loading="lazy" alt="Jar of Vlasic Kosher Dill Wholes"><div><h3>Kosher Dill Wholes</h3><p>The whole pickle. Any cutting is up to you.</p></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>A design exercise, made without Vlasic’s involvement. Vlasic and its label belong to Conagra Brands. <a href="credits.html">Where every picture came from</a></p></div></footer>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const hero = $('hero'), jar = $('jar'), lid = $('lid'), grip = $('grip'), cue = $('cue');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const ctx = lid.firstElementChild.getContext('2d');
+const words = [...document.querySelectorAll('h1 b')];
+const load = src => { const i = new Image(); i.src = src; return i; };
+const lidImg = load('img/lid.webp'), print = load('img/lid-print.webp');
+
+/* The lid is the photo of the real one. Its printed band is unwrapped to a 72 degree strip
+   (it repeats five times round), so turning it is re-wrapping the photo round the cylinder. */
+const SK = { x: 10, w: 1048, y: 33, h: 110 }, STEP = Math.PI * 2 / 5, START = Math.asin((588 - 999) / 532);
+let drawn = null;
+function drawLid(rot) {
+  if (!print.complete || !lidImg.complete || !lidImg.naturalWidth || drawn === rot) return;
+  drawn = rot;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, 1070, 147); ctx.drawImage(lidImg, 0, 0);
+  ctx.globalCompositeOperation = 'source-atop';
+  const pw = print.naturalWidth, R = SK.w / 2;
+  for (let x = 0; x < SK.w; x += 2) {
+    const u = (((Math.asin((x + 1 - R) / (R + 8)) - START - rot) / STEP) % 1 + 1) % 1;
+    ctx.drawImage(print, Math.min(u * pw, pw - 2), 0, 2, 110, SK.x + x, SK.y, 2, SK.h);
+  }
+  const g = ctx.createLinearGradient(SK.x, 0, SK.x + SK.w, 0);   // the studio light stays put while the print turns
+  [[0, .42], [.06, .2], [.5, .13], [.85, 0], [.96, .06], [1, .3]].forEach(([p, a]) => g.addColorStop(p, `rgba(0,20,70,${a})`));
+  ctx.fillStyle = g; ctx.fillRect(SK.x, SK.y, SK.w, SK.h);
+}
+
+/* name, width in jar widths, layer (0 behind the jar, 1 level, 2 close), resting place on a wide and a tall screen: x, y (share of the hero), angle */
+const CAST = [
+  ['gherkin-a', .50, 2, [.155, .77, -14], [.16, .925, -18]],
+  ['spear-a',   .20, 1, [.845, .60,  24], [.935, .64,  10]],
+  ['chip-d',    .27, 2, [.760, .47,  12], [.895, .435, 10]],
+  ['whole',     .40, 0, [.075, .34, -28], [.05, .24, -30]],
+  ['dill-a',    .34, 0, [.285, .13,  30], [.33, .36,  40]],
+  ['chip-b',    .22, 1, [.255, .47, -10], [.07, .52, -10]],
+  ['half',      .36, 1, [.935, .25, -20], [.93, .12, -14]],
+  ['clove',     .13, 2, [.665, .84,  30], [.95, .80,  30]],
+  ['gherkin-b', .23, 0, [.955, .84,  20], [.40, .085, 66]],
+  ['dill-b',    .34, 1, [.785, .88, -62], [.82, .94, -58]],
+  ['chip-c',    .19, 0, [.330, .87,  18], [.04, .71,  18]],
+  ['garlic',    .25, 0, [.040, .58, -12], [.09, .395, -12]],
+  ['gherkin-c', .46, 2, [.060, .08,  18], null],          // no room for it on a tall screen
+];
+const EXTRA = ['chip-b', 'gherkin-b', 'chip-d', 'half', 'clove', 'chip-c', 'spear-a', 'gherkin-a'], MAX = 24;
+const cache = [...new Set(CAST.map(c => c[0]))].map(n => load(`img/${n}.webp`));
+
+let W, H, JW, JH, tall, mouth;
+function measure() {
+  W = hero.clientWidth; H = hero.clientHeight; JW = jar.offsetWidth; JH = jar.offsetHeight;
+  tall = W <= H; mouth = { x: W / 2, y: jar.offsetTop + JH * .05 };
+  bits.forEach(size); wake();
+}
+const size = b => b.el.style.width = Math.max(b.w * JW, 30) + 'px';
+
+const bits = [];
+let open = false, turned = 0, rot = 0, spin = 0, lead = 0, lean = 0, leanV = 0, aim = 0, extra = 0, taps = 0;
+const cap = { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, finger = { x: -1e4, y: -1e4 };
+const NEED = 1.45;   // radians of twist before the lid lets go, about a quarter turn like the real one
+
+function toss([name, w, z, wide, high], delay) {
+  if (tall && !high) return;
+  const el = document.createElement('img');
+  el.src = `img/${name}.webp`; el.alt = ''; el.draggable = false;
+  el.style.filter = z ? 'drop-shadow(0 0 9px rgb(14 40 6/.42))' : 'brightness(.82) blur(1.5px)';
+  $('back').append(el);
+  const b = { el, w: w * (z === 2 ? 1.12 : z ? 1 : .86), z, wide, high, seed: Math.random() * 9 };
+  size(b); bits.push(b); launch(b, delay);
+}
+function launch(b, delay = 0) {
+  b.t = -delay; b.out = false; b.falling = false;
+  if (b.el.parentNode !== $('back')) $('back').append(b.el);
+  b.x = mouth.x + (Math.random() - .5) * JW * .42; b.y = mouth.y + JH * .3;
+  b.vx = (Math.random() - .5) * JW * 2.2; b.vy = -JH * (3.1 + Math.random() * 1.3);
+  b.r = Math.random() * 360 - 180; b.vr = (Math.random() - .5) * 500;
+  if (calm.matches) { const h = tall && b.high || b.wide; b.t = 9; b.out = true; b.x = h[0] * W; b.y = h[1] * H; b.r = h[2]; b.vx = b.vy = b.vr = 0; if (b.z) $('front').append(b.el); }
+  b.el.style.visibility = calm.matches ? 'visible' : 'hidden';
+}
+function burst() {
+  if (!open) return;
+  for (let i = 0; i < 4; i++) {
+    if (bits.length < MAX) {
+      const a = Math.random(), side = extra++ % 2, x = side ? .7 + a * .27 : .03 + a * .27, y = .1 + Math.random() * .82, r = Math.random() * 120 - 60;
+      toss([EXTRA[extra % EXTRA.length], .17 + Math.random() * .12, extra % 3, [x, y, r], [side ? .72 + a * .25 : .03 + a * .25, y, r]], i * .05);
+    } else { const b = bits.shift(); bits.push(b); launch(b, i * .05); }
+  }
+  leanV += (Math.random() < .5 ? -1 : 1) * 26; kick();
+  if (++taps > 1) cue.classList.add('off');
+}
+function kick() {
+  if (calm.matches) return;
+  words.forEach((w, i) => w.animate([
+    { transform: 'none' },
+    { transform: `translate(${(i % 2 ? 1 : -1) * 2.2}%,${i < 2 ? -3 : 3}%) rotate(${(i % 2 ? 1 : -1) * (i < 2 ? -1.6 : 1.6)}deg)`, offset: .18, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    { transform: 'none' }], { duration: 520, easing: 'ease-out' }));
+}
+function say(html) { cue.querySelector('span').innerHTML = html; cue.classList.remove('off'); }
+function pop() {
+  open = true; taps = 0; hero.classList.add('open'); $('body').tabIndex = 0;
+  grip.setAttribute('aria-label', 'Put the lid back on'); say('Tap for<br>more');
+  cap.vy = -JH * 2.6; cap.vx = JW * .9; cap.vr = 190; spin = Math.sign(spin || 1) * 9; leanV -= 40;
+  CAST.forEach((c, i) => toss(c, i * .035)); kick(); wake();
+}
+function shut() {
+  open = false; turned = 0; spin = 0; hero.classList.remove('open'); $('body').tabIndex = -1;
+  grip.setAttribute('aria-label', 'Twist the lid off'); say('Twist the<br>lid off');
+  bits.forEach(b => { b.falling = true; b.vy = -JH * Math.random() * .6; }); wake();
+}
+function twist(a) {
+  if (open) return;
+  rot += a; turned += Math.abs(a); spin = a * 30; lean += a * 1.1;
+  if (turned > .12) cue.classList.add('off');
+  if (turned >= NEED) pop(); else wake();
+}
+
+/* ---- input ---- */
+let hold = null;
+grip.addEventListener('pointerdown', e => { hold = { x: e.clientX, x0: e.clientX, moved: false, wasOpen: open }; try { grip.setPointerCapture(e.pointerId); } catch {} });
+grip.addEventListener('pointermove', e => {
+  if (!hold) return;
+  const dx = e.clientX - hold.x; hold.x = e.clientX;
+  if (Math.abs(e.clientX - hold.x0) > 6) hold.moved = true;
+  twist(dx / (JW * .44));
+});
+const drop = () => { if (hold) setTimeout(() => hold = null); };
+grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
+grip.addEventListener('click', () => {            // a plain tap (or Enter) gives it a third of a twist
+  if (hold && (hold.moved || hold.wasOpen !== open)) return;
+  if (open) return shut();
+  let n = 12; const go = () => { twist(NEED / 35); if (--n && !open) requestAnimationFrame(go); }; go();
+});
+$('body').addEventListener('click', () => open ? burst() : (leanV += 34, nudge()));
+hero.addEventListener('pointerdown', e => { aim = e.clientX / W * 2 - 1; if (!open) leanV += aim * 22; wake(); });
+hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); finger.x = e.clientX; finger.y = e.clientY - b.top; aim = e.clientX / W * 2 - 1; wake(); });
+hero.addEventListener('pointerleave', () => { aim = 0; finger.x = -1e4; });
+hero.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { aim = 0; finger.x = -1e4; } });
+
+let shy = 0;
+const nudge = () => { if (!open && !calm.matches) { shy = 1; wake(); } };
+
+/* ---- one loop, asleep when nothing moves or the jar is off screen ---- */
+let raf = 0, last = 0, seen = true;
+function wake() { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(hero);
+
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, .033); last = now; raf = 0;
+  const still = calm.matches, T = now / 1000;
+  // jar leans after the finger, the lid's print leads it
+  leanV += ((still ? 0 : aim * 2.4) - lean) * 130 * dt - leanV * 9 * dt; lean += leanV * dt;
+  lead += ((still ? 0 : aim * .22) - lead) * Math.min(1, 10 * dt);
+  if (shy > 0) shy = Math.max(0, shy - dt / .9);
+  const wiggle = shy ? Math.sin((1 - shy) * Math.PI * 3) * shy * .34 : 0;
+  if (!hold) { spin *= Math.exp(-dt * (open ? 1.6 : 9)); if (open && !still) spin += .5 * dt; rot += spin * dt; }
+  drawLid(rot + lead + wiggle);
+  jar.style.transform = `rotate(${lean.toFixed(3)}deg)`;
+
+  const t = open ? (tall ? { x: JW * .17, y: -JH * .235, r: 13 } : { x: JW * .60, y: -JH * .015, r: 19 }) : { x: 0, y: -turned / NEED * JH * .011 - Math.abs(wiggle) * JH * .012, r: wiggle * 2 };
+  if (open && !still) { t.y += Math.sin(T * 1.1) * JH * .008; t.r += Math.sin(T * .8) * 2; }
+  const k = open ? 38 : 150, c = open ? 7 : 22;
+  for (const p of ['x', 'y', 'r']) { const v = 'v' + p; if (still) { cap[p] = t[p]; cap[v] = 0; } else { cap[v] += (t[p] - cap[p]) * k * dt - cap[v] * c * dt; cap[p] += cap[v] * dt; } }
+  lid.style.transform = `translate(${cap.x.toFixed(2)}px,${cap.y.toFixed(2)}px) rotate(${(cap.r - (open ? lean : 0)).toFixed(2)}deg)`;
+
+  for (let i = bits.length; i--;) {
+    const b = bits[i]; b.t += dt;
+    if (b.t < 0) continue;
+    b.el.style.visibility = 'visible';
+    const home = tall && b.high || b.wide, hw = b.el.offsetWidth / 2, hh = b.el.offsetHeight / 2;
+    if (b.falling) {
+      b.vy += JH * 5 * dt;
+      if (b.y - Math.max(hw, hh) * 1.5 > H || still) { b.el.remove(); bits.splice(i, 1); continue; }
+    } else if (!still) {
+      const pull = Math.min(1, Math.max(0, (b.t - .2) / .5));          // up out of the mouth first, then over to its place
+      const hx = home[0] * W + Math.sin(T * .5 + b.seed) * JW * .02 + aim * (b.z - .6) * JW * -.035, hy = home[1] * H + Math.cos(T * .62 + b.seed * 2) * JW * .028;
+      b.vx += (hx - b.x) * 22 * pull * dt - b.vx * (1 + 5 * pull) * dt;
+      b.vy += (hy - b.y) * 22 * pull * dt - b.vy * (1 + 5 * pull) * dt + JH * 4 * (1 - pull) * dt;
+      b.vr += (home[2] + Math.sin(T * .4 + b.seed) * 5 - b.r) * 16 * pull * dt - b.vr * 4 * pull * dt;
+      const dx = b.x - finger.x, dy = b.y - finger.y, d = Math.hypot(dx, dy), reach = JW * .3;
+      if (b.t > 1 && d < reach) { const f = (1 - d / reach) * JW * 14 * dt / (d || 1); b.vx += dx * f; b.vy += dy * f; b.vr += dx * f * .25; }
+    }
+    b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt;
+    if (!b.out && b.y + Math.max(hh, hw) < mouth.y + JH * .03) { b.out = true; if (b.z) $('front').append(b.el); }   // clear of the rim: may pass in front
+    b.el.style.transform = `translate(${(b.x - hw).toFixed(1)}px,${(b.y - hh).toFixed(1)}px) rotate(${b.r.toFixed(1)}deg)`;
+  }
+  const busy = open && !still || bits.length && !still || shy || Math.abs(leanV) > .02 || Math.abs(lean - (still ? 0 : aim * 2.4)) > .01 || Math.abs(cap.vy) > .05 || Math.abs(spin) > .01 || drawn === null;
+  if (busy) wake2();
+}
+function wake2() { if (!raf && seen) raf = requestAnimationFrame(tick); }
+
+addEventListener('resize', measure);
+measure();
+Promise.allSettled([lidImg.decode(), print.decode()]).then(() => { drawn = null; wake(); nudge(); setTimeout(() => { if (!turned) nudge(); }, 2600); });
+window.__pickle = { pop: () => { if (!open) pop(); }, burst, shut, get state() { return { open, turned, bits: bits.length, out: bits.filter(b => b.out).length }; } };
+})();
+</script>
+</body>
+</html>
