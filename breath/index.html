@@ -111,9 +111,9 @@ h3{font-size:clamp(28px,2.5vw,38px)}
   .bar{padding-top:12px}
   .bar .btn{padding:12px 16px}
   h1{bottom:30%;column-gap:150px;font-size:clamp(44px,7.4vw,70px)}
-  .brand small{margin-top:4px;font-size:14px}
-  .count{top:68px;font-size:17px}
-  .flower{--h:74%}
+  .brand small{display:none}   /* sideways phone: the counting line needs this row to itself */
+  .count{top:74px;font-size:17px}
+  .flower{--h:70%}
   .where{min-height:420px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
