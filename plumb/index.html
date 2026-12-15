@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plumb · Invoices checked, payments lined up (concept project)</title>
+<meta name="description" content="Plumb checks every invoice a builder gets against the purchase order and the job, and lines up the payment. Concept project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-8 0 48 48'><rect x='-8' width='48' height='48' rx='11' fill='%23141512'/><g fill='%23FF5A1F' transform='translate(4 6) scale(.75)'><rect x='15' width='2' height='12'/><path d='M11.500 15.500h9L26 25 16 48 6 25z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="6 0 20 48"><rect x="15.1" y="0" width="1.8" height="12"/><rect x="13" y="10.5" width="6" height="6" rx="1"/><path d="M11.5 15.5h9L26 25 16 48 6 25z"/></symbol>
+  <symbol id="sbar" viewBox="0 0 70 14"><g stroke="none"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><circle cx="33" cy="12" r="1.7"/><rect x="48" y="3" width="17" height="8" rx="2"/><rect x="68" y="5" width="1.6" height="4" rx=".8" opacity=".45"/></g><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M26 5.6a10 10 0 0 1 14 0M28.7 8.6a6.2 6.2 0 0 1 8.6 0"/></g><rect x="46" y="1" width="21" height="12" rx="3.6" fill="none" stroke-width="1" opacity=".45"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M17 7L7 17M16 17H7V8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 14.5h3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-dup" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V4M17 20v-7M21.500 20h-19"/></symbol>
+  <symbol id="i-job" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2.500 21h19M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.500V11M15 9.500V11M12 9.500V13h-1M9 15.500c1.800 1.400 4.200 1.400 6 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+</svg>
+
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Plumb, back to top"><svg><use href="#mark"/></svg>Plumb</a>
+  <nav id="nav" popover aria-label="Main"><a class="lk" href="#how">How it works</a><a class="lk" href="#results">Results</a><a class="lk" href="#questions">Questions</a></nav>
+  <a class="btn ink cta" href="#demo">Book a demo</a>
+  <button class="menu" popovertarget="nav" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.500h16M4 15.500h16"/></svg></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-t">
+      <h1>Invoices checked. Payments lined up. <b>You just approve.</b></h1>
+      <div>
+        <p class="lead">Invoices ready to pay in 2 days instead of 9, and 11 hours a week back for your office.</p>
+        <a class="btn acc cta big" href="#demo">Book a demo</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="fit desk" data-screen="dash" role="img" aria-label="The Plumb dashboard: money in, money out, and 23 invoices waiting, 3 of which need you"></div>
+      <div class="fit hand" data-screen="home" role="img" aria-label="The Plumb phone app: 6 payments checked and ready to approve, $184,320.50 in total"></div>
+    </div>
+  </section>
+
+  <section class="custs" aria-label="Customers">
+    <p>On the job with</p>
+    <ul>
+      <li style="font-weight:700;font-stretch:112%">Hartwell &amp; Reyes</li>
+      <li style="font-weight:500;font-stretch:75%;font-size:1.7em;letter-spacing:0">CALLOWAY BUILDERS</li>
+      <li style="font-weight:300;font-stretch:125%">stonegate</li>
+      <li style="font-weight:800;font-stretch:90%">Meridian Civil</li>
+      <li style="font-weight:600;font-style:italic">Ostrander &amp; Pike</li>
+    </ul>
+  </section>
+
+  <section class="white sec-pad" id="how">
+    <h2>From the site trailer to paid, <em>in three steps.</em></h2>
+    <ol class="steps watch">
+      <li class="step"><div><h3>1. Send it in</h3><p class="d">Forward the email, text a photo, or scan the paper. Your subs don't change a thing.</p></div>
+        <div class="crop"><div class="fit hand go-up" data-screen="inbox" role="img" aria-label="Four new invoices: two by email, one by text, one scanned on site"></div></div></li>
+      <li class="step flip"><div><h3>2. Plumb checks it</h3><p class="d">Against the purchase order, the delivery tickets, the lien waiver, and everything you've already paid.</p></div>
+        <div class="crop"><div class="fit hand go-up" data-screen="invoice" role="img" aria-label="An invoice with four checks passed and a button to approve the payment"></div></div></li>
+      <li class="step last"><div><h3>3. You approve</h3><p class="d">One tap from the truck or the office. Nothing is paid until you say so.</p></div>
+        <div class="crop"><div class="fit hand go-up" data-screen="approve" role="img" aria-label="Approving a payment of $43,875.00 to Summit Concrete Supply"></div></div></li>
+    </ol>
+  </section>
+
+  <section class="match-sec sec-pad">
+    <div class="two">
+      <h2>Every line has to <em>hang true.</em></h2>
+      <p class="lead">Builders drop a plumb line to see if a wall is straight. Plumb does it to your invoices: what you were billed on one side, what the job says on the other.</p>
+    </div>
+    <div class="watch" data-at=".45">
+      <div class="match">
+        <div class="drop" aria-hidden="true"><div><i></i><svg><use href="#mark"/></svg></div></div>
+        <table>
+          <colgroup><col><col class="string"><col></colgroup>
+          <thead><tr><th scope="col">The invoice<small>Summit Concrete Supply</small></th><td class="gap"></td><th scope="col">The job<small>Maple Street Medical Office</small></th></tr></thead>
+          <tbody>
+            <tr style="--t:.48s"><td><small>Order they quoted</small><span class="v num">PO #4471</span></td><td class="gap"><span class="tick"><svg class="i" role="img" aria-label="Matches"><use href="#i-check"/></svg></span></td><td><small>Order you placed</small><span class="v num">PO #4471</span></td></tr>
+            <tr style="--t:.68s"><td><small>Concrete billed</small><span class="v num">325 cu yd</span></td><td class="gap"><span class="tick"><svg class="i" role="img" aria-label="Matches"><use href="#i-check"/></svg></span></td><td><small>Signed for on site</small><span class="v num">325 cu yd</span></td></tr>
+            <tr style="--t:.86s"><td><small>Price charged</small><span class="v num">$150.00</span></td><td class="gap"><span class="tick"><svg class="i" role="img" aria-label="Matches"><use href="#i-check"/></svg></span></td><td><small>Price agreed</small><span class="v num">$150.00</span></td></tr>
+            <tr style="--t:1.06s"><td><small>Total billed</small><span class="v num">$48,750.00</span></td><td class="gap"><span class="tick"><svg class="i" role="img" aria-label="Matches"><use href="#i-check"/></svg></span></td><td><small>Total on the order</small><span class="v num">$48,750.00</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pay watch" data-at=".5">
+        <div><p class="amt num">$43,875.00</p><small>Ready to pay. $4,875.00 held back as 10% retainage.</small></div>
+        <div class="act"><div class="seal"><span class="ask" aria-hidden="true">Approve</span><span class="done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Approved</span></div><small class="who">Signed by Dana Whitfield and Marcus Reyes</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-pad" id="results">
+    <h2>What your office gets back <em>in the first year.</em></h2>
+    <ul class="res watch">
+      <li><p class="n num">2<small>days</small></p><p class="l">From invoice received to ready to pay. It was 9.</p>
+        <div class="viz bars2" aria-hidden="true"><p><i style="--d:9"></i>Before, 9 days</p><p><i style="--d:2"></i>With Plumb, 2 days</p></div></li>
+      <li><p class="n num">94<small>%</small></p><p class="l">Of invoices checked without anyone touching them.</p>
+        <div class="viz" aria-hidden="true"><div class="dots" data-n="100" data-on="94"></div></div></li>
+      <li><p class="n num">11<small>hours</small></p><p class="l">Back for each project accountant, out of every 40-hour week.</p>
+        <div class="viz" aria-hidden="true"><div class="ticks" data-n="40" data-on="11"></div></div></li>
+    </ul>
+  </section>
+
+  <section class="white sec-pad">
+    <figure class="quote">
+      <blockquote>“Fridays used to be for chasing paper. Now I read six lines on my phone, tap approve, and everybody gets paid.”</blockquote>
+      <figcaption><span class="tile" aria-hidden="true">DW</span><span><b>Dana Whitfield</b><span>Project accountant, Hartwell &amp; Reyes</span></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="white sec-pad faq" id="questions">
+    <h2>Fair questions.</h2>
+    <div>
+      <details name="faq" open><summary>Does Plumb ever pay anyone on its own?<span></span></summary><p>No. Plumb checks the invoice and lines up the payment. A person on your team approves every one, and anything over $25,000 needs a second signature.</p></details>
+      <details name="faq"><summary>What happens when something doesn't match?<span></span></summary><p>It's held, never paid quietly. You see what's off in plain words, like “12% over the purchase order”, and Plumb asks the site or the vendor for whatever is missing.</p></details>
+      <details name="faq"><summary>Do our subs have to change how they bill?<span></span></summary><p>No. They keep sending PDFs, photos and paper, the way they do now. Plumb reads all of it.</p></details>
+      <details name="faq"><summary>Do we have to replace our accounting software?<span></span></summary><p>No. Plumb sits in front of it. Once you approve a payment, it goes into your books with the right job and cost code already on it.</p></details>
+    </div>
+  </section>
+
+  <section class="end sec-pad" id="demo">
+    <svg class="bob" aria-hidden="true"><use href="#mark"/></svg>
+    <h2>Get everyone paid on time.</h2>
+    <p>20 minutes, using your own invoices.</p>
+    <button class="btn ink cta big" type="button">Book a demo</button>
+  </section>
+</main>
+
+<footer>
+  <span class="logo"><svg aria-hidden="true"><use href="#mark"/></svg>Plumb</span>
+  <nav aria-label="Footer"><a class="lk" href="#how">How it works</a><a class="lk" href="#results">Results</a><a class="lk" href="#questions">Questions</a></nav>
+  <p><b>Concept project.</b> Plumb is not a real company. The customers, the quote and every number on this page are invented.</p>
+</footer>
+
+<!-- Product screens, carried over from the case study. "inbox" is new. -->
+<template id="t-inbox">
+<div class="scr">
+  <div class="sb"><span>9:41</span><svg><use href="#sbar"/></svg></div>
+  <div class="al-top"><p class="h1">New invoices</p></div>
+  <p class="day">Today</p>
+  <div class="al"><div class="al-h"><span class="tile">SC</span><div><p class="b">Summit Concrete Supply</p><p class="sm mute">PDF by email · $48,750.00</p></div></div></div>
+  <div class="al"><div class="al-h"><span class="tile">DE</span><div><p class="b">Delgado Electric</p><p class="sm mute">Photo by text · $31,200.00</p></div></div></div>
+  <div class="al"><div class="al-h"><span class="tile">NL</span><div><p class="b">Northfield Lumber Co.</p><p class="sm mute">Paper, scanned on site · $3,180.00</p></div></div></div>
+  <div class="al"><div class="al-h"><span class="tile">CD</span><div><p class="b">Castillo Drywall &amp; Paint</p><p class="sm mute">PDF by email · $22,900.00</p></div></div></div>
+</div>
+</template>
+
+<template id="t-home">
+<div class="scr">
+  <div class="sb"><span>9:41</span><svg><use href="#sbar"/></svg></div>
+  <div class="hm-top"><div><p class="sm mute">Tuesday, Nov 17</p><p class="h1">Morning, Dana</p></div><span class="av">DW</span></div>
+  <div class="hm-hero">
+    <p class="l"><svg class="i"><use href="#i-check"/></svg>Checked and ready for you</p>
+    <p class="big num">$184,320<small>.50</small></p>
+    <p class="s">6 payments across 3 jobs</p>
+    <a class="btn acc">Review and approve<svg class="i"><use href="#i-arrow-r"/></svg></a>
+  </div>
+  <div class="hm-two">
+    <div><p class="lbl"><svg class="i"><use href="#i-out"/></svg>Going out this week</p><p class="v num">$212,480</p><p class="sm mute">11 payments</p></div>
+    <div><p class="lbl"><svg class="i"><use href="#i-in"/></svg>Coming in this week</p><p class="v num">$356,900</p><p class="sm mute">3 owner payments</p></div>
+  </div>
+  <p class="h2 sec">While you were away</p>
+  <ul class="feed">
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><p>Matched 14 invoices to their purchase orders</p><p class="sm mute">6:12 AM</p></div></li>
+    <li><span class="ic hot"><svg class="i"><use href="#i-dup"/></svg></span><div><p>Held a possible duplicate from Northfield Lumber</p><p class="sm mute">$3,180.00 · needs your call</p></div></li>
+    <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><p>Got the signed lien waiver from Delgado Electric</p><p class="sm mute">Yesterday, 4:48 PM</p></div></li>
+  </ul>
+  <div class="tabs"><a class="on"><svg class="i"><use href="#i-home"/></svg>Home</a><a><svg class="i"><use href="#i-doc"/></svg>Invoices</a><a><svg class="i"><use href="#i-pay"/></svg>Payments</a><a><svg class="i"><use href="#i-bell"/></svg>Alerts<b>3</b></a></div>
+</div>
+</template>
+
+<template id="t-invoice">
+<div class="scr">
+  <div class="sb"><span>9:41</span><svg><use href="#sbar"/></svg></div>
+  <div class="nav"><svg class="i"><use href="#i-chev-l"/></svg><span>Invoice</span><svg class="i"><use href="#i-dots"/></svg></div>
+  <div class="iv-v"><span class="tile">SC</span><div><p class="b">Summit Concrete Supply</p><p class="sm mute">No. SC-20418 · received Nov 12</p></div></div>
+  <p class="iv-amt num">$48,750<small>.00</small></p>
+  <p class="chip"><svg class="i"><use href="#i-check"/></svg>Checked. Ready to approve</p>
+  <dl class="iv-grid">
+    <div><dt>Job</dt><dd>Maple Street Medical Office</dd></div>
+    <div><dt>Cost code</dt><dd>03-300 Concrete</dd></div>
+    <div><dt>Purchase order</dt><dd>#4471</dd></div>
+    <div><dt>Due</dt><dd>Tue, Nov 24</dd></div>
+  </dl>
+  <div class="cardx">
+    <p class="h2">What Plumb checked</p>
+    <ul class="checks">
+      <li><svg class="i"><use href="#i-check"/></svg>Total matches PO #4471 to the dollar</li>
+      <li><svg class="i"><use href="#i-check"/></svg>3 of 3 delivery tickets signed on site</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Lien waiver on file through Oct 31</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Not a copy of anything already paid</li>
+    </ul>
+  </div>
+  <div class="iv-bar">
+    <div class="row"><span>Pay now</span><b class="num">$43,875.00</b></div>
+    <p class="sm mute">$4,875.00 held back as 10% retainage</p>
+    <a class="btn acc">Approve payment</a>
+  </div>
+</div>
+</template>
+
+<template id="t-approve">
+<div class="scr">
+  <div class="sb"><span>9:41</span><svg><use href="#sbar"/></svg></div>
+  <div class="nav"><svg class="i"><use href="#i-x"/></svg><span>Payment 1 of 6</span><span class="mute" style="font-weight:500;font-size:15px">Skip</span></div>
+  <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ap-top"><span class="tile">SC</span><p class="mute">Pay Summit Concrete Supply</p><p class="ap-amt num">$43,875<small>.00</small></p></div>
+  <dl class="rows">
+    <div><dt>From</dt><dd>Operating ··4412</dd></div>
+    <div><dt>Sent by</dt><dd>ACH, arrives Thu, Nov 19</dd></div>
+    <div><dt>Job</dt><dd>Maple Street Medical Office</dd></div>
+    <div><dt>Invoice</dt><dd class="num">SC-20418 · $48,750.00</dd></div>
+    <div><dt>Retainage held</dt><dd class="num">$4,875.00</dd></div>
+  </dl>
+  <p class="note"><svg class="i"><use href="#i-users"/></svg>Over $25,000, so Marcus Reyes signs after you.</p>
+  <p class="next"><span class="mute">Next</span>Delgado Electric<b class="num">$31,200.00</b></p>
+  <div class="ap-bar">
+    <a class="btn acc"><svg class="i"><use href="#i-face"/></svg>Approve with Face ID</a>
+    <a class="btn plain">Send back with a note</a>
+  </div>
+</div>
+</template>
+
+<template id="t-dash">
+<div class="dash">
+  <aside>
+    <span class="logo"><svg><use href="#mark"/></svg>Plumb</span>
+    <nav>
+      <a class="on"><svg class="i"><use href="#i-chart"/></svg>Overview</a>
+      <a><svg class="i"><use href="#i-doc"/></svg>Invoices<b>23</b></a>
+      <a><svg class="i"><use href="#i-pay"/></svg>Payments</a>
+      <a><svg class="i"><use href="#i-in"/></svg>Money in</a>
+      <a><svg class="i"><use href="#i-users"/></svg>Vendors</a>
+      <a><svg class="i"><use href="#i-job"/></svg>Jobs</a>
+    </nav>
+    <div class="co"><span class="tile">HR</span><div><p class="b">Hartwell &amp; Reyes</p><p class="sm mute">Dana Whitfield</p></div></div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="h1">Overview</p><span class="pill">November 2026<svg class="i"><use href="#i-chev-r"/></svg></span></div>
+      <div><span class="search"><svg class="i"><use href="#i-search"/></svg>Search invoices, vendors, jobs</span><a class="btn acc">Approve 6 payments</a></div>
+    </header>
+    <section class="kpis">
+      <div class="kpi"><p class="lbl"><svg class="i"><use href="#i-in"/></svg>Money in</p><p class="v num">$902,400</p><p class="sm mute">November so far · 5 owner payments</p></div>
+      <div class="kpi"><p class="lbl"><svg class="i"><use href="#i-out"/></svg>Money out</p><p class="v num">$699,980</p><p class="sm mute">34 payments to 22 vendors</p></div>
+      <div class="kpi hot"><p class="lbl"><svg class="i"><use href="#i-doc"/></svg>Invoices waiting</p><p class="v num">23<small>$318,905</small></p><p class="sm">20 checked and ready · <b>3 need you</b></p></div>
+    </section>
+    <section class="mid">
+      <div class="cardd">
+        <div class="ch-h"><p class="h2">Money in and out, by week</p><p class="legend"><i class="in"></i>In<i class="out"></i>Out<i class="fc"></i>Expected</p></div>
+        <div class="chart"></div>
+      </div>
+      <div class="cardd wait">
+        <p class="h2">Waiting on you</p>
+        <ul>
+          <li><span class="ic"><svg class="i"><use href="#i-dup"/></svg></span><div><p>Possible duplicate</p><p class="sm mute">Northfield Lumber Co.</p></div><b class="num">$3,180.00</b></li>
+          <li><span class="ic"><svg class="i"><use href="#i-alert"/></svg></span><div><p>12% over the PO</p><p class="sm mute">Ironbridge Steel Erectors</p></div><b class="num">$58,240.00</b></li>
+          <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><p>Lien waiver missing</p><p class="sm mute">Castillo Drywall &amp; Paint</p></div><b class="num">$22,900.00</b></li>
+        </ul>
+      </div>
+    </section>
+    <section class="cardd tablec">
+      <div class="ch-h"><p class="h2">Invoices waiting</p><a>See all 23</a></div>
+      <table>
+        <tr><th>Vendor</th><th>Job</th><th>Invoice</th><th class="r">Amount</th><th>Due</th><th>Status</th></tr>
+        <tr><td><span class="tile">SC</span>Summit Concrete Supply</td><td>Maple Street Medical Office</td><td>SC-20418</td><td class="r num">$48,750.00</td><td>Nov 24</td><td><span class="st"><svg class="i"><use href="#i-check"/></svg>Checked</span></td></tr>
+        <tr><td><span class="tile">IS</span>Ironbridge Steel Erectors</td><td>Carver Elementary Gym</td><td>7714</td><td class="r num">$58,240.00</td><td>Nov 27</td><td><span class="st hot"><svg class="i"><use href="#i-alert"/></svg>12% over the PO</span></td></tr>
+        <tr><td><span class="tile">CD</span>Castillo Drywall &amp; Paint</td><td>Riverside Lofts, Phase 2</td><td>CDP-0392</td><td class="r num">$22,900.00</td><td>Nov 28</td><td><span class="st hot"><svg class="i"><use href="#i-shield"/></svg>Waiting on waiver</span></td></tr>
+        <tr><td><span class="tile">DE</span>Delgado Electric</td><td>Riverside Lofts, Phase 2</td><td>DE-1187</td><td class="r num">$31,200.00</td><td>Nov 25</td><td><span class="st"><svg class="i"><use href="#i-check"/></svg>Checked</span></td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+</template>
+
+<script>
+// Put each live screen in its frame. They are pictures of the product, so nothing inside takes focus.
+document.querySelectorAll('[data-screen]').forEach(el => {
+  const s = document.getElementById('t-' + el.dataset.screen).content.cloneNode(true);
+  if (el.classList.contains('hand')) { const p = document.createElement('div'); p.className = 'phone'; p.innerHTML = '<div class="island"></div><div class="screen"></div>'; p.lastChild.append(s); el.append(p); } else el.append(s);
+  el.firstElementChild.inert = true;
+});
+
+// Dashboard chart: weekly money in / out, in $k. Last week is a forecast.
+document.querySelectorAll('.chart').forEach(el=>{
+  const wk=['Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23'],
+        a=[148,312,96,284,356.3,189.2,356.9,240], b=[182,205,240,198,226.1,261.4,212.5,275],
+        W=690,H=168,T=6,L=46,step=(W-L)/8; let s='';
+  [0,100,200,300,400].forEach(v=>{const y=T+H-v/400*H; s+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#E3E0D7"/><text x="0" y="${y+4}">$${v}k</text>`});
+  wk.forEach((w,k)=>{const x=L+k*step+step/2, fc=k==7;
+    [[a[k],-25,'#141512'],[b[k],3,'#FF5A1F']].forEach(([v,dx,c])=>{const h=v/400*H;
+      s+=`<rect x="${x+dx}" y="${T+H-h}" width="22" height="${h}" rx="5" ${fc?`fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3"`:`fill="${c}"`}/>`});
+    s+=`<text x="${x}" y="${T+H+20}" text-anchor="middle" style="${k==6?'font-weight:600;fill:#141512':''}">${w}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${T+H+26}">${s}</svg>`;
+});
+
+// Result mini-charts.
+document.querySelectorAll('[data-n]').forEach(el => { for (let k = 0; k < +el.dataset.n; k++) el.insertAdjacentHTML('beforeend', `<i class="${k < +el.dataset.on ? 'on' : 'off'}" style="--k:${k}"></i>`); });
+
+// Header line once the page has moved; phone menu closes after a choice.
+const bar = document.querySelector('.top'), nav = document.getElementById('nav');
+const stuck = () => bar.classList.toggle('stuck', scrollY > 8); stuck(); addEventListener('scroll', stuck, {passive: true});
+nav.addEventListener('click', e => { if (e.target.closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
+
+// Scroll animations play once, when the block is properly in view.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.watch').forEach(el => {
+    const at = Math.min(+el.dataset.at || .2, innerHeight * .6 / el.offsetHeight);   // tall blocks on phones never reach the full share
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }, {threshold: at}).observe(el);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aumbry</title><meta name="description" content="An Aumbry perfume. A concept project.">
+<link rel="icon" href="img/icon.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&display=swap"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="product">
+<main id="main" class="product"></main>
+<script src="data.js"></script><script src="site.js"></script>
+<script>
+  const s = scent(new URLSearchParams(location.search).get('scent'));
+  if (!s) $('#main').innerHTML = `<div class="lost"><h1>No such room</h1><p>That link doesn’t match any of our six scents.</p><a class="button" href="shop.html">See all six</a></div>`;
+  else {
+    document.title = s.name + ', Aumbry';
+    $('#main').innerHTML = `<section class="buybox"><div class="views"><div class="big" style="view-transition-name:b-${s.id}">${bottle(s.id, 'front', '(max-width: 900px) 100vw, 56vw', true)}</div>
+        <div class="fade">${bottle(s.id, 'angle', '28vw')}</div><div class="fade">${bottle(s.id, 'top', '28vw')}</div></div>
+      <div class="info"><div class="stick"><p class="crumb"><a href="shop.html?family=${s.family}">${s.family}</a></p><h1>${s.name}</h1><p class="lead">${s.line}</p><p>${s.text}</p>
+        <dl class="notes">${noteRows(s.notes)}</dl>
+        <form><fieldset><legend>Size</legend>${SIZES.map(z => `<label><input type="radio" name="ml" value="${z}"${z === 50 ? ' checked' : ''}><span>${z} ml</span></label>`).join('')}</fieldset>
+        <div class="pay"><output class="price" aria-live="polite"></output><button class="buy">Add to bag</button></div></form>
+        <p class="soft">${s.wear}</p></div></div></section>
+      <section class="mood">${photo(s.id, '100vw')}<div class="where">${planSVG(s.id, .04)}<p>The ${s.name} is ${{ glasshouse: 'on the sunny side, off the library', larder: 'on the north corner, behind the linen', linen: 'in the middle, where it stays dry', music: 'the biggest room in the house', library: 'at the back, where it is quiet', bootroom: 'the first room you walk into' }[s.id]}.</p></div></section>
+      <section class="next"><h2>The rooms next door</h2><div class="grid two">${s.related.map(r => card(scent(r), '(max-width: 760px) 50vw, 45vw')).join('')}</div></section>`;
+    const form = $('form'), ml = () => +new FormData(form).get('ml');
+    const price = () => { $('output', form).textContent = money(s.price[ml()]); };
+    form.onchange = price; price();
+    form.onsubmit = e => { e.preventDefault(); addToBag(s.id, ml()); };
+    fades();
+  }
+</script></body></html>

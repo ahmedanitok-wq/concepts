@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shop the six scents, Aumbry</title><meta name="description" content="All six Aumbry perfumes. Green, floral and woody.">
+<link rel="icon" href="img/icon.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&display=swap"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="shop">
+<main id="main" class="shop"><div class="shop-head"><h1>Six scents</h1><div class="filter" role="group" aria-label="Filter by scent family"></div></div>
+  <p class="sr" role="status"></p><div class="grid"></div></main>
+<script src="data.js"></script><script src="site.js"></script>
+<script>
+  $('.grid').innerHTML = SCENTS.map(s => card(s, '(max-width: 760px) 50vw, 33vw')).join('');
+  const all = ['All', ...FAMILIES];
+  $('.filter').innerHTML = all.map(f => `<button data-f="${f}">${f} <span>${f === 'All' ? SCENTS.length : SCENTS.filter(s => s.family === f).length}</span></button>`).join('');
+  const show = f => {
+    document.querySelectorAll('.card').forEach(c => { c.hidden = f !== 'All' && c.dataset.family !== f; });
+    document.querySelectorAll('.filter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    const n = document.querySelectorAll('.card:not([hidden])').length;
+    $('[role=status]').textContent = `Showing ${n} scents`;
+  };
+  const fromUrl = () => { const f = new URLSearchParams(location.search).get('family'); return all.includes(f) ? f : 'All'; };
+  $('.filter').onclick = e => {
+    const f = e.target.closest('button')?.dataset.f; if (!f) return;
+    try { history.replaceState(null, '', f === 'All' ? 'shop.html' : '?family=' + f); } catch { /* file:// may refuse, the filter still works */ }
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.startViewTransition && !calm ? document.startViewTransition(() => show(f)) : show(f);
+  };
+  show(fromUrl()); fades();
+</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aumbry, six perfumes for six rooms</title><meta name="description" content="Aumbry makes six perfumes, one for each room of an old stone house. A concept project.">
+<link rel="icon" href="img/icon.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&display=swap"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="home">
+<main id="main">
+  <section class="hero"><picture><source media="(max-width: 760px)" srcset="img/herophone.webp"><img src="img/hero.webp" srcset="img/hero-1400.webp 1400w, img/hero.webp 2880w" sizes="100vw" width="2880" height="1620" fetchpriority="high" alt="The Library bottle in light from an arched window"></picture>
+    <div class="hero-text"><h1>Aumbry</h1><p>Six perfumes, one for each room of an old stone house.</p><a class="button light" href="#rooms">See the rooms</a></div></section>
+  <section id="rooms" class="rooms"><div class="intro"><h2>The whole house, on one floor</h2><p>Every scent starts in a room. Pick one and go in.</p></div><div class="plan"></div></section>
+  <section class="story"><div class="story-photo"></div><div class="story-text"><h2>An aumbry is a cupboard in a stone wall</h2>
+    <p>Old houses kept their best things in one: silver, spices, medicine and scent. Ours is in the passage by the kitchen. When we opened it, the shelf still smelled of cloves.</p>
+    <p>So we went through the house and did the other rooms. The bottle has the same arched top as the cupboard door.</p><a class="line" href="about.html">How the scents are made</a></div></section>
+  <section class="feature"><img class="fade" src="img/dark-bootroom.webp" width="1600" height="2000" loading="lazy" alt="Boot Room up close, a dark brown perfume against a dark wall">
+    <div><h2>Boot Room</h2><p>Coats dripping on their hooks, mud on the flags, and smoke coming through from the next room.</p><dl class="notes"></dl><a class="button light" href="product.html?scent=bootroom">See Boot Room</a></div></section>
+  <section class="strip"><img class="fade" src="img/group.webp" width="2880" height="1600" loading="lazy" alt="All six bottles in a row"><div><h2>Start with a small one</h2><p>Every scent comes in 10 ml, from £32.</p><a class="button" href="shop.html">Shop all six</a></div></section>
+</main>
+<script src="data.js"></script><script src="site.js"></script>
+<script>
+  const shelf = (a, b, c, d) => `<path d="M${a} ${b}L${c} ${d}"/>`;
+  $('.plan').innerHTML = SCENTS.map(s => { const [x, y, w, h] = s.room;
+    return `<a class="room" href="product.html?scent=${s.id}" style="grid-area:${y + 1}/${x + 1}/span ${h}/span ${w}"><picture><source media="(max-width: 760px)" srcset="img/tall-${s.id}.webp"><img src="img/room-${s.id}.webp" width="${w * 220}" height="${h * 220}" loading="lazy" alt=""></picture>
+      <span><strong>${s.name}</strong><em>${s.line}</em><b>from ${money(s.price[10])}</b></span></a>`; }).join('') +
+    // walls, with a gap and a swing line for each door
+    `<svg viewBox="0 0 12 8" aria-hidden="true">${[[0, 0, 12, 0], [0, 0, 0, 8], [12, 0, 12, 8], [0, 8, 7.5, 8], [8.4, 8, 12, 8],
+      [3, 0, 3, 2.6], [3, 3.3, 3, 6.9], [3, 7.6, 3, 8], [7, 0, 7, 2.9], [7, 3.6, 7, 6.9], [7, 7.6, 7, 8],
+      [0, 5, .08, 5], [.68, 5, 3, 5], [3, 4, 3.3, 4], [4, 4, 7, 4], [7, 5, 11.1, 5], [11.8, 5, 12, 5]].map(w => shelf(...w)).join('')}
+      <g class="swing"><path d="M3 2.6h-.7A.7.7 0 0 0 3 3.3"/><path d="M7 2.9h.7A.7.7 0 0 1 7 3.6"/><path d="M.08 5v-.6A.6.6 0 0 1 .68 5"/><path d="M4 4v-.7A.7.7 0 0 0 3.3 4"/><path d="M11.8 5v.7A.7.7 0 0 1 11.1 5"/><path d="M3 7.6h.7A.7.7 0 0 0 3 6.9"/><path d="M7 7.6h-.7A.7.7 0 0 1 7 6.9"/><path d="M7.5 8v-.9A.9.9 0 0 1 8.4 8"/></g></svg>`;
+  $('.story-photo').innerHTML = photo('doorway', '(max-width: 760px) 100vw, 45vw');
+  const b = scent('bootroom').notes;
+  $('.feature .notes').innerHTML = noteRows(b);
+  fades();
+</script></body></html>

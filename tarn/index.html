@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tarn, a smart ring (concept project)</title>
+<meta name="description" content="Tarn is a made-up smart ring. An interactive 3D product page, built as a concept project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%239fd4e4' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1013;--ink:#eaf0f1;--mute:#93a1a6;--line:#233036;--ice:#9fd4e4;--pad:clamp(24px,5.5vw,96px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth}
+body{font:400 17px/1.55 Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(38px,4.9vw,76px)}
+p{text-wrap:pretty}
+dt,.parts span{text-wrap:balance}
+ul,ol{list-style:none}
+main{position:relative}
+section{position:relative;z-index:2}
+.pin{position:relative;min-height:100svh;padding:clamp(88px,12vh,130px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.mute{color:var(--mute)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 34px;border:0;border-radius:28px;background:var(--ice);color:var(--bg);font:500 17px/1 Geologica,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,box-shadow .25s}
+.btn:hover{background:#fff;box-shadow:0 0 0 6px rgba(159,212,228,.2)}
+.btn:active{box-shadow:0 0 0 3px rgba(159,212,228,.35)}
+a.txt{color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--line);transition:color .2s,text-decoration-color .2s}
+a.txt:hover{color:var(--ice);text-decoration-color:var(--ice)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:5px}
+
+/* 3D stage: sits above the giant hero word, below everything else */
+.stage{position:absolute;inset:0;z-index:1;display:none}
+canvas{position:sticky;top:0;display:block;width:100%;height:100lvh;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .9s}
+canvas.drag{cursor:grabbing}
+
+/* 1 hero */
+.top{position:absolute;left:var(--pad);right:var(--pad);top:30px;display:flex;justify-content:space-between;font-size:15px}
+.word{position:absolute;z-index:0;left:0;right:0;top:0;height:100svh;display:grid;place-items:center;font-size:min(37vw,74svh);font-weight:300;letter-spacing:-.07em;line-height:.8;color:#1c2a30;padding:0 .07em 6svh 0;user-select:none}
+.hero .pin{justify-content:flex-end;flex-flow:row wrap;align-items:flex-end;align-content:flex-end;justify-content:space-between;gap:24px 40px;padding-bottom:clamp(32px,6vh,60px)}
+.hero .say{font-size:clamp(24px,2.1vw,32px);line-height:1.2;letter-spacing:-.025em;font-weight:300;max-width:11.5em}
+
+/* 2 sensors */
+.side{width:min(430px,36vw)}
+.pts{margin-top:clamp(28px,5vh,52px)}
+.pts li{padding:18px 0;border-top:1px solid var(--line)}
+.pts b,.parts b{display:block;font-weight:500;font-size:18px;letter-spacing:-.01em}
+.pts span,.parts span{color:var(--mute);font-size:16px;line-height:1.45;display:block;margin-top:3px}
+
+/* 3 inside */
+.inside .pin{justify-content:flex-start;align-items:center;text-align:center}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
+
+/* 4 finishes */
+.fin .pin{align-items:flex-end}
+fieldset{border:0;margin-top:clamp(28px,5vh,48px)}
+.opt{display:flex;align-items:center;gap:18px;padding:15px 0;border-top:1px solid var(--line);cursor:pointer;font-size:21px;letter-spacing:-.015em;color:var(--mute);transition:color .25s}
+.opt input{appearance:none;width:34px;height:34px;border-radius:50%;cursor:pointer;background:var(--m);box-shadow:0 0 0 4px var(--bg),0 0 0 5px transparent;transition:box-shadow .25s}
+.opt:hover{color:var(--ink)}
+.opt:hover input{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--mute)}
+.opt:has(:checked){color:var(--ink)}
+.opt input:checked{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ice)}
+
+/* 5 numbers */
+.nums .pin{justify-content:flex-end}
+.nums dl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}
+.nums dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid var(--line);padding-top:22px}
+.nums dd{font-size:clamp(64px,9.4vw,150px);line-height:.9;font-weight:200;letter-spacing:-.06em}
+.nums dd small{font-size:max(16px,.2em);letter-spacing:-.02em;font-weight:400;color:var(--mute);margin-left:.45em}
+.nums dt{margin-top:16px;color:var(--mute);max-width:17em}
+
+/* 6 closing */
+.end .pin{justify-content:flex-end;align-items:center;text-align:center;gap:30px}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:34px var(--pad) 44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 48px;font-size:15px;color:var(--mute);background:var(--bg)}
+footer b{color:var(--ink);font-weight:500}
+
+/* Stills: what you see while loading, without WebGL, offline, or with reduced motion */
+.still{display:block;max-width:100%;object-fit:contain;margin:auto}
+.hero .still{position:absolute;inset:0 0 6svh;margin:auto;height:66svh;max-width:86vw;z-index:-1}
+html:not(.live) .side{position:relative;z-index:1}
+html:not(.live) :is(.sens,.fin) .still{position:absolute;top:0;bottom:0;width:48vw;max-height:76svh}
+html:not(.live) .sens .still{right:var(--pad)}
+html:not(.live) .fin .still{left:var(--pad)}
+html:not(.live) .inside .still{max-height:56svh;margin:28px auto 0}
+html:not(.live) .parts{width:min(100%,1060px)}
+html:not(.live) .nums .pin{min-height:0}
+html:not(.live) .end .pin{min-height:70svh;justify-content:center}
+html:not(.live) .hint{visibility:hidden}
+
+/* Live 3D */
+.live .stage{display:block}
+.live .ready{opacity:1}
+.live .still{display:none}
+.live section{pointer-events:none}                       /* drags reach the canvas… */
+.live :is(h2,p,a,button,label,.pts,dl){pointer-events:auto}  /* …but text and controls still work */
+.live .word{pointer-events:none}
+.live .pin{position:sticky;top:0;height:100svh}
+.live .sens{height:190svh}
+.live .inside{height:330svh}
+.live .fin{height:190svh}
+.live .parts{position:absolute;inset:0;overflow:clip;margin:0;display:block;pointer-events:none}
+.live .parts li{position:absolute;left:0;top:0;width:210px;margin-left:-105px;padding-top:54px;opacity:0;will-change:transform}
+.live .parts li::before{content:"";position:absolute;left:50%;top:6px;height:38px;width:1px;background:var(--ice)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-aspect-ratio:4/5){
+  h2{font-size:clamp(34px,9.6vw,60px)}
+  body{font-size:16px}
+  .word{font-size:46vw;padding-bottom:20svh}
+  .hero .pin{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;justify-content:flex-end;gap:20px}
+  .hero .btn,.end .btn{width:100%}
+  .hero .still{inset:0 0 20svh;height:auto;width:80vw}
+  .sens .pin,.fin .pin{justify-content:flex-end;align-items:stretch;padding-bottom:32px}
+  .side{width:100%}
+  .pts{margin-top:20px}.pts li{padding:11px 0}.pts span{font-size:15px;line-height:1.4}
+  fieldset{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .opt{flex-direction:column;align-items:flex-start;gap:12px;font-size:17px;padding:18px 0 0 6px}
+  .nums dl{grid-template-columns:1fr;gap:16px}
+  .nums dl div{flex-direction:row;justify-content:space-between;align-items:center;padding-top:14px}
+  .nums dt{order:2;margin:0;width:46%;font-size:15px;line-height:1.35}.nums dd{font-size:68px}.nums dd small{font-size:17px}
+  .nums .pin{padding-bottom:36px}
+  .parts{grid-template-columns:1fr;gap:18px}
+  .live .inside .pin{padding-top:56px}
+  .live .parts li{width:160px;margin:-34px 0 0;padding:0 0 0 34px;text-align:left}.live .parts li::before{left:4px;top:14px;width:20px;height:1px}.live .parts span{font-size:15px}
+  html:not(.live) :is(.sens,.fin) .still{position:static;width:88%;max-height:42svh;margin:0 auto 24px}
+}
+@media (max-aspect-ratio:4/5) and (max-height:700px){
+  h2{font-size:29px}
+  .pts{margin-top:14px}.pts li{padding:7px 0}.pts b{font-size:16px}.pts span{font-size:14px;line-height:1.35;margin-top:0}
+  .sens .pin{padding-bottom:20px}
+}
+@media (min-aspect-ratio:4/5) and (max-height:520px){   /* phone held sideways */
+  h2{font-size:27px}
+  .pin{padding-top:24px;padding-bottom:20px}
+  .pts,fieldset{margin-top:14px}.pts li{padding:8px 0}.pts b{font-size:16px}.pts span{font-size:14px;line-height:1.35;margin-top:0}
+  .opt{padding:9px 0;font-size:18px}.live .parts span{display:none}
+  .live .parts li{padding-top:30px}.live .parts li::before{height:18px}
+  .nums dl div{padding-top:12px}.nums dd{font-size:52px}.nums dt{margin-top:8px;font-size:14px;line-height:1.35}
+  .top{top:20px}.end .pin{gap:16px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+  <div class="word" aria-hidden="true">tarn</div>
+  <div class="stage"><canvas aria-label="Tarn ring in 3D. Drag to turn it." role="img"></canvas></div>
+
+  <section class="hero">
+    <div class="pin">
+      <div class="top"><h1 style="font-size:19px;font-weight:500;letter-spacing:-.03em">Tarn</h1><span class="mute hint">Drag the ring to turn it</span></div>
+      <img class="still" src="stills/hero.webp" alt="Tarn smart ring in brushed silver">
+      <p class="say">The health tracker you forget you are wearing.</p>
+      <a class="btn" href="#preorder">Pre-order</a>
+    </div>
+  </section>
+
+  <section class="sens">
+    <div class="pin">
+      <img class="still" loading="lazy" src="stills/sensors.webp" alt="Three small sensors on the inside of the ring">
+      <div class="side">
+        <h2>Three sensors, resting on your skin.</h2>
+        <ul class="pts">
+          <li><b>Heart</b><span>Your pulse, all day and all night, without a strap.</span></li>
+          <li><b>Sleep</b><span>When you dropped off, when you woke, and how restless you were in between.</span></li>
+          <li><b>Temperature</b><span>Small shifts away from your own normal, measured while you sleep.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside">
+    <div class="pin">
+      <h2>What fits inside 2.6 millimetres.</h2>
+      <img class="still" loading="lazy" src="stills/inside.webp" alt="The ring taken apart into metal shell, battery with circuit board, and sensor liner">
+      <ol class="parts">
+        <li><b>Metal shell</b><span>One solid piece. Takes the knocks.</span></li>
+        <li><b>Battery and board</b><span>Both curved to follow your finger.</span></li>
+        <li><b>Sensor liner</b><span>Smooth resin, sealed against water.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fin">
+    <div class="pin">
+      <img class="still" loading="lazy" src="stills/silver.webp" alt="The ring in the chosen finish">
+      <div class="side">
+        <h2>Pick your metal.</h2>
+        <fieldset>
+          <legend class="mute" style="padding-bottom:16px">Same ring, three finishes.</legend>
+          <label class="opt" style="--m:linear-gradient(135deg,#f4f6f7,#8b9296)"><input type="radio" name="finish" value="silver" checked>Silver</label>
+          <label class="opt" style="--m:linear-gradient(135deg,#5a6166,#14181a)"><input type="radio" name="finish" value="black">Black</label>
+          <label class="opt" style="--m:linear-gradient(135deg,#f6dfae,#a87a3a)"><input type="radio" name="finish" value="gold">Gold</label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="nums">
+    <div class="pin">
+      <dl>
+        <div><dt>On one charge, worn day and night.</dt><dd>7<small>days</small></dd></div>
+        <div><dt>From empty to full on its small dock.</dt><dd>40<small>min</small></dd></div>
+        <div><dt>US 5 to 13. We post you a free sizing kit first.</dt><dd>9<small>sizes</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="end" id="preorder">
+    <div class="pin">
+      <h2>Put it on. Get on with your day.</h2>
+      <button class="btn" type="button">Pre-order</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Concept project.</b> Tarn, the ring and every number on this page are invented. Nothing is for sale.</p>
+  <p>Studio lighting from <a class="txt" href="https://polyhaven.com/a/studio_small_03">Poly Haven</a> (CC0)</p>
+</footer>
+
+<script>
+// Finish picker works on the stills too; the 3D listens to the same inputs.
+document.querySelectorAll('[name=finish]').forEach(r => r.addEventListener('change', () => document.querySelector('.fin .still').src = `stills/${r.value}.webp`));
+</script>
+
+<script type="module">
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.querySelector('canvas');
+const gl = !still && canvas.getContext('webgl2', {antialias: true, alpha: true, powerPreference: 'high-performance'});
+if (gl) start().catch(e => { document.documentElement.classList.remove('live'); console.warn('3D unavailable, showing stills:', e.message); });
+
+async function start() {
+  const T = await import('three');
+  const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js');
+  const hdr = await new HDRLoader().loadAsync('hdr/studio_small_03_1k.hdr');
+  hdr.mapping = T.EquirectangularReflectionMapping;
+
+  const renderer = new T.WebGLRenderer({canvas, context: gl, alpha: true, antialias: true});
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
+  const scene = new T.Scene();
+  // The HDRI studio plus strip lights, set up like a jewellery shoot: [direction, length, width, brightness]
+  const studio = new T.Scene(); studio.background = hdr; studio.backgroundIntensity = .75; studio.backgroundRotation.set(0, 3.14, 0);
+  for (const [at, l, wd, power] of [[[-.75, .66, .1], 7, .8, 13], [[-.7, -.5, .5], 6, .35, 3.5], [[.5, .75, -.6], 5, 1, 7]]) {
+    const card = new T.Mesh(new T.PlaneGeometry(wd, l), new T.MeshBasicMaterial({color: new T.Color(power, power, power * 1.03), side: T.DoubleSide}));
+    card.position.set(...at).normalize().multiplyScalar(6); card.up.set(1, 0, 0); card.lookAt(0, 0, 0); studio.add(card);
+  }
+  scene.environment = new T.PMREMGenerator(renderer).fromScene(studio, 0, .1, 100).texture;
+  const camera = new T.PerspectiveCamera(28, 1, .1, 60);
+
+  /* ── Ring. Units: 1 = 10 mm. The finger goes along X. ── */
+
+  // Closed cross-section [radius, width, fillet?] spun round the axis. Extra points beside each fillet keep flat faces flat.
+  function band(corners, from = 0, sweep = Math.PI * 2) {
+    const P = corners.map(([r, y]) => new T.Vector2(r, y)), out = [];
+    P.forEach((p, i) => {
+      const f = corners[i][2]; if (!f) return out.push(p);
+      const a = P.at(i - 1).clone().sub(p).normalize(), b = P[(i + 1) % P.length].clone().sub(p).normalize();
+      const at = (v, d) => p.clone().addScaledVector(v, d), s = at(a, f), e = at(b, f);
+      out.push(at(a, f * 1.06));
+      for (let k = 0; k <= 10; k++) { const t = k / 10; out.push(s.clone().multiplyScalar((1 - t) ** 2).addScaledVector(p, 2 * t * (1 - t)).addScaledVector(e, t * t)); }
+      out.push(at(b, f * 1.06));
+    });
+    out.push(out[0].clone());
+    const g = new T.LatheGeometry(out, sweep > 6 ? 256 : 128, from, sweep);
+    return g.rotateZ(-Math.PI / 2);
+  }
+  const W = .39, crown = [-.8, -.6, -.4, -.2, 0, .2, .4, .6, .8].map(k => [1.26 - .045 * k * k, k * W]);
+
+  const metal = new T.MeshPhysicalMaterial({metalness: 1, anisotropy: .3});
+  const resin = new T.MeshPhysicalMaterial({color: 0x05080a, roughness: .2, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: .55});
+  const std = (color, roughness, metalness = 0) => new T.MeshStandardMaterial({color, roughness, metalness});
+  const add = (g, m, to) => { const x = new T.Mesh(g, m); to.add(x); return x; };
+
+  const ring = new T.Group(), shell = new T.Group(), core = new T.Group(), liner = new T.Group();
+  ring.add(shell, core, liner); scene.add(ring);
+
+  add(band([[1.135, 0], [1.135, -W, .02], [1.205, -W, .045], ...crown, [1.205, W, .045], [1.135, W, .02]]), metal, shell);
+
+  // Around the ring: angle 0 = bottom (where the sensors are).
+  const place = (m, a, r) => { m.position.set(0, -Math.cos(a) * r, Math.sin(a) * r); m.rotation.x = -a; return m; };
+
+  add(band([[1.075, 0], [1.075, -.29, .012], [1.125, -.29, .02], [1.125, .29, .02], [1.075, .29, .012]], 2.9, 3.64), std(0x8f979b, .42, 1), core);           // battery can
+  add(band([[1.073, 0], [1.073, -.1], [1.1275, -.1, .002], [1.1275, .1, .002], [1.073, .1]], 2.9, 3.64), std(0x3f8ea6, .5), core);                             // its label stripe
+  add(band([[1.075, 0], [1.075, -.27], [1.09, -.27, .004], [1.09, .27, .004], [1.075, .27]], .33, 2.48), std(0x0d2a30, .5), core);                              // circuit board
+  const gold = std(0xd8ac62, .3, 1), chip = std(0x0b0d0e, .35);
+  // Board is centred on the bottom (a = 0).
+  for (const [a, x, w, h, d, m] of [[-.55, 0, .26, .03, .28, chip], [-.14, -.08, .16, .03, .16, chip], [-.14, .15, .08, .03, .1, gold], [.2, .02, .3, .026, .2, chip], [.55, -.1, .13, .03, .13, chip], [.55, .12, .1, .022, .2, gold], [.82, 0, .34, .014, .05, gold], [-.85, 0, .34, .014, .05, gold]])
+    place(add(new T.BoxGeometry(w, h, d).translate(x, 0, 0), m, core), a, 1.102);
+
+  add(band([[1, 0], [1, -W, .1], [1.13, -W, .02], [1.13, -.31, .01], [1.066, -.31], [1.066, .31], [1.13, .31, .01], [1.13, W, .02], [1, W, .1]]), resin, liner);   // spool-shaped liner
+
+  const dome = new T.MeshPhysicalMaterial({color: 0x0a1216, roughness: .06, clearcoat: 1, transparent: true, opacity: .5, envMapIntensity: .9});
+  const led = new T.MeshBasicMaterial({color: 0x9fd4e4}), red = new T.MeshBasicMaterial({color: 0xd8503f});
+  for (const a of [-.42, 0, .42]) {
+    const s = place(new T.Group(), a, .998); liner.add(s);
+    add(new T.SphereGeometry(1, 48, 24).scale(.17, .05, .125), dome, s).renderOrder = 2;
+    add(new T.CylinderGeometry(.118, .118, .006, 48).scale(1.2, 1, .85), std(0x10181c, .4, .6), s).position.y = .006;
+    for (const x of a ? [-.05, .05] : [0]) add(new T.BoxGeometry(a ? .045 : .09, .008, a ? .045 : .09), a ? (x < 0 ? led : red) : gold, s).position.set(x, .012, 0);
+  }
+
+  // Soft pool of light on the floor with a dark contact spot where the ring touches it.
+  const c2 = Object.assign(document.createElement('canvas'), {width: 512, height: 512}), g2 = c2.getContext('2d');
+  const blob = (r, stops) => { const g = g2.createRadialGradient(256, 256, 0, 256, 256, r); stops.forEach(([o, c]) => g.addColorStop(o, c)); g2.fillStyle = g; g2.fillRect(0, 0, 512, 512); };
+  blob(256, [[0, 'rgba(120,160,175,.5)'], [.45, 'rgba(90,130,145,.16)'], [1, 'rgba(80,120,135,0)']]);
+  blob(70, [[0, 'rgba(4,7,9,.95)'], [.4, 'rgba(4,7,9,.6)'], [1, 'rgba(4,7,9,0)']]);
+  const floorTex = new T.CanvasTexture(c2); floorTex.colorSpace = T.SRGBColorSpace;
+  const floor = add(new T.PlaneGeometry(7, 7).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({map: floorTex, transparent: true, depthWrite: false, toneMapped: false}), scene);
+  floor.position.y = -1.27; floor.renderOrder = -1;
+
+  /* ── Finishes ── */
+  const FIN = {silver: [0xd3d6d8, .27], black: [0x44494f, .3], gold: [0xe2b06a, .25]};
+  const want = {color: new T.Color(), rough: 0};
+  const pick = () => { const [c, r] = FIN[document.querySelector('[name=finish]:checked').value]; want.color.set(c); want.rough = r; };
+  pick(); metal.color.copy(want.color); metal.roughness = want.rough;
+  document.querySelectorAll('[name=finish]').forEach(r => r.addEventListener('change', pick));
+
+  /* ── Camera stops, one per section ──
+     az: 0 looks through the ring, 90 sees it edge-on. el: height. d: distance. ty: look-at height.
+     sx, sy: where the ring sits on screen (share of width / height from centre). roll turns the picture. */
+  const V = (az, el, d, ty, sx, sy, floor, sway, roll = 0) => ({az, el, d, ty, sx, sy, floor, sway, roll});
+  const WIDE = [V(40, 10, 7.2, 0, 0, -.03, 1, 1), V(24, 36, 4.7, -.86, .27, .22, 0, .25), V(70, 12, 12, 0, 0, .0, 0, .3), V(52, 17, 7, 0, -.2, 0, 1, 1), V(68, 24, 10, 0, 0, -.2, .8, 1), V(34, 8, 9.2, 0, 0, -.14, 1, 1)];
+  const TALL = [V(40, 10, 13.6, 0, 0, -.1, 1, 1), V(24, 36, 5.8, -.86, 0, -.26, 0, .25), V(60, 0, 24, 0, -.2, .07, 0, .3, -90), V(48, 17, 13.5, 0, 0, -.2, 1, 1), V(66, 24, 14.5, 0, 0, -.24, .8, 1), V(34, 8, 13.5, 0, 0, -.12, 1, 1)];
+  const secs = [...document.querySelectorAll('main section')], parts = [...document.querySelectorAll('.parts li')];
+  console.assert(secs.length === WIDE.length && secs.length === TALL.length, 'one camera stop per section');
+
+  let w, h, tall, marks;
+  function measure() {
+    w = canvas.clientWidth; h = canvas.clientHeight; tall = w / h < .8;
+    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 1.75));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    marks = secs.map(s => [s.offsetTop, Math.max(s.offsetTop, s.offsetTop + s.offsetHeight - innerHeight)]);
+  }
+  const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Where the page is now: each section holds its stop while pinned and blends into the next one as it leaves.
+  function target() {
+    const L = tall ? TALL : WIDE, y = scrollY;
+    let i = marks.findLastIndex(([a]) => y >= a); if (i < 0) i = 0;
+    const j = Math.min(i + 1, L.length - 1), t = j > i ? smooth((y - marks[i][1]) / (marks[j][0] - marks[i][1])) : 0;
+    const o = {}; for (const k in L[i]) o[k] = lerp(L[i][k], L[j][k], t);
+    const [a, b] = marks[2], p = (y - a) / (b - a);
+    o.open = smooth(p / .32) * (1 - smooth((p - .74) / .26));
+    o.d *= tall ? Math.max(.82, .462 / camera.aspect) : Math.max(1, (1.7 / camera.aspect) ** 1.5);
+    return o;
+  }
+
+  /* ── Drag: follows the pointer, eases back on release ── */
+  const turn = {x: 0, y: 0, tx: 0, ty: 0}; let held = null;
+  canvas.addEventListener('pointerdown', e => { held = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); canvas.classList.add('drag'); });
+  canvas.addEventListener('pointermove', e => {
+    if (!held) return;
+    turn.ty += (e.clientX - held[0]) * .008; turn.tx = Math.max(-1.1, Math.min(1.1, turn.tx + (e.clientY - held[1]) * .006));
+    held = [e.clientX, e.clientY];
+  });
+  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => {
+    held = null; canvas.classList.remove('drag');
+    turn.y -= Math.round(turn.ty / (2 * Math.PI)) * 2 * Math.PI; turn.tx = turn.ty = 0;   // take the short way home
+  });
+
+  /* ── Frame ── */
+  const v = new T.Vector3(), right = new T.Vector3(), up = new T.Vector3(0, 1, 0), q = new T.Quaternion(), q2 = new T.Quaternion(), RAD = Math.PI / 180;
+  let cur, last = 0;
+  function frame(ms) {
+    const dt = Math.min(.05, (ms - last) / 1000); last = ms;
+    const to = target(), k = 1 - Math.exp(-dt * 5.5);
+    cur ??= {...to}; for (const n in to) cur[n] = lerp(cur[n], to[n], k);
+
+    const back = 1 - Math.exp(-dt * (held ? 16 : 3.2));
+    turn.x = lerp(turn.x, turn.tx, back); turn.y = lerp(turn.y, turn.ty, back);
+
+    const az = cur.az * RAD, el = cur.el * RAD;
+    camera.position.set(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).multiplyScalar(cur.d);
+    camera.position.y += cur.ty;
+    camera.lookAt(0, cur.ty, 0); camera.rotateZ(cur.roll * RAD);
+    camera.setViewOffset(w, h, -cur.sx * w, -cur.sy * h, w, h);
+    camera.updateMatrixWorld();
+
+    // Turn around the screen's own axes, so a drag always goes the way the hand goes.
+    right.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    q.setFromAxisAngle(up.set(0, 1, 0).applyQuaternion(camera.quaternion), turn.y + Math.sin(ms / 2600) * .13 * cur.sway);
+    ring.quaternion.copy(q2.setFromAxisAngle(right, turn.x + Math.sin(ms / 3400) * .035 * cur.sway)).multiply(q);
+
+    const gap = (tall ? 2.7 : 2.5) * cur.open;
+    shell.position.x = -gap; liner.position.x = gap;
+    core.rotation.x = -1.15 * cur.open;   // bring the circuit board round to the front
+    floor.material.opacity = cur.floor;
+
+    metal.color.lerp(want.color, 1 - Math.exp(-dt * 6)); metal.roughness = lerp(metal.roughness, want.rough, 1 - Math.exp(-dt * 6));
+
+    // Labels hang below each part.
+    const box = parts[0].parentNode.getBoundingClientRect(), cv = canvas.getBoundingClientRect(), show = smooth((cur.open - .72) / .25);
+    [shell, core, liner].forEach((g, i) => {
+      v.set(g.position.x, tall ? 0 : -1.3, 0).applyQuaternion(ring.quaternion);
+      if (tall) v.addScaledVector(right, 1.3);
+      v.project(camera);
+      parts[i].style.opacity = show;
+      parts[i].style.transform = `translate(${(v.x + 1) / 2 * w + cv.left - box.left}px,${(1 - v.y) / 2 * h + cv.top - box.top}px)`;
+    });
+    renderer.render(scene, camera);
+  }
+
+  document.documentElement.classList.add('live');
+  measure(); new ResizeObserver(measure).observe(document.body); addEventListener('resize', measure);
+  await renderer.compileAsync(scene, camera);
+
+  // Only draw while someone can see it.
+  let onScreen = true;
+  const run = () => renderer.setAnimationLoop(onScreen && !document.hidden ? frame : null);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(canvas);
+  document.addEventListener('visibilitychange', run);
+  canvas.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('live'));
+  run(); canvas.classList.add('ready');
+}
+</script>
+</body>
+</html>
