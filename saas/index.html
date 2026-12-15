@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sillplate: accounts payable for builders (concept project)</title>
+<meta name="description" content="Sillplate reads construction invoices and pay applications, checks them against the contract and the job budget, collects lien waivers and lines up payment. A concept project.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312171A'/%3E%3Cg fill='%23E3E0DE'%3E%3Crect x='6' y='9' width='20' height='6'/%3E%3Crect x='5' y='16' width='22' height='1.5'/%3E%3Crect x='9.5' y='17.5' width='2' height='5'/%3E%3Crect x='20.5' y='17.5' width='2' height='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=azeret-mono@400,500&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:760px)">
+<link rel="preload" as="image" href="img/hero-s.webp" media="(max-width:759px)">
+<link rel="stylesheet" href="product.css">
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --fog:#E3E0DE; --paper:#F4F2F0; --win:#FBFAF9;
+  --ink:#12171A; --ink-2:#565D62; --line:rgba(18,23,26,.14);
+  --accent:#C9482B; --accent-d:#AE3B21;
+  --night:#0A1216; --on-night:#E8E5E2; --on-night-2:#98A0A5; --line-night:rgba(232,229,226,.16);
+  --r:6px;
+  --font:'Switzer',system-ui,sans-serif; --mono:'Azeret Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:112px; --sec:160px;
+}
+@media (max-width:1199px){:root{--pad:48px;--sec:104px}}
+@media (max-width:699px){:root{--pad:20px;--sec:88px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fog);color:var(--ink);font:400 18px/1.55 var(--font);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (max-width:599px){body{font-size:16px}}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+[id]{scroll-margin-top:72px}
+.wrap{max-width:1216px;margin-inline:auto;padding-inline:var(--pad);box-sizing:content-box}
+.m{font-family:var(--mono);font-size:12px;letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none}
+.accent{color:var(--accent)}
+
+h1{font-weight:300;font-size:clamp(40px,6.1vw,88px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h2{font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance;max-width:20em}
+p{text-wrap:pretty}
+.lede{margin-top:20px;color:var(--ink-2);max-width:34em}
+
+/* links and buttons */
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.q{display:inline-block;padding:12px 0;color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .25s var(--ease)}
+.q:hover{background-size:100% 1px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border:0;border-radius:var(--r);background:var(--accent);color:#fff;font:500 16px/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--accent-d)}
+.btn svg{width:14px;height:14px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-o{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--r);color:var(--ink);font:500 15px/1 var(--font);text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.btn-o:hover{background:var(--ink);color:var(--fog)}
+.skip{position:absolute;left:12px;top:-64px;z-index:20;padding:12px 16px;background:var(--ink);color:var(--fog);border-radius:var(--r);text-decoration:none}
+.skip:focus{top:12px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;height:72px;box-shadow:inset 0 -1px 0 transparent;transition:background-color .3s,box-shadow .3s}
+.bar.scrolled{background:var(--fog);box-shadow:inset 0 -1px 0 var(--line)}
+.bar-in{height:100%;display:flex;align-items:center;gap:32px}
+.bar nav{margin-left:auto;display:flex;gap:32px;font-size:15px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font:500 20px/1 var(--font);letter-spacing:-.02em;transition:opacity .2s}
+.brand:hover{opacity:.7}
+.brand svg{width:22px;height:16px}
+@media (max-width:699px){.bar nav{display:none}.bar .btn-o{margin-left:auto}}
+
+/* 1 hero */
+.hero{position:relative;margin-top:-72px;min-height:max(600px,min(100svh - 190px,860px));display:flex;align-items:center}
+.hero-in{position:relative;z-index:1;width:100%;padding:104px 0 56px}
+.hero-text{max-width:640px}
+.hero h1{max-width:6.6em}
+.hero-text p{max-width:26em;margin:28px 0 40px;color:var(--ink-2)}
+.hero-photo{position:absolute;inset:0;overflow:hidden}
+.hero-photo::before,.hero-photo::after{content:"";position:absolute;inset:0}
+.hero-photo::before{background:url(img/hero.webp) 50% 70%/cover no-repeat}
+.hero-photo::after{background:linear-gradient(to top,var(--fog),rgb(227 224 222/0) 20%),linear-gradient(to right,var(--fog),rgb(227 224 222/0) 34%)}
+@media (min-width:1024px){.hero-photo{left:30%}}
+@keyframes drift{to{transform:scale(1.04)}}
+@media (max-width:1023px){
+  .hero{display:block;min-height:0}
+  .hero-in{padding:128px 0 8px}
+  .hero-photo{position:relative;aspect-ratio:3/2}
+  .hero-photo::before{background-position:60% 62%}
+  .hero-photo::after{background:linear-gradient(var(--fog),rgb(227 224 222/0) 16%,rgb(227 224 222/0) 78%,var(--fog))}
+}
+@media (max-width:759px){
+  .hero-photo{aspect-ratio:4/5}
+  .hero-photo::before{background-image:url(img/hero-s.webp);background-position:60% 55%}
+}
+
+/* 2 logos */
+.logos{padding-top:32px}
+.logos > .wrap > p{font-size:14px;color:var(--ink-2)}
+.logo-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin-top:20px;background:var(--line)}
+.logo-row li{display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px 10px;background:var(--fog)}
+.logo{display:inline-flex;align-items:center;gap:.5em;font-size:clamp(13px,1.1vw,15px);line-height:1.1;opacity:.55;transition:opacity .2s}
+.logo-row li:hover .logo,.quote .logo:hover{opacity:1}
+.logo svg{height:1.2em;width:auto;flex:none}
+.lg-halv span{font-weight:600;font-size:.92em;letter-spacing:.18em;margin-right:-.18em}
+.lg-dun{font-size:1.1em;letter-spacing:-.025em;font-weight:300}
+.lg-dun b{font-weight:500}
+.lg-dun svg{height:1em}
+.lg-pell{font:500 .86em/1 var(--mono);padding:.45em .15em;border-block:1px solid currentColor}
+.lg-var{font-size:1.1em;letter-spacing:-.015em}
+.lg-bran > span{display:flex;flex-direction:column;gap:.12em;font-weight:600;font-size:.86em;letter-spacing:-.01em}
+.lg-bran svg{height:1.6em}
+.lg-east{font-weight:500;letter-spacing:-.01em}
+.lg-east svg{height:.95em}
+@media (max-width:1199px){.logo-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:699px){.logo-row{grid-template-columns:repeat(2,minmax(0,1fr))}.logo-row li{min-height:84px;padding:14px 6px}.logo{font-size:12.5px}}
+
+/* 3 how it works */
+.how{padding-top:var(--sec)}
+.steps{margin-top:72px}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding-block:64px;border-top:1px solid var(--line)}
+.step-text .m{font-size:13px;color:var(--ink-2)}
+.step h3{font-weight:400;font-size:28px;line-height:1.15;letter-spacing:-.015em;margin:14px 0 16px}
+.step-text p:last-child{color:var(--ink-2);max-width:34em}
+@media (max-width:899px){.step{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:48px}}
+
+.diag{position:relative;min-height:360px;padding:32px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);font-size:14px;line-height:1.4}
+.d-head{display:flex;flex-wrap:wrap;gap:0 8px;padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:500;font-size:15px}
+.d-head .m{font-weight:400;font-size:13px;line-height:inherit}
+
+/* diagram 01 */
+.d1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(40px,11%,88px);align-items:center}
+.inv{background:#fff;border:1px solid var(--line);padding:18px 18px 16px;transform:rotate(-1.5deg);font-size:13px;line-height:1.35}
+.inv-head{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.inv-head mark{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.inv-head .m{display:block;margin-top:5px;color:var(--ink-2)}
+.inv p + p{margin-top:6px}
+.inv .inv-line{margin-top:12px;padding:8px 0;border-block:1px solid var(--line);color:var(--ink-2)}
+.inv .inv-total{margin-top:10px;font-weight:500}
+mark{color:inherit;padding:1px 3px;margin:0 -3px;background:linear-gradient(rgb(201 72 43/.14),rgb(201 72 43/.14)) 0 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rec{background:var(--win);border:1px solid var(--line);font:12px/1.35 var(--mono)}
+.rec div{padding:9px 14px}
+.rec div + div{border-top:1px solid var(--line)}
+.rec dt{color:var(--ink-2)}
+.rec dd{margin-top:3px}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wires path{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:1}
+.wires circle{fill:var(--ink)}
+@media (max-width:599px){.d1{grid-template-columns:minmax(0,1fr);row-gap:28px}.wires{display:none}}
+
+/* diagram 02 */
+.d2,.d3{display:flex;flex-direction:column;justify-content:center}
+.checks li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.checks .m{text-align:right}
+.tick{width:16px;height:16px}
+.tick path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1}
+.meter{display:block;height:3px;max-width:200px;margin:7px 0 2px;background:var(--line)}
+.meter i{display:block;height:100%;width:62%;background:var(--ink);transform-origin:left}
+.d-flag{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:12px;padding-top:16px}
+.d-flag::before{content:"";width:8px;height:8px;margin:6px 0 0 4px;background:var(--accent)}
+.d-flag b{font-weight:500}
+@media (max-width:599px){.checks li{grid-template-columns:16px minmax(0,1fr);align-items:start}.checks .tick{margin-top:2px}.checks .m{grid-column:2;text-align:left;margin-top:3px;color:var(--ink-2)}}
+
+/* diagram 03 */
+.flow{display:grid;gap:56px;margin-top:36px}
+.flow li{position:relative;padding-left:32px}
+.flow .node{position:absolute;z-index:1;left:0;top:7px;width:9px;height:9px;background:var(--ink)}
+.flow li:last-child .node{background:var(--accent)}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:4px;top:11px;width:1px;height:calc(100% + 56px);background:var(--ink);transform-origin:top}
+.flow p{font-size:16px}
+.flow .m{display:block;margin-top:4px;color:var(--ink-2)}
+@media (max-width:599px){.diag{min-height:0;padding:20px}.flow{gap:40px}.flow li:not(:last-child)::before{height:calc(100% + 40px)}}
+
+/* 4 product */
+.product{padding-top:var(--sec)}
+.frame{width:min(1296px,100% - 64px);margin:64px auto 0;padding:72px 40px;min-height:764px;border-radius:var(--r);background:var(--night) url(img/dusk.webp) 50% 50%/cover no-repeat}
+#app-window{position:relative}
+@media (max-width:1199px){.frame{width:calc(100% - 48px);padding:40px;min-height:720px}}
+@media (max-width:759px){.frame{width:calc(100% - 24px);padding:12px;min-height:560px;margin-top:48px;background-image:url(img/dusk-s.webp)}}
+
+/* 5 results */
+.results{margin-top:var(--sec);padding-block:var(--sec);background:var(--night);color:var(--on-night)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:80px}
+.figs li{padding:0 32px}
+.figs li:first-child{padding-left:0}
+.figs li:last-child{padding-right:0}
+.figs li + li{border-left:1px solid var(--line-night)}
+.fig{font-weight:300;font-size:clamp(64px,11.5vw - 44px,136px);line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.fig .n{display:inline-block}
+.fig .u{font-size:.32em;letter-spacing:-.01em;color:var(--accent)}
+.fig-t{margin-top:28px;max-width:17em}
+.figs .m{display:block;margin-top:12px;color:var(--on-night-2)}
+.figs-note{margin-top:72px;font-size:14px;color:var(--on-night-2)}
+@media (max-width:899px){
+  .figs{grid-template-columns:minmax(0,1fr);margin-top:56px}
+  .figs li,.figs li:first-child,.figs li:last-child{padding:40px 0}
+  .figs li + li{border-left:0;border-top:1px solid var(--line-night)}
+  .figs-note{margin-top:32px}
+}
+
+/* 6 quote */
+.quote{padding-block:var(--sec)}
+.quote figure{max-width:980px}
+.quote blockquote p{font-weight:300;font-size:clamp(24px,3vw,40px);line-height:1.3;letter-spacing:-.02em}
+.quote blockquote span span{transition:opacity .2s linear}
+.quote figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:56px}
+.av{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--r);background:var(--ink);color:var(--fog);font-size:15px;font-weight:500}
+.who b{display:block;font-size:16px;font-weight:500}
+.who span{display:block;font-size:14px;color:var(--ink-2)}
+.quote .logo{margin-left:auto}
+
+/* 7 closing */
+.close{display:flex;align-items:flex-end;min-height:max(680px,min(100svh,1000px));color:var(--on-night);
+  background:linear-gradient(var(--fog),rgb(227 224 222/0) 18%),linear-gradient(to top,var(--night),rgb(10 18 22/.8) 28%,rgb(10 18 22/0) 56%),var(--night) url(img/close.webp) 50% 12%/cover no-repeat}
+.close-in{width:100%;padding:240px 0 120px}
+.close h2{color:var(--on-night)}
+.close-lede{margin:24px 0 40px;max-width:30em;color:rgb(232 229 226/.8)}
+.demo-note{margin-top:20px;font-size:15px;min-height:1.55em}
+@media (max-width:759px){.close{background-image:linear-gradient(var(--fog),rgb(227 224 222/0) 30%),linear-gradient(to top,var(--night),rgb(10 18 22/.8) 30%,rgb(10 18 22/0) 60%),url(img/close-s.webp)}.close-in{padding-bottom:88px}}
+
+/* footer */
+.foot{padding:64px 0 48px;background:var(--night);color:var(--on-night);border-top:1px solid var(--line-night)}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 48px}
+.foot-top p{margin-top:4px;font-size:15px;color:var(--on-night-2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 28px;font-size:15px}
+.foot-note{margin-top:40px;padding-top:24px;border-top:1px solid var(--line-night);font-size:15px;max-width:46em}
+
+/* motion: hidden start states exist only when JS runs and motion is allowed */
+@media (prefers-reduced-motion:no-preference){
+  .hero-photo::before{animation:drift 24s ease-in-out infinite alternate}
+  .js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+  .js [data-reveal].in{opacity:1;transform:none}
+  .js .d1 mark{transition:background-size .45s var(--ease) calc(.3s + var(--i) * .12s)}
+  .js .d1:not(.in) mark{background-size:0 100%}
+  .js .wires path{transition:stroke-dashoffset .7s var(--ease) calc(.7s + var(--i) * .12s)}
+  .js .wires circle{transition:opacity .3s calc(.7s + var(--i) * .12s)}
+  .js .d1:not(.in) .wires path{stroke-dashoffset:1}
+  .js .d1:not(.in) .wires circle{opacity:0}
+  .js .tick path{transition:stroke-dashoffset .3s var(--ease) calc(.35s + var(--i) * .12s)}
+  .js .d2:not(.in) .tick path{stroke-dashoffset:1}
+  .js .meter i{transition:transform .7s var(--ease) .6s}
+  .js .d2:not(.in) .meter i{transform:scaleX(0)}
+  .js .flow li::before{transition:transform .7s var(--ease) calc(.3s + var(--i) * .7s)}
+  .js .d3:not(.in) .flow li::before{transform:scaleY(0)}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 22 16"><rect x="1" y="2" width="20" height="6"/><rect x="0" y="9" width="22" height="1.2"/><rect x="4.2" y="10.2" width="1.6" height="4.6"/><rect x="16.2" y="10.2" width="1.6" height="4.6"/></symbol>
+  <symbol id="halv" viewBox="0 0 22 18"><path d="M2 9.5 11 3l9 6.5M2 15.5 11 9l9 6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 14 14"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Sillplate, back to top"><svg aria-hidden="true" fill="currentColor"><use href="#mk"/></svg>Sillplate</a>
+    <nav aria-label="Sections">
+      <a class="q" href="#how">How it works</a>
+      <a class="q" href="#product">Product</a>
+      <a class="q" href="#results">Results</a>
+    </nav>
+    <a class="btn-o" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 data-reveal>Pay every subcontractor in <span class="accent">four days</span>, not thirty.</h1>
+        <p data-reveal>Sillplate reads each invoice and pay application, checks it against the contract and the job budget, collects the lien waiver and lines up the payment. Your project managers approve. Nobody chases paper.</p>
+        <a class="btn" href="#demo" data-reveal>Book a demo<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photo" aria-hidden="true"></div>
+</section>
+
+<section class="logos" aria-label="Customers">
+  <div class="wrap">
+    <p>Running their payables on Sillplate</p>
+    <ul class="logo-row">
+      <li><span class="logo lg-halv"><svg aria-hidden="true" viewBox="0 0 22 18"><use href="#halv"/></svg><span>HALVERING</span></span></li>
+      <li><span class="logo lg-dun"><svg aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><rect x=".8" y=".8" width="16.4" height="16.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5.5" y="5.5" width="7" height="7"/></svg><span><b>dunmoor</b> builders</span></span></li>
+      <li><span class="logo lg-pell">Pellwick &amp; Sons</span></li>
+      <li><span class="logo lg-var"><svg aria-hidden="true" viewBox="0 0 26 15"><path d="M1 14.5a12 12 0 0 1 24 0M7 14.5a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Varrowby Civil</span></li>
+      <li><span class="logo lg-bran"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 10V1a9 9 0 1 0 9 9z"/></svg><span><span>BRANNOCH</span><span>CONCRETE</span></span></span></li>
+      <li><span class="logo lg-east"><svg aria-hidden="true" viewBox="0 0 18 14" fill="currentColor"><rect width="18" height="2.6"/><rect y="5.7" width="12" height="2.6"/><rect y="11.4" width="6" height="2.6"/></svg>Eastmere Mechanical</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 data-reveal>Three steps between an invoice and a payment.</h2>
+    <p class="lede" data-reveal>Nothing changes for your subs and suppliers. They send invoices the way they do now.</p>
+
+    <div class="steps">
+      <article class="step">
+        <div class="step-text" data-reveal>
+          <p class="m">01</p>
+          <h3>It reads what comes in.</h3>
+          <p>Invoices and pay applications arrive by email or upload. Sillplate reads each one and pulls out the vendor, the job, the cost code, the amount and the retainage. Nobody types anything in.</p>
+        </div>
+        <div class="diag d1" data-reveal role="img" aria-label="An invoice from Yarrowick Ready-Mix for $48,222.00, with the vendor, job, purchase order and total read into a record that also carries cost code 03-300.">
+          <div class="inv" aria-hidden="true">
+            <div class="inv-head"><mark data-w="1" style="--i:0">Yarrowick Ready-Mix</mark><span class="m">Invoice INV-20418</span></div>
+            <p>Bill to: Halvering Construction</p>
+            <p><mark data-w="2" style="--i:1">Job: Harbor St. Parking Deck</mark></p>
+            <p><mark data-w="3" style="--i:2">PO 4417</mark></p>
+            <p class="inv-line">342 cu yd, 4,000 psi mix @ $141.00</p>
+            <p class="inv-total"><mark data-w="4" style="--i:3">Total $48,222.00</mark></p>
+          </div>
+          <dl class="rec" aria-hidden="true">
+            <div data-t="1"><dt>Vendor</dt><dd>Yarrowick Ready-Mix</dd></div>
+            <div data-t="2"><dt>Job</dt><dd>Harbor St. Parking Deck</dd></div>
+            <div><dt>Cost code</dt><dd>03-300</dd></div>
+            <div data-t="3"><dt>Purchase order</dt><dd>PO-4417</dd></div>
+            <div data-t="4"><dt>Amount</dt><dd>$48,222.00</dd></div>
+          </dl>
+          <svg class="wires" aria-hidden="true"></svg>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-text" data-reveal>
+          <p class="m">02</p>
+          <h3>It checks the invoice against the job.</h3>
+          <p>Each invoice is matched to its subcontract or purchase order, to what has been billed so far and to the job budget. Sillplate confirms the lien waiver and insurance certificate are on file, and asks the vendor for anything missing.</p>
+        </div>
+        <div class="diag d2" data-reveal>
+          <p class="d-head"><span>Skellmoor Steel · Pay app 06 ·</span><span class="m">$126,400.00</span></p>
+          <ul class="checks">
+            <li style="--i:0"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Matches subcontract</span><span class="m">SC-0412</span></li>
+            <li style="--i:1"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Billed to date within contract<span class="meter" aria-hidden="true"><i></i></span></span><span class="m">62% of $1,180,000.00</span></li>
+            <li style="--i:2"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Retainage held</span><span class="m">10% · $12,640.00</span></li>
+            <li style="--i:3"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Lien waiver on file</span><span class="m">through 30 Sep</span></li>
+            <li style="--i:4"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Insurance certificate valid</span><span class="m">to 14 Mar 2027</span></li>
+          </ul>
+          <p class="d-flag"><span><b>Tarrowgate Electric · Pay app 04.</b> Lien waiver missing. Asked the vendor <span class="m">Fri 14:03</span>.</span></p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-text" data-reveal>
+          <p class="m">03</p>
+          <h3>You approve. It pays.</h3>
+          <p>The project manager sees the invoice, the checks and anything unusual on one screen. One approval and the payment goes out on your next pay run, already coded in your accounting system.</p>
+        </div>
+        <div class="diag d3" data-reveal>
+          <p class="d-head"><span>Skellmoor Steel · Pay app 06 ·</span><span class="m">$126,400.00</span></p>
+          <ol class="flow">
+            <li style="--i:0"><span class="node"></span><p>Approved by Dana, project manager</p><span class="m">Mon 12 Oct 11:20</span></li>
+            <li style="--i:1"><span class="node"></span><p>ACH payment sent</p><span class="m">Fri 16 Oct · $113,760.00</span></li>
+            <li><span class="node"></span><p>Posted to the ledger</p><span class="m">05-120 Structural steel</span></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="product">
+  <div class="wrap">
+    <h2 data-reveal>One screen for every invoice on every job.</h2>
+    <p class="lede" data-reveal>Pick an invoice to see what Sillplate read, what it checked and what it is waiting for.</p>
+  </div>
+  <div class="frame">
+    <div id="app-window"></div>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="wrap">
+    <h2 data-reveal>What changed for contractors in their first year.</h2>
+    <ul class="figs">
+      <li data-reveal>
+        <p class="fig"><span class="n" data-to="4">4</span><span class="u"> days</span></p>
+        <p class="fig-t">from invoice received to payment sent.</p>
+        <span class="m">It was 31 days before.</span>
+      </li>
+      <li data-reveal>
+        <p class="fig"><span class="n" data-to="14">14</span><span class="u"> hrs</span></p>
+        <p class="fig-t">a week given back to each accounts payable clerk.</p>
+        <span class="m">Typing, matching and chasing.</span>
+      </li>
+      <li data-reveal>
+        <p class="fig">$<span class="n" data-to="212">212</span>K</p>
+        <p class="fig-t">in duplicate and over-contract billing caught before it was paid.</p>
+        <span class="m">Per contractor, year one.</span>
+      </li>
+    </ul>
+    <p class="figs-note">Averages across Sillplate customers in their first 12 months.</p>
+  </div>
+</section>
+
+<section class="quote" aria-label="Customer quote">
+  <div class="wrap">
+    <figure>
+      <blockquote data-words><p>“We used to find out about a missing lien waiver on pay day. Now the waiver is in the file before the invoice reaches my desk, and the Friday pay run takes me twenty minutes.”</p></blockquote>
+      <figcaption>
+        <span class="av" aria-hidden="true">MB</span>
+        <span class="who"><b>Marisol Brandvold</b><span>Controller, Halvering Construction</span></span>
+        <span class="logo lg-halv"><svg aria-hidden="true" viewBox="0 0 22 18"><use href="#halv"/></svg><span>HALVERING</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="close" id="demo">
+  <div class="close-in">
+    <div class="wrap">
+      <h2 data-reveal>See last month's pay run go through Sillplate.</h2>
+      <p class="close-lede" data-reveal>Send us one month of invoices. We will show you what Sillplate would have read, checked, flagged and paid, and how long it would have taken.</p>
+      <div data-reveal>
+        <button class="btn" type="button" id="demo-btn">Book a demo<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="demo-note" id="demo-note" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#top" aria-label="Sillplate, back to top"><svg aria-hidden="true" fill="currentColor"><use href="#mk"/></svg>Sillplate</a>
+        <p>Accounts payable for builders.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a class="q" href="#how">How it works</a>
+        <a class="q" href="#product">Product</a>
+        <a class="q" href="#results">Results</a>
+        <a class="q" href="credits.html">Photo credits</a>
+      </nav>
+    </div>
+    <p class="foot-note">Concept project. Sillplate is not a real company. The customers, the quote, the people and every number on this page are invented. Designed and built by Ahmed as a portfolio piece.</p>
+  </div>
+</footer>
+
+<script src="product.js" defer></script>
+<script>
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const bar = document.querySelector('.bar');
+
+  // Closing button: concept site, so it only explains itself.
+  document.getElementById('demo-btn').addEventListener('click', () => {
+    document.getElementById('demo-note').textContent = 'This is a concept project, so there is no demo to book. Thanks for looking.';
+  });
+
+  // Step 01 connectors are measured from the real text positions, so they stay aligned at any width.
+  document.querySelectorAll('.d1').forEach(panel => {
+    const svg = panel.querySelector('.wires');
+    const draw = () => {
+      const o = panel.getBoundingClientRect();
+      svg.innerHTML = [...panel.querySelectorAll('[data-w]')].map((m, i) => {
+        const a = m.getBoundingClientRect();
+        const b = panel.querySelector(`[data-t="${m.dataset.w}"]`).getBoundingClientRect();
+        const x1 = a.right - o.left + 3, y1 = a.top + a.height / 2 - o.top;
+        const x2 = b.left - o.left, y2 = b.top + b.height / 2 - o.top, xm = (x1 + x2) / 2;
+        const f = n => n.toFixed(1);
+        return `<path style="--i:${i}" pathLength="1" d="M${f(x1)} ${f(y1)}C${f(xm)} ${f(y1)} ${f(xm)} ${f(y2)} ${f(x2)} ${f(y2)}"/>` +
+               `<circle style="--i:${i}" cx="${f(x1)}" cy="${f(y1)}" r="2"/>`;
+      }).join('');
+    };
+    new ResizeObserver(draw).observe(panel);
+    if (document.fonts) document.fonts.ready.then(draw);
+  });
+
+  // Result figures count up from 0 and finish on the exact number in the markup.
+  const count = el => {
+    const to = +el.dataset.to, t0 = performance.now();
+    el.style.minWidth = el.offsetWidth + 'px';
+    const step = t => {
+      const k = Math.min(1, (t - t0) / 900);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  };
+
+  if (motion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-to]').forEach(count);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .1 });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      const sibs = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
+      el.style.setProperty('--d', sibs.indexOf(el));
+      io.observe(el);
+    });
+  }
+
+  // Quote: words light up as the block passes the middle of the screen.
+  // Screen readers get the sentence once from a hidden copy; the word spans are aria-hidden.
+  const quote = document.querySelector('[data-words]');
+  let words = [];
+  if (motion && quote) {
+    const p = quote.querySelector('p'), text = p.textContent.trim();
+    const sr = document.createElement('span'), vis = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = text;
+    vis.setAttribute('aria-hidden', 'true');
+    text.split(' ').forEach(w => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      vis.append(s, ' ');
+    });
+    p.replaceChildren(sr, vis);
+    words = [...vis.children];
+  }
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    bar.classList.toggle('scrolled', scrollY > 40);
+    if (!words.length) return;
+    const r = quote.getBoundingClientRect(), vh = innerHeight;
+    // 0 when the top reaches 80% down the screen, 1 when the bottom reaches the middle.
+    const lit = Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height + vh * .3))) * words.length;
+    words.forEach((w, i) => { w.style.opacity = .22 + .78 * Math.min(1, Math.max(0, lit - i)); });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+</body>
+</html>
