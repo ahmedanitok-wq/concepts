@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loud Lamp, a creative studio (demo site)</title>
+<meta name="description" content="Loud Lamp is a made-up creative studio: brands, websites and things that move. A demo site with real websites in it.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="license" href="credits.txt">
+<meta name="theme-color" content="#1A1C1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%231A1C1C' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23F9F4EB' d='M4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1z'/%3E%3Cpath fill='%23D0FF7E' d='M2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sometype-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/lenis.min.js"></script>
+<script defer src="js/dither-data.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/loader.js"></script>
+<script defer src="js/gl.js"></script>
+<script defer src="js/mark.js"></script>
+<script defer src="js/rise.js"></script>
+<script defer src="js/trail.js"></script>
+<script defer src="js/stack.js"></script>
+<script defer src="js/page.js"></script>
+</head>
+<body>
+<a class="skip label" href="#work">Skip to the work</a>
+
+<div class="film">
+  <video id="film" poster="img/film-poster.webp" width="1280" height="720" preload="auto" muted loop playsinline aria-hidden="true">
+    <source media="(max-width:767px) and (orientation:portrait)" src="video/film-tall.webm" type="video/webm">
+    <source media="(max-width:767px) and (orientation:portrait)" src="video/film-tall.mp4" type="video/mp4">
+    <source src="video/film.webm" type="video/webm">
+    <source src="video/film.mp4" type="video/mp4">
+  </video>
+  <script>if(matchMedia('(max-width:767px) and (orientation:portrait)').matches)document.getElementById('film').poster='img/film-poster-tall.webp'</script>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#hero" aria-label="Loud Lamp, back to the top"><canvas id="mark" width="36" height="36"></canvas></a>
+  <p id="joke" class="label">The neighbors have notes</p>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <div>
+      <ul><li><a href="#work">Work<img src="img/work/sillplate-1.webp" alt="" width="72" height="48" loading="lazy"></a></li><li><a href="#services">What we do<img src="img/dither.jpg" alt="" width="72" height="48" loading="lazy"></a></li><li><a href="#culture">The basement<img src="img/room-1.webp" alt="" width="72" height="48" loading="lazy"></a></li><li><a href="#contact">Contact<img src="img/call.webp" alt="" width="72" height="48" loading="lazy"></a></li></ul>
+      <p class="menu-btns"><button class="btn light" type="button" data-says="Demo, no inbox"><span data-label>Book a call</span></button><button class="btn light" type="button" data-says="Demo, no inbox"><span data-label>Start a project</span></button></p>
+    </div>
+  </nav>
+</header>
+
+<aside class="stack" aria-label="More about the studio">
+  <a class="call light" href="#contact"><video class="loop" src="video/call.mp4" poster="img/call.webp" width="112" height="112" preload="none" muted loop playsinline aria-hidden="true"></video><span>Get in touch</span></a>
+  <div class="card is-open" data-card="1">
+    <button class="card-head label" type="button" aria-expanded="true" aria-controls="card-1">Switchboard <i class="pm"></i></button>
+    <div class="card-body" id="card-1"><video class="loop" src="video/card-us.mp4" poster="img/card-us.webp" width="272" height="400" preload="none" muted loop playsinline aria-label="Quick black and white cuts of people at work"></video></div>
+  </div>
+  <div class="card" data-card="2">
+    <button class="card-head label" type="button" aria-expanded="false" aria-controls="card-2">Pitch deck <i class="pm"></i></button>
+    <div class="card-body" id="card-2"><button class="deck" type="button" aria-label="Next slide"><span class="slide" style="--i:0"><b>Three slides.<br>One idea.<br>Then we talk.</b><span><img src="img/room-1.webp" alt="" width="40" height="52" loading="lazy"><img src="img/card-us.webp" alt="" width="40" height="52" loading="lazy"><img src="img/room-2.webp" alt="" width="40" height="52" loading="lazy"></span></span><span class="slide" style="--i:1"><b>What it costs:<br>less than<br>being ignored.</b><span><img src="img/card-talk.webp" alt="" width="40" height="52" loading="lazy"></span></span><span class="slide" style="--i:2"><b>Questions?<br>Good. So<br>do we.</b><span><img src="img/card-us.webp" alt="" width="40" height="52" loading="lazy"></span></span></button></div>
+  </div>
+  <div class="card" data-card="3">
+    <button class="card-head label" type="button" aria-expanded="false" aria-controls="card-3">Our one talk <i class="pm"></i></button>
+    <div class="card-body" id="card-3"><video class="loop" src="video/card-talk.mp4" poster="img/card-talk.webp" width="272" height="400" preload="none" muted loop playsinline aria-label="A man giving a lecture, old film"></video></div>
+  </div>
+</aside>
+
+<div id="scroller" tabindex="-1">
+<main id="content">
+
+  <section id="hero" class="hero" data-section="hero" data-joke="The neighbors have notes" data-mark="lamp">
+    <p class="label" data-type>[ We are Loud Lamp ]</p>
+    <button class="pause label" id="pause" type="button">[ Pause the film ]</button>
+    <h1 data-rise>A design <br class="pho">studio <br class="lap">that <br class="pho">never learned <br>to whisper.</h1>
+    <p class="intro" data-rise>We make brands, websites and things that move, for people who would rather be remembered than nodded at. Four of us, one lamp, no indoor voice.</p>
+    <ul class="facts hero-facts label">
+        <li>4 people, 9 opinions</li>
+        <li>Based in a basement</li>
+        <li class="clock">[ <i class="dot"></i> <time data-clock>00 : 00 : 00</time> ]</li>
+        <li>Follow us</li>
+        <li><button type="button" data-says="We’re made up"><span data-label>Instagram +</span></button></li>
+        <li><button type="button" data-says="We’re made up"><span data-label>LinkedIn +</span></button></li>
+        <li><button class="loud-switch" type="button" role="switch" aria-checked="false" aria-label="Loud language">En <i class="knob"></i> Loud</button></li>
+      </ul>
+  </section>
+
+  <section id="work" class="work" data-section="work" data-joke="Exhibits A to G" data-mark="steps">
+    <div class="work-top">
+      <p class="statement" data-rise data-tip="They never call">We like clients who argue back. These seven companies are made up, so nobody did. The websites are real, so go and poke them.</p>
+      <h2 class="label" data-type>[ Featured work ]</h2>
+    </div>
+    <ul class="rows">
+        <li class="row" style="--x:51.5rem">
+          <h3 class="name"><a href="../saas/index.html">Sillplate</a></h3>
+          <ul class="tags label"><li>Software</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../saas/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/sillplate-1.webp" alt="The Sillplate website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/sillplate.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/sillplate-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/sillplate-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/sillplate-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/sillplate-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/sillplate-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row" style="--x:63.25rem">
+          <h3 class="name"><a href="../breath/index.html">Sepal</a></h3>
+          <ul class="tags label"><li>Health</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../breath/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/sepal-1.webp" alt="The Sepal website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/sepal.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/sepal-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/sepal-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/sepal-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/sepal-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/sepal-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row" style="--x:58rem">
+          <h3 class="name"><a href="../accounting/index.html">Longhand</a></h3>
+          <ul class="tags label"><li>Finance</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../accounting/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/longhand-1.webp" alt="The Longhand website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/longhand.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/longhand-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/longhand-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/longhand-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/longhand-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/longhand-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row" style="--x:51.5rem">
+          <h3 class="name"><a href="../tarn/index.html">Tarn</a></h3>
+          <ul class="tags label"><li>3D product</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../tarn/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/tarn-1.webp" alt="The Tarn website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/tarn.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/tarn-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/tarn-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/tarn-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/tarn-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/tarn-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row" style="--x:52.75rem">
+          <h3 class="name"><a href="../low-sun/index.html">Low Sun</a></h3>
+          <ul class="tags label"><li>Architecture</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../low-sun/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/low-sun-1.webp" alt="The Low Sun website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/low-sun.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/low-sun-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/low-sun-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/low-sun-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/low-sun-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/low-sun-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row" style="--x:58rem">
+          <h3 class="name"><a href="../aumbry/index.html">Aumbry</a></h3>
+          <ul class="tags label"><li>Shop</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../aumbry/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/aumbry-1.webp" alt="The Aumbry website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/aumbry.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/aumbry-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/aumbry-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/aumbry-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/aumbry-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/aumbry-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row" style="--x:63.25rem">
+          <h3 class="name"><a href="../plumb/index.html">Plumb</a></h3>
+          <ul class="tags label"><li>Landing page</li><li>Concept</li><li>Made-up company</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="../plumb/index.html" tabindex="-1" draggable="false"><span class="strip-track">
+            <span class="tile wide"><img src="img/work/plumb-1.webp" alt="The Plumb website" width="540" height="360" loading="lazy" draggable="false"><video class="loop" src="img/work/plumb.mp4" width="540" height="360" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+            <img class="tile tall" src="img/work/plumb-2.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/plumb-3.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/plumb-4.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+            <img class="tile wide" src="img/work/plumb-5.webp" alt="" width="540" height="360" loading="lazy" draggable="false">
+            <img class="tile tall" src="img/work/plumb-6.webp" alt="" width="288" height="360" loading="lazy" draggable="false">
+          </span></a>
+        </li>
+        <li class="row yours" style="--x:68.5rem">
+          <h3 class="name"><a href="#contact">Yours</a></h3>
+          <ul class="tags label"><li>Vacant</li></ul>
+          <span class="view label" aria-hidden="true">[ <i>View </i>+ ]</span>
+          <a class="strip" href="#contact" tabindex="-1" draggable="false" aria-label="Yours"><span class="strip-track">
+            <span class="tile tall frame"><canvas width="7" height="7"></canvas></span><span class="tile tall frame"><canvas width="7" height="7"></canvas></span><span class="tile wide frame"><canvas width="7" height="7"></canvas></span><span class="tile tall frame"><canvas width="7" height="7"></canvas></span><span class="tile tall frame"><canvas width="7" height="7"></canvas></span><span class="tile wide frame"><canvas width="7" height="7"></canvas></span>
+          </span></a>
+        </li>
+    </ul>
+    <a class="btn wide" href="../index.html">All work&nbsp; [ + ]</a>
+  </section>
+
+  <section id="services" class="services" data-section="services" data-joke="Our indoor voice" data-mark="smile">
+    <div class="services-top">
+      <h2 class="title" data-rise>The useful <br class="pho">bit.</h2>
+      <div class="lights"><button class="btn small" type="button" data-light="brand" aria-pressed="false">Brand <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></button><button class="btn small" type="button" data-light="digital" aria-pressed="false">Digital <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></button><button class="btn small" type="button" data-light="motion" aria-pressed="false">Motion <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></button></div>
+      <p class="para" data-rise>We find the one thing you should be known for, then make it very hard to miss. Names, logos, websites and launch films. We design it, build it, test it on a bad phone, and stay on the line until it works on yours. If it only looks good in the meeting, it isn’t finished.</p>
+    </div>
+    <div class="services-low">
+      <p class="short">Too much to read? Fair.</p>
+      <a class="call" href="#contact"><video class="loop" src="video/call.mp4" poster="img/call.webp" width="112" height="112" preload="none" muted loop playsinline aria-hidden="true"></video><span>Ask us directly</span></a>
+      <div class="cols" id="cols">
+        <div class="col" data-col="brand">
+          <h3 class="label" data-type>[ Brand ]</h3>
+          <ul><li>Naming</li><li>Logo design</li><li>Brand identity</li><li>Tone of voice</li><li>Packaging</li><li>Guidelines people read</li><li>Art direction</li><li>Signs and print</li></ul>
+          <a class="btn small only-phone" href="#contact">Ask us directly <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></a>
+        </div>
+        <div class="col" data-col="digital">
+          <h3 class="label" data-type>[ Digital ]</h3>
+          <ul><li>Websites</li><li>Online shops</li><li>Landing pages</li><li>Product design</li><li>Design systems</li><li>Prototypes</li><li>Front-end build</li><li>3D on the web</li><li>Speed fixes</li><li>Accessibility</li></ul>
+          <a class="btn small only-phone" href="#contact">Ask us directly <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></a>
+        </div>
+        <div class="col" data-col="motion">
+          <h3 class="label" data-type>[ Motion ]</h3>
+          <ul><li>Launch films</li><li>Logo animation</li><li>Interface motion</li><li>Product renders</li><li>Title cards</li><li>Short loops</li><li>Sound-off edits</li><li>Colour grading</li><li>Storyboards</li></ul>
+          <a class="btn small only-phone" href="#contact">Ask us directly <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></a>
+        </div>
+      </div>
+      <p class="progress" aria-hidden="true"><i></i></p>
+    </div>
+  </section>
+
+  <section id="tools" class="tools" data-section="tools" data-joke="Things we shout at" data-mark="plug">
+    <h2 class="label" data-type>[ Tools we shout at ]</h2>
+    <div class="names" data-drift><ul><li>Figma</li><li>Blender</li><li>Three.js</li><li>Shopify</li><li>Webflow</li><li>GSAP</li><li>FFmpeg</li><li>WebGL</li><li>Gaffer tape</li></ul></div>
+  </section>
+
+  <section id="culture" class="culture" data-section="culture" data-joke="We’re always like this" data-mark="heart">
+    <h2 class="sr">The basement</h2>
+    <div class="photos">
+      <img src="img/room-1.webp" alt="A corner of the basement studio" width="414" height="620" loading="lazy">
+      <img src="img/room-2.webp" alt="Tools on a bench in the basement" width="414" height="620" loading="lazy">
+      <p class="label" data-type>The basement, on a quiet day</p>
+    </div>
+    <p class="statement two" data-rise data-tip="Mostly true">We’re four people with one good lamp. We say what we think, fix what we break and go home on time. No mood boards about mood boards. If a project isn’t a bit fun by Thursday, we’re doing it wrong, so we turn the lamp off and start again.</p>
+    <button class="btn" id="rules-btn" type="button" aria-expanded="false" aria-controls="rules">House rules <i class="pm"></i></button>
+    <div class="tower" data-tip="Not us either"><img data-slow src="img/room-tall.webp" alt="The studio after dark" width="1336" height="2240" loading="lazy"></div>
+    <ol class="rules label" id="rules"><li style="--n:0">1. Show it, don’t pitch it</li><li style="--n:1">2. One big idea per page</li><li style="--n:2">3. Bigger is sometimes worse</li><li style="--n:3">4. No meetings about meetings</li><li style="--n:4">5. Turn the lamp off when you leave</li></ol>
+  </section>
+
+<footer id="contact" class="contact" data-section="contact" data-joke="Your turn to make noise" data-mark="bang">
+  <h2 class="title" data-rise>Make some <br>noise.</h2>
+  <button class="call" id="copy" type="button" data-mail="hello@loudlamp.example"><video class="loop" src="video/call.mp4" poster="img/call.webp" width="112" height="112" preload="none" muted loop playsinline aria-hidden="true"></video><span data-label>Copy our email</span></button>
+  <h3 class="label" data-type>[ Get in touch ]</h3>
+  <p class="text" data-rise>Tell us what you’re making and what’s in the way. <br>We’ll answer like people.</p>
+  <p class="pair"><button class="btn" type="button" data-says="Demo, no inbox"><span data-label>Start a project</span> <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></button><button class="btn" type="button" data-says="Demo, no inbox"><span data-label>Book a call</span> <svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M1.5.5h6v6"/></svg></button></p>
+  <p class="demo label">Demo site for a made-up company.</p>
+  <ul class="facts label">
+        <li>4 people, 9 opinions</li>
+        <li>Based in a basement</li>
+        <li class="clock">[ <i class="dot"></i> <time data-clock>00 : 00 : 00</time> ]</li>
+        <li>Follow us</li>
+        <li><button type="button" data-says="We’re made up"><span data-label>Instagram +</span></button></li>
+        <li><button type="button" data-says="We’re made up"><span data-label>LinkedIn +</span></button></li>
+        <li><button class="loud-switch" type="button" role="switch" aria-checked="false" aria-label="Loud language">En <i class="knob"></i> Loud</button></li>
+      </ul>
+</footer>
+</main>
+</div>
+
+<a class="float btn light" id="float" href="../index.html">All work [ + ]</a>
+<div class="veil" id="veil"></div>
+<div id="tip" class="label" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<p id="say" class="sr" role="status"></p>
+<div id="loader" aria-hidden="true"><span id="loader-pct" class="label">0%</span></div>
+</body>
+</html>

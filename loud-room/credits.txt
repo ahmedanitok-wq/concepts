@@ -1,0 +1,25 @@
+LOUD LAMP, a demo site for a made-up company. Picture and film credits.
+
+Film
+Marble head: own render. 3D scan "Marble Bust 01" by Rico Cilliers, Poly Haven, CC0. https://polyhaven.com/a/marble_bust_01
+Eye: photo by Youngeon Lee, Unsplash
+Lightning: photo by Michelle McEwen, Unsplash
+Fireball: Apollo 11 launch, engine camera E-8, NASA
+Long jellyfish (Crossota millsae): NOAA Ocean Exploration, 2019 Southeastern U.S. Deep-sea Exploration
+Solar eruption: NASA's Goddard Space Flight Center / SDO
+Light bulb: photo by Carlos Esteves, Unsplash
+Red jellyfish (Periphylla periphylla): NOAA Ocean Exploration, Beyond the Blue, 2025
+
+Black and white loops
+"Operator Toll Dialing: Cord Signals" (1949), "Build Your Vocabulary" (1948), "The Nation at Your Fingertips" (1951), from the Internet Archive. The people in them are not staff.
+
+Photos
+Igor Muntyanu, Madhav Kurup, Nereid Ndreu, Adrian Balasoiu, Unsplash
+
+Pictures were cropped and recoloured. NASA and NOAA do not endorse this site.
+
+Fonts
+Inter Tight and Sometype Mono, SIL Open Font License, texts in fonts/
+
+Code
+Lenis, licence in js/lenis.LICENSE.txt
