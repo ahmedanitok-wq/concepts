@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TUBA: a roasted carrot you can drink</title>
+<meta name="description" content="TUBA is a savoury drink made from roasted carrots, burnt onion, white miso, sea salt and lemon. It is also made up. Demo site for a made-up company.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFDF3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TUBA: a roasted carrot you can drink">
+<meta property="og:description" content="Savoury on purpose. A demo site for a made-up company.">
+<!-- when the page gets an address, put the full address here: link previews ignore a short one -->
+<meta property="og:image" content="img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=SN+Pro:wght@400..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#intro">Skip to the drink</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <!-- our bottle, flat: 279 wide, 630 tall -->
+  <symbol id="b" viewBox="-140 0 280 630" overflow="visible"><path d="M-91 12Q-91 0-79 0H79Q91 0 91 12V52Q91 62 82 63V84Q82 88 85 92Q90 98 86 104Q82 108 82 114C84 186 139.500 204 139.500 290V580Q139.500 630 89.500 630H-89.500Q-139.500 630-139.500 580V290C-139.500 204-84 186-82 114Q-82 108-86 104Q-90 98-85 92Q-82 88-82 84V63Q-91 62-91 52Z"/></symbol>
+  <!-- six sine waves of 360, crest first; stretched to size in the css -->
+  <symbol id="wave" viewBox="0 0 2160 72" preserveAspectRatio="none"><path d="M0 0C65.600 0 114.400 70 180 70S294.400 0 360 0S474.400 70 540 70S654.400 0 720 0S834.400 70 900 70S1014.400 0 1080 0S1194.400 70 1260 70S1374.400 0 1440 0S1554.400 70 1620 70S1734.400 0 1800 0S1914.400 70 1980 70S2094.400 0 2160 0V72H0Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 18 18"><path d="M2.500 9H15M9.500 3.200 15.200 9 9.500 14.800" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main>
+<section id="hero" class="hero">
+<!--hero-->
+  <nav class="top" aria-label="Page"><a href="#faq">Questions</a></nav>
+  <h1 class="mark"><img src="img/wordmark.svg" alt="TUBA" width="1207" height="264"></h1>
+  <p class="claim"><span class="l">Somebody roasted a carrot </span><span class="l">and put it in a bottle.</span></p>
+  <p class="claim punch">Sorry. It&rsquo;s great.</p>
+  <a class="btn go" href="#intro"><span class="t">Go on, then</span><svg class="i down" aria-hidden="true"><use href="#arrow"/></svg></a>
+<!--/hero-->
+<!-- no script, or the file opened by double-click (browsers block scripts then): a photograph instead of the live bottle -->
+<noscript><img class="stand" src="img/bottle/still.webp" alt="A glass bottle of TUBA, tilted"></noscript>
+<script>if (location.protocol === 'file:') document.write('<img class="stand" src="img/bottle/still.webp" alt="A glass bottle of TUBA, tilted"><p class="plain">Opened as a file, so nothing moves. Run the local server and go to <a href="http://127.0.0.1:8765/tuba/">127.0.0.1:8765/tuba</a>.</p>')</script>
+</section>
+
+<section id="intro" class="paper">
+  <div class="sticker s-bottle" data-speed="1.12" data-spin="8" data-bob="10" aria-hidden="true"><img src="img/bottle-sticker.svg" alt=""></div>
+  <div class="txt">
+    <p class="lead">Carrots have been promoted.</p>
+    <h2><span class="l">The roasted carrot </span><span class="l">you can drink </span><span class="l">with one hand</span></h2>
+    <p class="small up">The other hand is free to wave.</p>
+  </div>
+  <div class="sticker s-flower" data-speed="1.22" data-spin="24" data-bob="8" aria-hidden="true"><img src="img/flower.svg" alt=""></div>
+  <div class="sticker s-badge" data-speed="1.05" data-spin="16" data-bob="12" aria-hidden="true"><img src="img/badge.svg" alt="" loading="lazy"></div>
+</section>
+
+<section id="ingredients" class="paper">
+  <div class="sticker s-smiley" data-speed="1.15" data-spin="18" data-bob="10" aria-hidden="true"><img src="img/smiley.svg" alt="" loading="lazy"></div>
+  <h2><span class="l">Roasted carrot, </span><span class="l">burnt onion, white miso, </span><span class="l">sea salt, lemon. The end.</span></h2>
+  <div class="txt">
+    <h3 class="lead">A vegetable with a plan. Sort of.</h3>
+    <p>TUBA starts with carrots roasted until the edges go dark and sticky. We add burnt onion for depth, white miso for the bit you can&rsquo;t name, and enough lemon to keep everyone awake. Then we press it, strain it and put a lid on it before anybody asks for sugar.</p>
+    <h3 class="sub"><span class="l">Five ingredients. </span><span class="l">No passengers.</span></h3>
+    <p class="short">Cloudy, light, salty in the right places. Drink it cold from the bottle or warm from a mug you like.</p>
+  </div>
+  <ul class="scores">
+    <li><span class="n">Savoury</span><span class="five" role="img" aria-label="5 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg></span></li>
+    <li><span class="n">Roasty</span><span class="five" role="img" aria-label="4 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg></span></li>
+    <li><span class="n">Salty</span><span class="five" role="img" aria-label="2 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg></span></li>
+    <li><span class="n">Smug</span><span class="five" role="img" aria-label="3 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg></span></li>
+  </ul>
+  <svg class="curl wide" viewBox="0 0 252 140" aria-hidden="true"><path pathLength="1" d="M5 22C34 8 70 10 98 34C130 62 134 112 102 122C74 130 60 98 84 76C122 42 196 62 247 101"/></svg>
+  <svg class="curl tall" viewBox="0 0 68 142" aria-hidden="true"><path pathLength="1" d="M48 5C22 22 8 52 22 74C36 96 64 86 62 64C60 44 34 42 22 62C8 86 14 116 34 137"/></svg>
+  <button type="button" id="pour" class="btn pour"><span class="t" aria-live="polite">Pour me one</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+</section>
+
+<section id="claims">
+  <div class="ground"><svg class="wave" aria-hidden="true"><use href="#wave"/></svg><div class="pattern"></div></div>
+  <ul class="pills">
+    <li class="pill p1" data-speed="1.08" data-tilt="-21.8">Proudly salty</li>
+    <li class="pill p2" data-speed=".97" data-tilt="17.3">Made of carrots</li>
+    <li class="pill p3" data-speed="1.15" data-tilt="10.4">Roasted, not boiled</li>
+    <li class="pill p4" data-speed=".97" data-tilt="-2.8">Nothing to chew</li>
+    <li class="pill p5" data-speed=".97" data-tilt="16.5">Hot or cold</li>
+  </ul>
+  <div class="sticker s-carrot" data-speed="1.2" data-spin="12" data-bob="10" aria-hidden="true"><img src="img/carrot.svg" alt="" loading="lazy"></div>
+  <div class="sticker s-word1" data-speed="1.3" data-spin="10" data-bob="8" aria-hidden="true"><img src="img/word.svg" alt="" loading="lazy"></div>
+  <div class="sticker s-word2" data-speed=".88" data-spin="10" data-bob="8" aria-hidden="true"><img src="img/word.svg" alt="" loading="lazy"></div>
+  <div class="sticker s-flower2" data-speed="1.25" data-spin="24" data-bob="8" aria-hidden="true"><img src="img/flower.svg" alt="" loading="lazy"></div>
+  <div class="sticker s-word3" data-speed="1.15" data-spin="10" data-bob="8" aria-hidden="true"><img src="img/word.svg" alt="" loading="lazy"></div>
+  <h2 class="big"><span class="l">Your vegetables </span><span class="l">have been </span><span class="l">working on </span><span class="l">themselves.</span></h2>
+  <div class="ring"><div class="pin">
+    <p class="said"><span class="l">We asked </span><span class="l">what a carrot </span><span class="l">would do </span><span class="l">if it had a bottle </span><span class="l">and no fear.</span></p>
+  </div></div>
+  <div class="sticker s-oval" data-speed="1.15" data-spin="14" data-bob="8" aria-hidden="true"><img src="img/oval-paper.svg" alt="" loading="lazy"></div>
+  <div class="sticker s-oval-y" data-speed=".9" data-spin="12" data-bob="12" aria-hidden="true"><img src="img/oval-yellow.svg" alt="" loading="lazy"></div>
+</section>
+
+<section id="faq">
+  <div class="ground"><svg class="wave" aria-hidden="true"><use href="#wave"/></svg></div>
+  <h2 class="hid">Questions</h2>
+  <div class="rows">
+    <!--faq-->
+    <div class="row r1" data-dir="-1"><div class="strip">
+      <button type="button" class="bar" data-q="0" aria-expanded="false" tabindex="0"><span class="q">What is TUBA?</span><span class="a">A savoury drink made from roasted carrots. Like juice that read a book.</span></button>
+      <button type="button" class="bar" data-q="1" aria-expanded="false" tabindex="0"><span class="q">Why a salty drink?</span><span class="a">Because the sweet shelf was full and nobody was guarding this one.</span></button>
+      <button type="button" class="bar" data-q="0" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">What is TUBA?</span><span class="a">A savoury drink made from roasted carrots. Like juice that read a book.</span></button>
+      <button type="button" class="bar" data-q="1" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">Why a salty drink?</span><span class="a">Because the sweet shelf was full and nobody was guarding this one.</span></button>
+    </div></div>
+    <div class="row r2" data-dir="1"><div class="strip">
+      <button type="button" class="bar" data-q="2" aria-expanded="false" tabindex="0"><span class="q">So, is it soup?</span><span class="a">No. Soup needs a spoon, a bowl and a chair. TUBA needs a hand.</span></button>
+      <button type="button" class="bar" data-q="3" aria-expanded="false" tabindex="0"><span class="q">What does it taste like?</span><span class="a">The best corner of a roasting tray. Dark, salty, a bit sweet at the end.</span></button>
+      <button type="button" class="bar" data-q="2" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">So, is it soup?</span><span class="a">No. Soup needs a spoon, a bowl and a chair. TUBA needs a hand.</span></button>
+      <button type="button" class="bar" data-q="3" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">What does it taste like?</span><span class="a">The best corner of a roasting tray. Dark, salty, a bit sweet at the end.</span></button>
+    </div></div>
+    <div class="row r3" data-dir="-1"><div class="strip">
+      <button type="button" class="bar" data-q="4" aria-expanded="false" tabindex="0"><span class="q">When do I drink it?</span><span class="a">Around four, when you want a biscuit but respect yourself.</span></button>
+      <button type="button" class="bar" data-q="5" aria-expanded="false" tabindex="0"><span class="q">Hot or cold?</span><span class="a">Both. Cold it is sharp. Hot it gives advice.</span></button>
+      <button type="button" class="bar" data-q="4" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">When do I drink it?</span><span class="a">Around four, when you want a biscuit but respect yourself.</span></button>
+      <button type="button" class="bar" data-q="5" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">Hot or cold?</span><span class="a">Both. Cold it is sharp. Hot it gives advice.</span></button>
+    </div></div>
+    <div class="row r4" data-dir="1"><div class="strip">
+      <button type="button" class="bar" data-q="6" aria-expanded="false" tabindex="0"><span class="q">Is it vegan?</span><span class="a">Yes. Nobody was harmed except the carrots, and they were briefed.</span></button>
+      <button type="button" class="bar" data-q="7" aria-expanded="false" tabindex="0"><span class="q">Will I turn orange?</span><span class="a">Not from one. Please stop before the second crate.</span></button>
+      <button type="button" class="bar" data-q="6" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">Is it vegan?</span><span class="a">Yes. Nobody was harmed except the carrots, and they were briefed.</span></button>
+      <button type="button" class="bar" data-q="7" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">Will I turn orange?</span><span class="a">Not from one. Please stop before the second crate.</span></button>
+    </div></div>
+    <div class="row r5" data-dir="-1"><div class="strip">
+      <button type="button" class="bar" data-q="8" aria-expanded="false" tabindex="0"><span class="q">Is there sugar in it?</span><span class="a">Only what the carrot brought from home.</span></button>
+      <button type="button" class="bar" data-q="9" aria-expanded="false" tabindex="0"><span class="q">Can I buy it?</span><span class="a">No. TUBA is made up, and so is the shop. Nice of you to ask.</span></button>
+      <button type="button" class="bar" data-q="8" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">Is there sugar in it?</span><span class="a">Only what the carrot brought from home.</span></button>
+      <button type="button" class="bar" data-q="9" aria-expanded="false" aria-hidden="true" tabindex="-1"><span class="q">Can I buy it?</span><span class="a">No. TUBA is made up, and so is the shop. Nice of you to ask.</span></button>
+    </div></div>
+    <!--/faq-->
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="ground"><svg class="wave" aria-hidden="true"><use href="#wave"/></svg><div class="pattern"></div></div>
+  <h2 class="hid">Sample reviews, written by the ingredients</h2>
+  <div class="sticker s-oval-o" data-speed="1.1" data-spin="12" data-bob="10" aria-hidden="true"><img src="img/oval-orange.svg" alt="" loading="lazy"></div>
+  <article class="card c1" data-speed=".95">
+    <div class="rate"><span class="five" role="img" aria-label="4 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg></span><span class="tag">Sample review</span></div>
+    <blockquote>&ldquo;They told me there would be a little warmth. It was an oven. Later I was delicious and nobody could look me in the eye. Would I do it again? I don&rsquo;t have the choice, but yes.&rdquo;</blockquote>
+    <p class="who"><img src="img/face-carrot.svg" alt="" width="55" height="55" loading="lazy">Carrot, roasted</p>
+  </article>
+  <article class="card c2" data-speed="1.08">
+    <div class="rate"><span class="five" role="img" aria-label="4 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b no"><use href="#b"/></svg></span><span class="tag">Sample review</span></div>
+    <blockquote>&ldquo;I usually make people cry. This time they just nodded and asked for another one. I&rsquo;m burnt, in a good way, and I finally feel seen. One bottle off because the lemon keeps talking over me.&rdquo;</blockquote>
+    <p class="who"><img src="img/face-onion.svg" alt="" width="55" height="55" loading="lazy">Onion, burnt</p>
+  </article>
+  <article class="card c3" data-speed="1.16">
+    <div class="rate"><span class="five" role="img" aria-label="5 out of 5"><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg><svg aria-hidden="true" class="b"><use href="#b"/></svg></span><span class="tag">Sample review</span></div>
+    <blockquote>&ldquo;The others were all roasted and serious, so I came in at the end and said something sharp. You&rsquo;re welcome. Without me this is gravy. With me it is a drink with opinions.&rdquo;</blockquote>
+    <p class="who"><img src="img/face-lemon.svg" alt="" width="55" height="55" loading="lazy">Lemon, squeezed</p>
+  </article>
+  <svg class="spin" viewBox="-310 -310 620 620" aria-hidden="true">
+    <path id="round" d="M0-240A240 240 0 1 1-.1-240" fill="none"/>
+    <text class="rim"><textPath href="#round" textLength="1500">TUBA is not soup.&nbsp; TUBA is not soup.&nbsp; </textPath></text>
+    <g style="fill: var(--orange)"><circle cx="266.6" cy="26.4" r="10"/><circle cx="185.3" cy="193.6" r="10"/><circle cx="-266.3" cy="-30.5" r="10"/><circle cx="-182.1" cy="-196.6" r="10"/></g><!-- fills the holes in the four Os -->
+    <text><textPath href="#round" textLength="1500">TUBA is not soup.&nbsp; TUBA is not soup.&nbsp; </textPath></text>
+  </svg>
+</section>
+
+<section id="loop">
+  <div class="ground"><svg class="wave" aria-hidden="true"><use href="#wave"/></svg></div>
+  <footer class="end">
+    <p class="demo"><span class="l">Demo site for a made-up company. TUBA does not exist, </span><span class="l">which is a shame, because we are thirsty. </span><span class="l">Layout inspired by drinkhumo.it.</span></p>
+    <nav class="links" aria-label="Sections"><a href="#intro">Meet TUBA</a><a href="#ingredients">What&rsquo;s in it</a><a href="#faq">Questions</a><a href="#reviews">Reviews</a></nav>
+    <p class="demo on">Keep scrolling. It never ends.</p>
+  </footer>
+  <div class="hero" aria-hidden="true" inert><!--copy-->
+  <nav class="top" aria-label="Page"><a href="#faq">Questions</a></nav>
+  <div class="mark"><img src="img/wordmark.svg" alt="TUBA" width="1207" height="264"></div>
+  <p class="claim"><span class="l">Somebody roasted a carrot </span><span class="l">and put it in a bottle.</span></p>
+  <p class="claim punch">Sorry. It&rsquo;s great.</p>
+  <a class="btn go" href="#intro"><span class="t">Go on, then</span><svg class="i down" aria-hidden="true"><use href="#arrow"/></svg></a>
+<!--/copy--></div>
+</section>
+</main>
+</body>
+</html>

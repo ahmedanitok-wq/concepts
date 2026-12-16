@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Tillwick Editions, Winter ’26 (demo site)</title>
+<meta name="description" content="Demo site for a made-up company. A new season for small shops: seventy small changes in twelve chapters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-1%20-1%2020%2020%22%3E%3Cpath%20fill%3D%22%23292919%22%20fill-rule%3D%22evenodd%22%20d%3D%22M3%200h12a3%203%200%200%201%203%203v12a3%203%200%200%201-3%203H3a3%203%200%200%201-3-3V3a3%203%200%200%201%203-3Zm6%202.6C6.7%204.6%205.6%206.3%205.6%208a3.4%203.4%200%200%200%206.8%200c0-1.7-1.1-3.4-3.4-5.4ZM3.5%2013.3v1.5h11v-1.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/torn.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/screens-1.css">
+<link rel="stylesheet" href="css/screens-2.css">
+<link rel="stylesheet" href="css/screens-3.css">
+<link rel="stylesheet" href="css/screens-4.css">
+<link rel="stylesheet" href="css/screens-5.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="js/lenis.min.js"></script>
+<script defer src="js/stage.js"></script>
+<script defer src="js/film.js"></script>
+<script defer src="js/page.js"></script>
+<script defer src="js/screens.js"></script>
+<script defer src="js/screens-1.js"></script>
+<script defer src="js/screens-2.js"></script>
+<script defer src="js/screens-3.js"></script>
+<script defer src="js/screens-4.js"></script>
+<script defer src="js/screens-5.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M3 0h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Zm6 2.6C6.7 4.6 5.6 6.3 5.6 8a3.4 3.4 0 0 0 6.8 0c0-1.7-1.1-3.4-3.4-5.4ZM3.5 13.3v1.5h11v-1.5Z"/></symbol></svg>
+<a class="skip" href="#counter">Skip to the chapters</a>
+<header class="bar">
+<a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Tillwick Editions</span> <span class="season">Winter ’26</span></a>
+<button type="button" class="b-ed" popovertarget="editions">Editions<svg viewBox="0 0 10 10" aria-hidden="true"><path d="m1 3 4 4 4-4"/></svg></button>
+<button type="button" class="b-se" data-open="search">Search<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5" cy="5" r="3.8"/><path d="m7.9 7.9 3 3"/></svg></button>
+<a class="b-cr" href="credits.html">The paintings</a>
+<button type="button" class="start" data-open="start">Start for free</button>
+<button type="button" class="burger" data-open="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+<div class="editions" id="editions" popover>
+<a href="#top">Winter ’26, The Still Life Edition</a>
+<p>Summer ’26, The Open Window Edition</p>
+<p>Winter ’25, The Candlelight Edition</p>
+<p class="note">Earlier editions are not part of this demo.</p>
+</div>
+<main>
+<div class="rail" id="rail">
+<i class="frame" aria-hidden="true"></i>
+<h1 class="title"><span>The</span> <span>Still <i class="script">Li</i>fe</span> <span>Edition</span></h1>
+<p class="line">A new season for small shops.<br>Seventy small changes.</p>
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="#counter"><span class="n">Counter</span><i aria-hidden="true"></i><span class="r">I</span></a></li>
+<li><a href="#shelf"><span class="n">Shelf</span><i aria-hidden="true"></i><span class="r">II</span></a></li>
+<li><a href="#window"><span class="n">Window</span><i aria-hidden="true"></i><span class="r">III</span></a></li>
+<li><a href="#till"><span class="n">Till</span><i aria-hidden="true"></i><span class="r">IV</span></a></li>
+<li><a href="#regulars"><span class="n">Regulars</span><i aria-hidden="true"></i><span class="r">V</span></a></li>
+<li><a href="#notices"><span class="n">Notices</span><i aria-hidden="true"></i><span class="r">VI</span></a></li>
+<li><a href="#parcels"><span class="n">Parcels</span><i aria-hidden="true"></i><span class="r">VII</span></a></li>
+<li><a href="#errands"><span class="n">Errands</span><i aria-hidden="true"></i><span class="r">VIII</span></a></li>
+<li><a href="#trade"><span class="n">Trade</span><i aria-hidden="true"></i><span class="r">IX</span></a></li>
+<li><a href="#ledger"><span class="n">Ledger</span><i aria-hidden="true"></i><span class="r">X</span></a></li>
+<li><a href="#rota"><span class="n">Rota</span><i aria-hidden="true"></i><span class="r">XI</span></a></li>
+<li><a href="#workshop"><span class="n">Workshop</span><i aria-hidden="true"></i><span class="r">XII</span></a></li>
+</ol>
+</nav>
+<div class="print"><p>Demo site for a made-up company.</p><a href="credits.html">The paintings</a><a href="#top">Back to the top</a></div>
+</div>
+<section class="hero" data-ink="cream" aria-label="The Still Life Edition">
+<div class="stage"><div class="sheet">
+<picture class="l sky"><source media="(max-aspect-ratio: 1/1)" srcset="img/p/hero-sky-p.webp"><img src="img/p/hero-sky.webp" alt="Two figures from old paintings reach towards each other across a landscape, with something small and pink between their hands" decoding="async" onload="this.parentNode.classList.add('ok')" fetchpriority="high"></picture>
+<picture class="l trees"><source media="(max-aspect-ratio: 1/1)" srcset="img/p/hero-trees-p.webp"><img src="img/p/hero-trees.webp" alt="" decoding="async" onload="this.parentNode.classList.add('ok')"></picture>
+<picture class="l left"><source media="(max-aspect-ratio: 1/1)" srcset="img/p/hero-left-p.webp"><img src="img/p/hero-left.webp" alt="" decoding="async" onload="this.parentNode.classList.add('ok')"></picture>
+<picture class="l right"><source media="(max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/p/hero-right.webp" alt="" decoding="async" onload="this.parentNode.classList.add('ok')"></picture>
+<picture class="l front"><source media="(max-aspect-ratio: 1/1)" srcset="img/p/hero-front-p.webp"><img src="img/p/hero-front.webp" alt="" decoding="async" onload="this.parentNode.classList.add('ok')"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" srcset="img/p/hero-trace-p.webp"><img src="img/p/hero-trace.webp" alt="" decoding="async" onload="this.parentNode.classList.add('ok')"></picture>
+</div></div>
+</section>
+<section class="chapter stone" id="counter" data-chapter="I" data-ink="cream" aria-labelledby="h-counter">
+<div class="stage">
+<div class="sheet torn-1">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/counter-bg-p.webp"><img data-src="img/p/counter-bg.webp" alt="A Goldsmith in his Shop by Petrus Christus, with a black card reader among the coins on the counter" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/counter-trace-p.webp"><img data-src="img/p/counter-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-counter">Counter</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/counter-fg-p.webp"><img data-src="img/p/counter-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-1" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">S</span>ell in person from one small black box. Keep the rest of the counter for leaning on.</p></div>
+<div class="film film-a" data-film="a" data-ink="full">
+<div class="pin">
+<div class="sheet torn-2"><picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/film-a-bg-p.webp"><img data-src="img/p/film-a-bg.webp" alt="" decoding="async"></picture><canvas width="1600" height="1000" aria-hidden="true"></canvas></div>
+<i class="fringe torn-2" aria-hidden="true"></i>
+<div class="caps">
+<div class="cap-1 say on" id="u-counter-one-box-for-the-whole-counter" data-at="0.00"><h3>One box for the whole counter</h3><p>The Tillwick Box runs the till, the printer and the card reader from a shelf under the counter.</p></div>
+<div class="cap-2 say" id="u-counter-built-in-layers" data-at="0.33"><h3>Built in layers</h3><p>A base, a battery, a board and a lid. A normal screwdriver opens it.</p></div>
+<div class="cap-3 say" id="u-counter-keeps-selling-when-the-internet-stops" data-at="0.67"><h3>Keeps selling when the internet stops</h3><p>Sales are held on the Box and sent on when the line comes back.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Keeps selling when the internet stops</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>The battery carries the till, the reader and one printer for about four hours. Card payments are checked again as soon as you are online.</p></details></div>
+</div>
+</div>
+</div>
+<div class="panel wide" data-ink="olive">
+<i class="paper torn-3" aria-hidden="true"></i><i class="fringe torn-3" aria-hidden="true"></i>
+<p class="head serif"><span class="cap">F</span>ewer taps, shorter queue</p>
+<div class="row row-3">
+<article class="card" id="f-quick-sale"><div class="pic t-green" style="--h:600px"><img src="img/tex/green.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="quick-sale" role="group" aria-label="Demo: Quick sale"></div></div><h3>Quick sale</h3><p>Tap what they are holding. The total keeps up.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Quick sale</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Hold a product to change how many. Drag it off the basket to take it away. Staff discounts ask for a name.</p></details></article>
+<article class="card" id="f-weigh"><div class="pic t-detail" style="--h:520px"><img src="img/tex/detail-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="weigh" role="group" aria-label="Demo: Weigh and price"></div></div><h3>Weigh and price</h3><p>Put the cheese on the scale and the line fills itself in.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Weigh and price</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Works with any scale that has a USB lead. Prices can be set by the gram, the ounce or the slice.</p></details></article>
+<article class="card" id="f-park"><div class="pic t-plum" style="--h:520px"><img src="img/tex/plum.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="park" role="group" aria-label="Demo: Park a basket"></div></div><h3>Park a basket</h3><p>Someone forgot the eggs. Serve the queue, then pick up where they left off.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Park a basket</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Parked baskets are kept until closing time and can be opened on any till in the shop.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-counter-cash-drawer-log"><h3>Cash drawer log</h3><p>Every time the drawer opens, the Box writes down who and why.</p></div>
+<div class="up" id="u-counter-left-handed-layout"><h3>Left-handed layout</h3><p>Flip the till screen so the total sits on the other side.</p></div>
+<div class="up" id="u-counter-bigger-numbers"><h3>Bigger numbers</h3><p>A display size you can read from the far end of the counter.</p></div>
+<div class="up" id="u-counter-price-check"><h3>Price check</h3><p>Scan something without adding it to the basket.</p></div>
+<div class="up" id="u-counter-quiet-hours"><h3>Quiet hours</h3><p>Turn off the beeps until a time you choose.</p></div>
+<div class="up" id="u-counter-second-screen"><h3>Second screen</h3><p>Show customers their basket on any spare tablet.</p></div>
+<div class="up" id="u-counter-tips-by-shift"><h3>Tips by shift</h3><p>Tips go to whoever was working, split by the hour.</p></div>
+<div class="up" id="u-counter-faster-start"><h3>Faster start</h3><p>The till is ready eleven seconds after you switch it on.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="shelf" style="--at:0.11" data-chapter="II" data-ink="cream" aria-labelledby="h-shelf">
+<div class="stage">
+<div class="sheet torn-2">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/shelf-bg-p.webp"><img data-src="img/p/shelf-bg.webp" alt="Still Life with Cheese by Floris van Dijck, with a barcode scanner lying on the table" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/shelf-trace-p.webp"><img data-src="img/p/shelf-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name high" id="h-shelf">Shelf</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/shelf-fg-p.webp"><img data-src="img/p/shelf-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-2" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">K</span>now what is on the shelf, what is behind it, and what went home in somebody’s coat.</p></div>
+<div class="panel">
+<i class="paper torn-3" aria-hidden="true"></i><i class="fringe torn-3 small-only" aria-hidden="true"></i>
+<article class="large" id="f-stock"><div class="say"><h3>Stock that counts itself down</h3><p>Every sale, return and breakage moves the number. You see what is left and the day it runs out.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Stock that counts itself down</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>The run-out date uses the last eight weeks of sales and knows about your closed days.</p></details></div><div class="pic t-umber" style="--h:560px"><img src="img/tex/umber.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="stock" role="group" aria-label="Demo: Stock that counts itself down"></div></div></article>
+<div class="row row-2">
+<article class="card" id="f-count"><div class="pic t-teal" style="--h:520px"><img src="img/tex/teal.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="count" role="group" aria-label="Demo: Count with the scanner"></div></div><h3>Count with the scanner</h3><p>Walk the shelf and pull the trigger. Differences are listed at the end.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Count with the scanner</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Two people can count the same shop at once. Their lists join up when both are done.</p></details></article>
+<article class="card" id="f-reorder"><div class="pic t-detail" style="--h:480px"><img src="img/tex/detail-2.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="reorder" role="group" aria-label="Demo: Reorder before you run out"></div></div><h3>Reorder before you run out</h3><p>Tillwick writes the order. You change the numbers and send it.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Reorder before you run out</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Minimum orders, case sizes and delivery days are kept for each supplier.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-shelf-best-before"><h3>Best before</h3><p>Dates on fresh stock, with the oldest shown first.</p></div>
+<div class="up" id="u-shelf-breakages"><h3>Breakages</h3><p>Log a dropped jug in two taps, with a photo if you like.</p></div>
+<div class="up" id="u-shelf-bundles"><h3>Bundles</h3><p>Sell a hamper and take every item in it off the shelf.</p></div>
+<div class="up" id="u-shelf-shelf-labels"><h3>Shelf labels</h3><p>Print new price labels for everything that changed today.</p></div>
+<div class="up" id="u-shelf-same-thing-two-codes"><h3>Same thing, two codes</h3><p>Join duplicate barcodes into one product.</p></div>
+<div class="up" id="u-shelf-stock-by-room"><h3>Stock by room</h3><p>Keep separate numbers for shop, cellar and van.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="window" data-chapter="III" data-ink="cream" aria-labelledby="h-window">
+<div class="stage">
+<div class="sheet torn-3">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/window-bg-p.webp"><img data-src="img/p/window-bg.webp" alt="The Baker Arent Oostwaard and his Wife by Jan Steen, with a plastic open sign beside the pretzels" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/window-trace-p.webp"><img data-src="img/p/window-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-window">Window</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/window-fg-p.webp"><img data-src="img/p/window-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-3" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">A</span> shop window that stays lit all night. Change it from the counter and look before anyone else does.</p></div>
+<div class="panel">
+<i class="paper torn-1" aria-hidden="true"></i><i class="fringe torn-1 small-only" aria-hidden="true"></i>
+<article class="large" id="f-window"><div class="say"><h3>Dress it now, show it later</h3><p>Build the new front page while the old one is still up, then choose the minute it changes.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Dress it now, show it later</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>You can line up as many changes as you like. Each one can be undone with one click for thirty days.</p></details></div><div class="pic t-night" style="--h:600px"><img src="img/tex/night.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="window" role="group" aria-label="Demo: Dress it now, show it later"></div></div></article>
+<div class="row row-2">
+<article class="card" id="f-editor"><div class="pic t-ochre" style="--h:560px"><img src="img/tex/ochre.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="editor" role="group" aria-label="Demo: Edit on the page itself"></div></div><h3>Edit on the page itself</h3><p>Click a word and type. Click a colour and pick another.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Edit on the page itself</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Changes stay private until you press Publish. Anyone on your team can leave a note on the page.</p></details></article>
+<article class="card" id="f-orders"><div class="pic t-detail" style="--h:600px"><img src="img/tex/detail-3.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="orders" role="group" aria-label="Demo: One list for both doors"></div></div><h3>One list for both doors</h3><p>Online orders and counter sales land in the same place.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about One list for both doors</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Filter by door, by person or by what still needs packing.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-window-opening-hours"><h3>Opening hours</h3><p>Change them once and the website, receipts and map listing follow.</p></div>
+<div class="up" id="u-window-sold-out-politely"><h3>Sold out, politely</h3><p>Say when something is back, or suggest what to buy instead.</p></div>
+<div class="up" id="u-window-photo-clean-up"><h3>Photo clean-up</h3><p>Straighten, crop and even out the light on product photos.</p></div>
+<div class="up" id="u-window-click-and-collect"><h3>Click and collect</h3><p>Customers pick a time and you get a reminder to pack.</p></div>
+<div class="up" id="u-window-search-that-guesses"><h3>Search that guesses</h3><p>A customer who types &quot;gouder&quot; still finds the cheese.</p></div>
+<div class="up" id="u-window-faster-pages"><h3>Faster pages</h3><p>Pictures load in the size the phone needs.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter stone" id="till" data-chapter="IV" data-ink="cream" aria-labelledby="h-till">
+<div class="stage">
+<div class="sheet torn-1">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/till-bg-p.webp"><img data-src="img/p/till-bg.webp" alt="The Milkmaid by Johannes Vermeer, with a receipt printer on the table" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/till-trace-p.webp"><img data-src="img/p/till-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-till">Till</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/till-fg-p.webp"><img data-src="img/p/till-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-1" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">T</span>he shortest part of the visit. A few taps, one receipt, and they are back out in the weather.</p></div>
+<div class="panel wide" data-ink="olive">
+<i class="paper torn-2" aria-hidden="true"></i><i class="fringe torn-2" aria-hidden="true"></i>
+<article class="large" id="f-checkout"><div class="say"><h3>Checkout on one page</h3><p>Address, delivery and payment sit together, so nobody gets lost between steps.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Checkout on one page</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Returning customers see their last address and can pay with one tap. Guests never have to make an account.</p></details></div><div class="pic t-teal" style="--h:600px"><img src="img/tex/teal.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="checkout" role="group" aria-label="Demo: Checkout on one page"></div></div></article>
+<p class="head serif"><span class="cap">P</span>aid, and out the door</p>
+<div class="row row-3">
+<article class="card" id="f-split"><div class="pic t-detail" style="--h:480px"><img src="img/tex/detail-4.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="split" role="group" aria-label="Demo: Split the bill"></div></div><h3>Split the bill</h3><p>Two ways, four ways, or one person owes for the cheese.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Split the bill</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Each person can pay a different way. The till shows what is left until it reaches zero.</p></details></article>
+<article class="card" id="f-tap"><div class="pic t-plum" style="--h:480px"><img src="img/tex/plum.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="tap" role="group" aria-label="Demo: Tap to pay"></div></div><h3>Tap to pay</h3><p>Take a card on the phone in your apron.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Tap to pay</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Nothing to plug in. It works on most phones from the last five years.</p></details></article>
+<article class="card" id="f-receipt"><div class="pic t-green" style="--h:520px"><img src="img/tex/green.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="receipt" role="group" aria-label="Demo: Receipts by text"></div></div><h3>Receipts by text</h3><p>Send it to their phone and save the paper.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Receipts by text</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Receipts can carry your returns policy and one line of your own.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-till-gift-cards"><h3>Gift cards</h3><p>Sell them at the counter and take them online.</p></div>
+<div class="up" id="u-till-saved-baskets"><h3>Saved baskets</h3><p>Customers can come back to a basket on another device.</p></div>
+<div class="up" id="u-till-round-up"><h3>Round up</h3><p>Let people round up for a charity you choose.</p></div>
+<div class="up" id="u-till-refund-to-anything"><h3>Refund to anything</h3><p>Cash, card, or credit for next time.</p></div>
+<div class="up" id="u-till-address-finder"><h3>Address finder</h3><p>Three letters and a house number is enough.</p></div>
+<div class="up" id="u-till-local-currencies"><h3>Local currencies</h3><p>Show prices in the money your visitor thinks in.</p></div>
+<div class="up" id="u-till-declined-gently"><h3>Declined, gently</h3><p>Clear words when a card fails, and another way to pay.</p></div>
+<div class="up" id="u-till-tax-shown-early"><h3>Tax shown early</h3><p>No new numbers on the last step.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="regulars" data-chapter="V" data-ink="cream" aria-labelledby="h-regulars">
+<div class="stage">
+<div class="sheet torn-2">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/regulars-bg-p.webp"><img data-src="img/p/regulars-bg.webp" alt="The Merry Drinker by Frans Hals, with a pink stamp card tucked in his hat" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/regulars-trace-p.webp"><img data-src="img/p/regulars-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-regulars">Regulars</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/regulars-fg-p.webp"><img data-src="img/p/regulars-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-2" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">T</span>he faces you know and what they always have, written down somewhere safer than your memory.</p></div>
+<div class="panel">
+<i class="paper torn-3" aria-hidden="true"></i><i class="fringe torn-3 small-only" aria-hidden="true"></i>
+<div class="row row-2">
+<article class="card" id="f-usual"><div class="pic t-ochre" style="--h:560px"><img src="img/tex/ochre.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="usual" role="group" aria-label="Demo: The usual"></div></div><h3>The usual</h3><p>See what someone buys every week and ring it up in one tap.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about The usual</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>You choose what is kept. Customers can ask to see it or have it removed from their own receipt.</p></details></article>
+<article class="card" id="f-stamps"><div class="pic t-detail" style="--h:520px"><img src="img/tex/detail-5.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="stamps" role="group" aria-label="Demo: Stamps, not points"></div></div><h3>Stamps, not points</h3><p>Ten stamps, one free loaf. Nobody needs it explained.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Stamps, not points</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>The card lives in their phone wallet or on paper. Both count to the same ten.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-regulars-notes-that-stick"><h3>Notes that stick</h3><p>Allergic to walnuts. Prefers Frans. Both appear at the till.</p></div>
+<div class="up" id="u-regulars-birthdays"><h3>Birthdays</h3><p>A quiet reminder on the day, for you and not for them.</p></div>
+<div class="up" id="u-regulars-families"><h3>Families</h3><p>Let a household share one card.</p></div>
+<div class="up" id="u-regulars-credit"><h3>Credit</h3><p>Let a regular pay on Friday, with a limit you set.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="notices" style="--at:0.42" data-chapter="VI" data-ink="cream" aria-labelledby="h-notices">
+<div class="stage">
+<div class="sheet torn-3">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/notices-bg-p.webp"><img data-src="img/p/notices-bg.webp" alt="Woman Reading a Letter by Johannes Vermeer, with a lit phone on the table" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/notices-trace-p.webp"><img data-src="img/p/notices-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-notices">Notices</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/notices-fg-p.webp"><img data-src="img/p/notices-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-3" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">W</span>rite to the people who shop with you. Short letters, sent when there is something to say.</p></div>
+<div class="panel">
+<i class="paper torn-1" aria-hidden="true"></i><i class="fringe torn-1 small-only" aria-hidden="true"></i>
+<div class="row row-2">
+<article class="card" id="f-letter"><div class="pic t-plum" style="--h:560px"><img src="img/tex/plum.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="letter" role="group" aria-label="Demo: Letters that know the stock"></div></div><h3>Letters that know the stock</h3><p>Drop in a product and the price, photo and stock stay right, even after you send.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Letters that know the stock</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>If something sells out, the letter shows the next best thing to anyone who opens it late.</p></details></article>
+<article class="card" id="f-text"><div class="pic t-green" style="--h:560px"><img src="img/tex/green.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="text" role="group" aria-label="Demo: A text when it is back"></div></div><h3>A text when it is back</h3><p>Customers ask once. They hear once.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about A text when it is back</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Texts go out in the order people asked, in small groups, so the last six loaves go to the first six people.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-notices-send-tomorrow"><h3>Send tomorrow</h3><p>Write at midnight, deliver at nine.</p></div>
+<div class="up" id="u-notices-posters"><h3>Posters</h3><p>Turn any offer into a page you can print for the window.</p></div>
+<div class="up" id="u-notices-who-read-it"><h3>Who read it</h3><p>Opened, clicked and bought, on one line.</p></div>
+<div class="up" id="u-notices-easy-way-out"><h3>Easy way out</h3><p>One click to stop the letters, with no questions asked.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="parcels" data-chapter="VII" data-ink="cream" aria-labelledby="h-parcels">
+<div class="stage">
+<div class="sheet torn-1">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/parcels-bg-p.webp"><img data-src="img/p/parcels-bg.webp" alt="The Threatened Swan by Jan Asselijn, guarding a pink parcel" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/parcels-trace-p.webp"><img data-src="img/p/parcels-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-parcels">Parcels</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/parcels-fg-p.webp"><img data-src="img/p/parcels-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-1" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">W</span>eigh it, label it, and guard it until the van comes.</p></div>
+<div class="panel">
+<i class="paper torn-2" aria-hidden="true"></i><i class="fringe torn-2 small-only" aria-hidden="true"></i>
+<article class="large" id="f-label"><div class="say"><h3>Labels without the queue</h3><p>Compare prices, print the label and book the collection from the order itself.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Labels without the queue</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Prices come from your own account with each carrier. Labels print on a label printer or on plain paper.</p></details></div><div class="pic t-detail" style="--h:600px"><img src="img/tex/detail-6.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="label" role="group" aria-label="Demo: Labels without the queue"></div></div></article>
+<div class="row row-2">
+<article class="card" id="f-pack"><div class="pic t-umber" style="--h:560px"><img src="img/tex/umber.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="pack" role="group" aria-label="Demo: A list to pack from"></div></div><h3>A list to pack from</h3><p>Orders are grouped by shelf, so you walk the shop once.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about A list to pack from</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Scan each item as it goes in. The box will not close on the wrong cheese.</p></details></article>
+<article class="card" id="f-return"><div class="pic t-teal" style="--h:520px"><img src="img/tex/teal.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="return" role="group" aria-label="Demo: Returns that restock themselves"></div></div><h3>Returns that restock themselves</h3><p>Scan it back in. The shelf, the refund and the customer are updated together.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Returns that restock themselves</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Mark something as damaged and it goes to breakages instead of the shelf.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-parcels-box-sizes"><h3>Box sizes</h3><p>Save the boxes you own and Tillwick picks the smallest that fits.</p></div>
+<div class="up" id="u-parcels-customs-forms"><h3>Customs forms</h3><p>Filled in from the product, ready to sign.</p></div>
+<div class="up" id="u-parcels-gift-notes"><h3>Gift notes</h3><p>Printed on the packing slip, without the prices.</p></div>
+<div class="up" id="u-parcels-late-parcels"><h3>Late parcels</h3><p>A list of everything that has not moved for two days.</p></div>
+<div class="up" id="u-parcels-paperless-returns"><h3>Paperless returns</h3><p>Customers show a code instead of printing a label.</p></div>
+<div class="up" id="u-parcels-cut-off-times"><h3>Cut-off times</h3><p>The website knows when today’s van has gone.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="errands" data-chapter="VIII" data-ink="cream" aria-labelledby="h-errands">
+<div class="stage">
+<div class="sheet torn-2">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/errands-bg-p.webp"><img data-src="img/p/errands-bg.webp" alt="River Landscape with Riders by Aelbert Cuyp, with a pink delivery bag on one rider’s back" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/errands-trace-p.webp"><img data-src="img/p/errands-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-errands">Errands</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/errands-fg-p.webp"><img data-src="img/p/errands-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-2" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">L</span>ocal delivery, for shops with a bicycle and customers with a hill.</p></div>
+<div class="panel">
+<i class="paper torn-3" aria-hidden="true"></i><i class="fringe torn-3 small-only" aria-hidden="true"></i>
+<div class="row row-2">
+<article class="card" id="f-round"><div class="pic t-green" style="--h:600px"><img src="img/tex/green.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="round" role="group" aria-label="Demo: A round, in the right order"></div></div><h3>A round, in the right order</h3><p>Put the stops in order, shortest way first, or drag them to suit yourself.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about A round, in the right order</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Add a stop while the rider is out and the rest of the round moves to fit.</p></details></article>
+<article class="card" id="f-track"><div class="pic t-night" style="--h:520px"><img src="img/tex/night.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="track" role="group" aria-label="Demo: They can see you coming"></div></div><h3>They can see you coming</h3><p>Customers get a map, a name and a time.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about They can see you coming</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>The link stops working when the parcel arrives, so nobody follows your rider home.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-errands-delivery-areas"><h3>Delivery areas</h3><p>Draw a line on the map and set a price inside it.</p></div>
+<div class="up" id="u-errands-left-with-a-neighbour"><h3>Left with a neighbour</h3><p>A photo and a door number, sent straight away.</p></div>
+<div class="up" id="u-errands-fridge-first"><h3>Fridge first</h3><p>Cold things are packed last and dropped first.</p></div>
+<div class="up" id="u-errands-rider-s-phone"><h3>Rider’s phone</h3><p>One big button for each stop. It works with gloves on.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="trade" style="--at:0.71" data-chapter="IX" data-ink="cream" aria-labelledby="h-trade">
+<div class="stage">
+<div class="sheet torn-3">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/trade-bg-p.webp"><img data-src="img/p/trade-bg.webp" alt="Hermann von Wedigh by Hans Holbein, wearing a trade fair badge" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/trade-trace-p.webp"><img data-src="img/p/trade-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name high" id="h-trade">Trade</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/trade-fg-p.webp"><img data-src="img/p/trade-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-3" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">S</span>ell by the crate to people who know what they want and ask for thirty days to pay.</p></div>
+<div class="panel">
+<i class="paper torn-1" aria-hidden="true"></i><i class="fringe torn-1 small-only" aria-hidden="true"></i>
+<div class="row row-2">
+<article class="card" id="f-pricelist"><div class="pic t-detail" style="--h:480px"><img src="img/tex/detail-2.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="pricelist" role="group" aria-label="Demo: A price list for each customer"></div></div><h3>A price list for each customer</h3><p>Cafes see cafe prices. Everyone else sees the shelf price.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about A price list for each customer</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Set it once by percent or line by line. Old orders keep the price they were made at.</p></details></article>
+<article class="card" id="f-account"><div class="pic t-plum" style="--h:560px"><img src="img/tex/plum.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="account" role="group" aria-label="Demo: Orders on account"></div></div><h3>Orders on account</h3><p>Send the goods today and the invoice with them. Reminders are polite and on time.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Orders on account</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>You set the limit and the days. The account pauses itself when either one is passed.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-trade-order-again"><h3>Order again</h3><p>Last month’s order, ready to change and send.</p></div>
+<div class="up" id="u-trade-half-crates"><h3>Half crates</h3><p>Sell part of a case at its own price.</p></div>
+<div class="up" id="u-trade-purchase-orders"><h3>Purchase orders</h3><p>Add their reference and it follows the order to the invoice.</p></div>
+<div class="up" id="u-trade-sample-packs"><h3>Sample packs</h3><p>Send a taste and see who comes back.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="ledger" style="--at:0.11" data-chapter="X" data-ink="cream" aria-labelledby="h-ledger">
+<div class="stage">
+<div class="sheet torn-1">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/ledger-bg-p.webp"><img data-src="img/p/ledger-bg.webp" alt="The Sampling Officials by Rembrandt, with a small screen showing the takings on the table" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/ledger-trace-p.webp"><img data-src="img/p/ledger-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name high hats" id="h-ledger">Ledger</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/ledger-fg-p.webp"><img data-src="img/p/ledger-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-1" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">T</span>he money, written down properly. Every coin in, every coin out, and nobody staying late to find it.</p></div>
+<div class="panel">
+<i class="paper torn-2" aria-hidden="true"></i><i class="fringe torn-2 small-only" aria-hidden="true"></i>
+<article class="large" id="f-week"><div class="say"><h3>The week on one page</h3><p>Takings, refunds, fees and wages on one line each. Click a day and it opens.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about The week on one page</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Compare with last week or the same week last year. Your accountant gets a login that can look but not touch.</p></details></div><div class="pic t-green" style="--h:600px"><img src="img/tex/green.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="week" role="group" aria-label="Demo: The week on one page"></div></div></article>
+<div class="row row-2">
+<article class="card" id="f-close"><div class="pic t-ochre" style="--h:560px"><img src="img/tex/ochre.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="close" role="group" aria-label="Demo: Close the day in two minutes"></div></div><h3>Close the day in two minutes</h3><p>Count the drawer. Tillwick already knows what should be in it.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Close the day in two minutes</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Differences are kept with a name and a note, so small mistakes do not turn into arguments.</p></details></article>
+<article class="card" id="f-payout"><div class="pic t-detail" style="--h:560px"><img src="img/tex/detail-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="payout" role="group" aria-label="Demo: Payouts you can trace"></div></div><h3>Payouts you can trace</h3><p>Open a bank deposit and see every sale inside it.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Payouts you can trace</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Fees are shown per sale. The total matches your bank statement to the cent.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-ledger-tax-pot"><h3>Tax pot</h3><p>Put aside the tax from each sale as it happens.</p></div>
+<div class="up" id="u-ledger-bills"><h3>Bills</h3><p>Photograph a bill and it is filed with the date to pay.</p></div>
+<div class="up" id="u-ledger-wages"><h3>Wages</h3><p>Hours from the rota, ready to check and pay.</p></div>
+<div class="up" id="u-ledger-export"><h3>Export</h3><p>Send the month to your bookkeeping software in one file.</p></div>
+<div class="up" id="u-ledger-profit-by-product"><h3>Profit by product</h3><p>See which cheese is paying the rent.</p></div>
+<div class="up" id="u-ledger-rainy-days"><h3>Rainy days</h3><p>Mark the weather and find out if it matters.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="rota" data-chapter="XI" data-ink="cream" aria-labelledby="h-rota">
+<div class="stage">
+<div class="sheet torn-2">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/rota-bg-p.webp"><img data-src="img/p/rota-bg.webp" alt="The captain and lieutenant from The Night Watch by Rembrandt, one of them in reflective strips" decoding="async"></picture>
+<picture class="l trace"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/rota-trace-p.webp"><img data-src="img/p/rota-trace.webp" alt="" decoding="async"></picture>
+<h2 class="name" id="h-rota">Rota</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/rota-fg-p.webp"><img data-src="img/p/rota-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-2" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">W</span>ho is in, who is late and who has swapped. One page for the whole company.</p></div>
+<div class="panel">
+<i class="paper torn-3" aria-hidden="true"></i><i class="fringe torn-3 small-only" aria-hidden="true"></i>
+<div class="row row-2">
+<article class="card" id="f-rota"><div class="pic t-teal" style="--h:560px"><img src="img/tex/teal.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="rota" role="group" aria-label="Demo: The week, filled in"></div></div><h3>The week, filled in</h3><p>Click a gap and Tillwick suggests who is free.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about The week, filled in</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>It knows days off, hours worked and who cannot close alone.</p></details></article>
+<article class="card" id="f-swap"><div class="pic t-umber" style="--h:520px"><img src="img/tex/umber.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="swap" role="group" aria-label="Demo: Swap a shift without a group chat"></div></div><h3>Swap a shift without a group chat</h3><p>Ask, accept, done. The rota changes itself.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Swap a shift without a group chat</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>You can approve every swap or only the ones that leave the shop short.</p></details></article>
+</div>
+<div class="updates">
+<div class="up" id="u-rota-clock-in"><h3>Clock in</h3><p>Four digits on the till, or a tap on the phone.</p></div>
+<div class="up" id="u-rota-holidays"><h3>Holidays</h3><p>Ask, approve and see the gap it leaves.</p></div>
+<div class="up" id="u-rota-open-and-close-lists"><h3>Open and close lists</h3><p>Lights, float, fridge. Ticked off by name.</p></div>
+<div class="up" id="u-rota-who-can-do-what"><h3>Who can do what</h3><p>Set who can give refunds and who can open the safe.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" id="workshop" style="--at:0.62" data-chapter="XII" data-ink="olive" aria-labelledby="h-workshop">
+<div class="stage">
+<div class="sheet torn-3">
+<picture class="l bg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/workshop-bg-p.webp"><img data-src="img/p/workshop-bg.webp" alt="Self-portrait, Study of a Hand and a Pillow by Albrecht Dürer, the hand holding a small plug" decoding="async"></picture>
+<h2 class="name" id="h-workshop">Workshop</h2>
+<picture class="l fg"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/p/workshop-fg-p.webp"><img data-src="img/p/workshop-fg.webp" alt="" decoding="async"></picture>
+</div>
+<i class="fringe torn-3" aria-hidden="true"></i>
+</div>
+<div class="flow">
+<div class="open"><p class="intro"><span class="cap">E</span>verything on this page has a door round the back. Here are the keys.</p></div>
+<div class="film film-b" data-film="b" data-ink="olive">
+<div class="pin">
+<div class="sheet torn-1"><canvas width="1600" height="1000" aria-hidden="true"></canvas></div>
+<i class="fringe torn-1" aria-hidden="true"></i>
+<div class="caps">
+<div class="cap-1 say on" id="u-workshop-what-is-in-the-box" data-at="0.00"><h3>What is in the Box</h3><p>Open it up. Every part has a name, a number and a page in the docs.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about What is in the Box</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Service guides, part numbers and the case drawings are free to download.</p></details>
+<ul class="spec"><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M7.8 5.2 10 3l2.2 2.2M10 13.5 5.5 11V8.5M10 11.5l4.5-2.5V7"/><circle cx="5.5" cy="7.5" r="1"/><path d="M13.5 5h2v2h-2z"/><circle cx="10" cy="17" r="1.2"/></svg><span>Four USB ports and one for the drawer</span></li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5a10.3 10.3 0 0 1 14 0M5.6 11.3a6.5 6.5 0 0 1 8.8 0M8.2 14a2.8 2.8 0 0 1 3.6 0M4 3l12 14"/></svg><span>Holds a day of sales with no internet</span></li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2"/><path d="M10 6.8V10l2 1.4"/></svg><span>Updates itself while you are closed</span></li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9h11v7.5h-11zM7 9V6.5a3 3 0 0 1 6 0V9M10 12v1.8"/></svg><span>Encrypted from the card to the bank</span></li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6.5h13v7h-13zM15.5 8.8h2v2.4h-2M5 9v2M7.5 9v2M10 9v2"/></svg><span>Battery you can change in a minute</span></li></ul></div>
+</div>
+</div>
+</div>
+<div class="panel">
+<i class="paper torn-1" aria-hidden="true"></i><i class="fringe torn-1 small-only" aria-hidden="true"></i>
+<p class="head sans">The API</p>
+<div class="row row-4">
+<article class="card" id="f-query"><div class="pic t-sketch" style="--h:560px"><img src="img/tex/sketch.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="query" role="group" aria-label="Demo: Ask for what you need"></div></div><h3>Ask for what you need</h3><p>One request for the product, the stock and who bought it last.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Ask for what you need</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>The same query works on the sandbox and the live shop. Change one word in the address.</p></details></article>
+<article class="card" id="f-webhook"><div class="pic t-sketch" style="--h:480px"><img src="img/tex/sketch.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="webhook" role="group" aria-label="Demo: Webhooks that wait for you"></div></div><h3>Webhooks that wait for you</h3><p>If your server is down, we keep trying and keep the order.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Webhooks that wait for you</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Retries run for three days. After that you can replay them from the log.</p></details></article>
+<article class="card" id="f-boxapp"><div class="pic t-sketch" style="--h:560px"><img src="img/tex/sketch.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="boxapp" role="group" aria-label="Demo: Apps for the Box"></div></div><h3>Apps for the Box</h3><p>Draw on the till screen, read the scanner, print a line.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about Apps for the Box</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>Apps run in their own corner of the Box. If one crashes, the till carries on.</p></details></article>
+<article class="card" id="f-cli"><div class="pic t-sketch" style="--h:480px"><img src="img/tex/sketch.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()"><div class="screen" data-screen="cli" role="group" aria-label="Demo: A shop to break"></div></div><h3>A shop to break</h3><p>Make a pretend shop with pretend customers in one command.</p><details class="more"><summary><span class="chip"><span class="o">Read more</span><span class="c">Read less</span><span class="sr"> about A shop to break</span><svg class="arr" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 3.5v6M4 7l2.5 2.5L9 7"/></svg></span></summary><p>It comes with the Halfpeel products, two hundred orders and one very difficult customer.</p></details></article>
+</div>
+<p class="head sans">Small changes</p>
+<div class="updates">
+<div class="up" id="u-workshop-typed-client"><h3>Typed client</h3><p>A client for TypeScript, written from the same schema.</p></div>
+<div class="up" id="u-workshop-test-cards"><h3>Test cards</h3><p>Twelve card numbers that fail in twelve different ways.</p></div>
+<div class="up" id="u-workshop-version-dates"><h3>Version dates</h3><p>Each API version is a date. Old ones work for two years.</p></div>
+<div class="up" id="u-workshop-event-log"><h3>Event log</h3><p>Search every webhook sent in the last thirty days.</p></div>
+<div class="up" id="u-workshop-themes-in-git"><h3>Themes in Git</h3><p>Two-way sync between the editor and your repository.</p></div>
+<div class="up" id="u-workshop-bulk-jobs"><h3>Bulk jobs</h3><p>Change ten thousand products in one request.</p></div>
+<div class="up" id="u-workshop-scoped-keys"><h3>Scoped keys</h3><p>Give an app the stock and nothing else.</p></div>
+<div class="up" id="u-workshop-print-api"><h3>Print API</h3><p>Send a page to the receipt printer, pictures included.</p></div>
+<div class="up" id="u-workshop-local-times"><h3>Local times</h3><p>Every date comes with the shop’s time zone.</p></div>
+<div class="up" id="u-workshop-slow-query-hints"><h3>Slow query hints</h3><p>The sandbox tells you which field cost the most.</p></div>
+</div>
+<footer class="end"><p>Demo site for a made-up company. The paintings are real and belong to everyone. Layout inspired by Shopify Editions.</p><p><a href="credits.html">The paintings</a> <a href="#top">Back to the top</a></p></footer>
+</div>
+</div>
+</section>
+</main>
+<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu-top"><span class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Tillwick Editions</span> <span class="season">Winter ’26</span></span><button type="button" class="x" data-close aria-label="Close menu"><i></i><i></i></button></div>
+<nav aria-label="Chapters"><ol>
+<li><a href="#counter"><span class="n">Counter</span><i aria-hidden="true"></i><span class="r">I</span></a></li>
+<li><a href="#shelf"><span class="n">Shelf</span><i aria-hidden="true"></i><span class="r">II</span></a></li>
+<li><a href="#window"><span class="n">Window</span><i aria-hidden="true"></i><span class="r">III</span></a></li>
+<li><a href="#till"><span class="n">Till</span><i aria-hidden="true"></i><span class="r">IV</span></a></li>
+<li><a href="#regulars"><span class="n">Regulars</span><i aria-hidden="true"></i><span class="r">V</span></a></li>
+<li><a href="#notices"><span class="n">Notices</span><i aria-hidden="true"></i><span class="r">VI</span></a></li>
+<li><a href="#parcels"><span class="n">Parcels</span><i aria-hidden="true"></i><span class="r">VII</span></a></li>
+<li><a href="#errands"><span class="n">Errands</span><i aria-hidden="true"></i><span class="r">VIII</span></a></li>
+<li><a href="#trade"><span class="n">Trade</span><i aria-hidden="true"></i><span class="r">IX</span></a></li>
+<li><a href="#ledger"><span class="n">Ledger</span><i aria-hidden="true"></i><span class="r">X</span></a></li>
+<li><a href="#rota"><span class="n">Rota</span><i aria-hidden="true"></i><span class="r">XI</span></a></li>
+<li><a href="#workshop"><span class="n">Workshop</span><i aria-hidden="true"></i><span class="r">XII</span></a></li>
+</ol></nav>
+<div class="menu-end"><button type="button" data-open="search">Search</button><a href="credits.html">The paintings</a><p>Demo site for a made-up company.</p></div>
+</dialog>
+<dialog class="search" id="search" aria-label="Search">
+<div class="ask"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5" cy="5" r="3.8"/><path d="m7.9 7.9 3 3"/></svg><input type="search" placeholder="Search seventy changes" aria-label="Search seventy changes" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="x" data-close aria-label="Close search"><i></i><i></i></button></div>
+<ul class="found" data-lenis-prevent></ul>
+<p class="none" role="status" hidden>Nothing by that name. Try cheese.</p>
+</dialog>
+<dialog class="start-box" id="start" aria-labelledby="start-h">
+<h2 id="start-h">Tillwick is made up</h2>
+<p>There is nothing to sign up for. Every screen on this page works, though, so you can run the shop for a while.</p>
+<div><a class="solid" href="#till">Try the till</a><button type="button" data-close>Close</button></div>
+</dialog>
+</body>
+</html>

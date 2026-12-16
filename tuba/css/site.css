@@ -1,0 +1,295 @@
+/* Two layouts. tall = portrait up to 1199px wide, wide = everything else.
+   Every size is in --u: 1/1440 of the width on wide, 1/390 on a phone, 1/585 on a portrait tablet.
+   --u is registered so script can read it in px: getComputedStyle(document.documentElement).getPropertyValue('--u') */
+@property --u { syntax: '<length>'; inherits: true; initial-value: 1px }
+:root {
+  --orange: #FF6300; --yellow: #FFBE00; --paper: #FFFDF3;
+  --u: calc(100vw / 1440);
+  --hero: max(100vh, 700 * var(--u)); --hero: max(100svh, 700 * var(--u));
+  --left: calc(116 * var(--u)); --right: calc(114 * var(--u));   /* frame lines */
+  --ink: linear-gradient(var(--orange), var(--orange));
+}
+@media (orientation: portrait) and (max-width: 1199.98px) {
+  :root { --u: calc(100vw / 390); --hero: max(100vh, 620 * var(--u)); --hero: max(100svh, 620 * var(--u)); --left: calc(20 * var(--u)); --right: calc(19 * var(--u)) }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1199.98px) { :root { --u: calc(100vw / 585) } }
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0 }
+/* the page is a loop, so a scroll bar would only jump */
+html { scrollbar-width: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip }
+body { background: var(--paper); color: var(--orange); font-family: 'SN Pro', ui-rounded, 'Arial Rounded MT Bold', sans-serif; letter-spacing: -.005em; -webkit-font-smoothing: antialiased; overflow-x: clip }
+a { color: inherit; text-decoration: none } ul { list-style: none } img, svg { display: block }
+button { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; cursor: pointer }
+h1, h2, h3 { font: inherit }
+.l { display: block }
+.hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.defs { position: absolute }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 6px }
+.skip { position: absolute; z-index: 9; left: 12px; top: 12px; padding: 12px 18px; border-radius: 99px; background: var(--orange); color: var(--paper); font-weight: 800; transform: translateY(-80px) }
+.skip:focus { transform: none }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none }
+
+section { position: relative; overflow-x: clip }
+.paper, #claims { background: var(--ink) var(--left) 0 / 1px 100% no-repeat, var(--ink) right var(--right) top 0 / 1px 100% no-repeat }
+
+/* coloured ground of a section, with a wave on top. --rise is how far it has climbed over the section before, in units:
+   script moves it with the scroll (0 to -203 on wide, 0 to -102 on tall), --rest is where it sits without script.
+   It runs on a little under the next section, so nothing opens up while that one is still low. */
+.ground { position: absolute; left: 0; right: 0; top: 0; bottom: calc(-80 * var(--u)); color: var(--c); translate: 0 calc(var(--rise, var(--rest)) * var(--u)) }
+.ground::before { content: ''; position: absolute; inset: var(--amp) 0 0; background: var(--c) }
+.wave { position: absolute; top: 0; left: calc(var(--at) - var(--len)); width: calc(var(--len) * 6); height: calc(var(--amp) + 1px); fill: currentColor }
+.pattern { position: absolute; inset: calc(var(--amp) + var(--py, 0px)) 0 0; background: var(--tile) var(--px, 0) 0 / var(--pw) auto }
+
+.sticker, .pill, .card { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)) }
+.sticker { margin-left: calc(var(--w) * var(--u) / -2) }             /* x is the middle, y the top */
+.sticker img { width: 100%; height: auto; rotate: var(--tilt, 0deg) }
+
+/* ---------- hero: its own layer, so the copy in the loop is drawn with the same pixels.
+   Section heights are rounded to whole pixels for the same reason: the copy has to start on one. ---------- */
+.hero { position: relative; height: var(--hero); height: round(up, var(--hero), 1px); will-change: transform; background:
+  var(--ink) var(--left) 0 / 1px 100% no-repeat, var(--ink) right var(--right) top 0 / 1px 100% no-repeat,
+  var(--ink) 0 var(--h1) / 100% 1px no-repeat, var(--ink) 0 var(--h2) / 100% 1px no-repeat, var(--ink) left 0 bottom var(--h3) / 100% 1px no-repeat }
+.hero > * { position: absolute }
+.mark { left: calc(var(--left) + 1px); right: var(--right); top: var(--mark) }
+.mark img { width: 100%; height: auto }
+.claim { font-weight: 900; text-transform: uppercase }
+.top { font-weight: 700 }
+.top a, .links a { text-decoration: underline transparent; text-decoration-thickness: .12em; text-underline-offset: .25em; transition: text-decoration-color .15s }
+.top a:hover, .links a:hover { text-decoration-color: currentColor }
+
+.stand { left: calc(506 * var(--u)); top: 55.9%; height: calc(1119 * var(--u)); width: auto; max-width: none; translate: -50% -50%; pointer-events: none }   /* the live bottle's place on the front screen */
+.plain { position: fixed !important; z-index: 9; left: 0; right: 0; bottom: 0; padding: 12px; background: #3B1508; color: var(--paper); font-weight: 600; text-align: center } .plain a { text-decoration: underline }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; color: var(--paper); font-weight: 800; transition: scale .18s cubic-bezier(.2, 0, 0, 1) }
+.btn .i { width: 1.15em; height: 1.15em } .down { rotate: 90deg }
+.btn:hover { scale: 1.04 } .btn:active { scale: .97 }
+.go { background: var(--yellow) } .pour { background: var(--orange); position: relative; z-index: 1 }   /* above the wave that climbs over it, so it stays readable */
+
+/* ---------- words ---------- */
+h2, .said, .pill, .q, .a { text-transform: uppercase }
+h2 { font-weight: 900 }
+.lead, .sub, .up { text-transform: uppercase } .lead, .sub { font-weight: 700 }
+.small, .txt > p { font-weight: 600; text-wrap: pretty }
+
+.five { display: flex }
+.b { flex: none; overflow: visible; fill: currentColor }
+.b.no { fill: none; stroke: currentColor; stroke-width: 21 }
+.n { display: block; font-weight: 700; text-transform: uppercase; text-align: center }
+.curl { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; overflow: visible }
+
+/* ---------- claims ---------- */
+#claims { color: var(--yellow) }
+#claims .ground { --c: var(--orange); --tile: url(../img/pattern-orange.svg) }
+.pill { display: flex; align-items: center; justify-content: center; height: calc(var(--h) * var(--u)); margin: calc(var(--h) * var(--u) / -2) 0 0 calc(var(--w) * var(--u) / -2); border: max(1.5px, var(--pb, 3) * var(--u)) solid; border-radius: 99px; font-size: calc(var(--f) * var(--u)); line-height: 1; font-weight: 900; white-space: nowrap; rotate: var(--tilt) }
+.p1 { --tilt: -21.8deg } .p2 { --tilt: 17.3deg } .p3 { --tilt: 10.4deg } .p4 { --tilt: -2.8deg } .p5 { --tilt: 16.5deg }
+.s-word1 { --tilt: -45deg } .s-word2 { --tilt: 25deg } .s-word3 { --tilt: -8deg }
+.big { position: absolute; color: #fff; font-weight: 800; letter-spacing: -.03em }
+.ring { position: absolute; left: 0; right: 0; height: var(--hero) }
+.pin { height: var(--hero) }
+.said { position: absolute; color: var(--paper); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; text-align: center; white-space: nowrap; translate: -50% -50%; rotate: -15deg }
+
+/* ---------- questions ---------- */
+#faq .ground { --c: var(--paper) }
+.rows { position: absolute; left: -10%; width: 120%; rotate: -7deg; translate: 0 -50%; display: grid; gap: calc(var(--gap) * var(--u)) }
+.strip { display: flex; width: max-content; gap: calc(13 * var(--u)); margin-left: calc(var(--sx) * var(--u)) }
+.bar { position: relative; flex: none; width: calc(var(--bw) * var(--u)); height: calc(var(--bh) * var(--u)); border-radius: calc(var(--bh) * .42 * var(--u)); background: var(--orange); color: var(--paper); font-weight: 900; text-align: center; border: calc(var(--bb) * var(--u)) solid var(--orange); transition: background-color .25s, color .25s }
+.q, .a { position: absolute; inset: 0; display: grid; place-content: center; text-wrap: balance }
+.a { visibility: hidden; color: var(--orange) }
+.bar[aria-expanded=true], html:not(.js) .bar:focus { background: var(--paper); color: var(--orange) }
+.bar[aria-expanded=true] .q, html:not(.js) .bar:focus .q { visibility: hidden }
+.bar[aria-expanded=true] .a, html:not(.js) .bar:focus .a { visibility: visible }
+.bar:focus-visible { outline-offset: 3px; border-radius: calc(var(--bh) * .42 * var(--u)) }
+/* without script each row can be pushed sideways by hand */
+html:not(.js) .row { overflow-x: auto; scrollbar-width: none }
+
+/* ---------- reviews ---------- */
+#reviews { color: var(--paper) }
+#reviews .ground { --c: var(--yellow); --tile: url(../img/pattern-yellow.svg) }
+.card { display: flex; flex-direction: column; background: var(--orange); border: calc(6 * var(--u)) solid var(--paper); border-radius: calc(35 * var(--u)); rotate: var(--tilt); font-weight: 600 }
+.rate { display: flex; justify-content: space-between; align-items: center }
+.card blockquote { margin-top: auto; text-wrap: pretty }
+.who { display: flex; align-items: center }
+.spin { position: absolute; overflow: visible; fill: var(--paper); stroke-linejoin: round; font-weight: 900; font-size: 80px; text-transform: uppercase }
+.rim { stroke: var(--orange); stroke-width: 32 }
+
+/* ---------- loop ---------- */
+#loop { background: var(--ink) var(--left) bottom / 1px calc(100% - 100 * var(--u)) no-repeat, var(--ink) right var(--right) bottom 0 / 1px calc(100% - 100 * var(--u)) no-repeat }
+#loop .ground { --c: var(--paper); bottom: auto; height: calc(350 * var(--u)) }      /* short, so the page never gets longer while it is low */
+#loop .ground::after { content: ''; position: absolute; inset: 0 0 -4px; background: var(--ink) var(--left) bottom / 1px calc(100% - var(--l1)) no-repeat, var(--ink) right var(--right) bottom 0 / 1px calc(100% - var(--l2)) no-repeat }
+.end { position: relative; text-align: center }
+.demo { font-weight: 700; text-wrap: balance }
+.links { display: flex; justify-content: center; font-weight: 700 }
+
+/* ================= wide ================= */
+@media not all and (orientation: portrait) and (max-width: 1199.98px) {
+  .curl.tall { display: none }
+  .hero { --h1: calc(80 * var(--u)); --h2: calc(343 * var(--u)); --h3: calc(83 * var(--u)); --mark: calc(78 * var(--u)) }
+  .hero::before { content: ''; position: absolute; left: calc(720 * var(--u)); top: var(--h2); bottom: var(--h3); width: 1px; background: var(--orange) }
+  .top { right: calc(132 * var(--u)); top: calc(26 * var(--u)); font-size: max(14px, 20 * var(--u)); line-height: 1.34 }
+  .claim { left: calc(770 * var(--u)); top: calc(386 * var(--u)); font-size: max(15px, 29.44 * var(--u)); line-height: .86 }
+  .punch { top: calc(529.5 * var(--u)) }
+  .go { left: calc(763.5 * var(--u)); bottom: calc(116 * var(--u)); min-width: calc(144 * var(--u)); height: max(30px, 39 * var(--u)); padding: 0 max(14px, 20 * var(--u)); gap: .6em; font-size: max(14px, 14.5 * var(--u)) }
+
+  #intro { min-height: calc(1255 * var(--u)); min-height: round(up, 1255 * var(--u), 1px); padding: calc(748 * var(--u)) 0 0 calc(399 * var(--u)) }
+  .lead { font-size: max(14px, 20 * var(--u)); line-height: 1.34 }
+  #intro h2 { font-size: calc(68.93 * var(--u)); line-height: 1 }
+  .small { font-size: max(14px, 15.8 * var(--u)); line-height: 1.34 }
+  .s-bottle { --x: 928.5; --y: 532; --w: 260 } .s-flower { --x: 1100; --y: 859; --w: 160 } .s-badge { --x: 536; --y: 1116; --w: 236 }
+
+  #ingredients { min-height: calc(1236 * var(--u)); min-height: round(up, 1236 * var(--u), 1px); padding: calc(345 * var(--u)) 0 calc(73.5 * var(--u)); display: grid; grid-template-columns: calc(466 * var(--u)) calc(166 * var(--u)); column-gap: calc(478 * var(--u)); padding-left: calc(133 * var(--u)); align-content: start }
+  .s-smiley { --x: 1152; --y: 160.5; --w: 224 }
+  #ingredients h2 { grid-column: 1 / -1; font-size: calc(73.83 * var(--u)); line-height: .86; white-space: nowrap }
+  #ingredients .txt { padding-top: calc(85 * var(--u)) }
+  #ingredients .txt .lead { white-space: nowrap }
+  #ingredients .txt p { font-size: max(14px, 16.4 * var(--u)); line-height: 1.25 }
+  .sub { margin-top: calc(104 * var(--u)); font-size: max(14px, 15.24 * var(--u)); line-height: 1.1 }
+  .short { max-width: calc(400 * var(--u)) }
+  .scores { grid-row: 2 / span 3; grid-column: 2; padding-top: calc(48 * var(--u)) }
+  .n { font-size: max(14px, 17 * var(--u)); line-height: 1.34 }
+  .scores li + li { margin-top: calc(17.8 * var(--u)) }
+  .scores .five { margin-top: calc(15 * var(--u)); gap: calc(7 * var(--u)) }
+  .scores .b { width: calc(26 * var(--u)); height: calc(58 * var(--u)) }
+  .curl { grid-column: 1; margin: calc(25 * var(--u)) 0 0 calc(133 * var(--u)); width: calc(252 * var(--u)); height: calc(140 * var(--u)); stroke-width: 7.500 }
+  .pour { grid-column: 1; margin: calc(22.5 * var(--u)) 0 0 calc(436 * var(--u)); width: calc(304 * var(--u)); height: max(34px, 46.5 * var(--u)); gap: .55em; font-size: max(15px, 19.5 * var(--u)) }
+
+  .ground { --len: calc(360 * var(--u)); --pw: calc(272 * var(--u)) }
+  #claims { height: calc(3880 * var(--u)); height: round(up, 3880 * var(--u), 1px); background-size: 1px calc(66 * var(--u)) }
+  #claims .ground { --rest: -6; --amp: calc(71 * var(--u)); --at: calc(147 * var(--u)); --px: calc(-10 * var(--u)) }
+  .p1 { --x: 414.5; --y: 338; --w: 464; --h: 75; --f: 42.74 } .p2 { --x: 1100.5; --y: 313.5; --w: 530; --h: 75; --f: 42.74 } .p3 { --x: 996; --y: 601.5; --w: 672; --h: 76; --f: 51.24 } .p4 { --x: 493; --y: 748; --w: 409; --h: 57; --f: 31 } .p5 { --x: 887; --y: 967; --w: 409; --h: 57; --f: 31 }
+  .s-carrot { --x: 1104; --y: 368; --w: 256 } .s-word1 { --x: 374; --y: 518; --w: 136 } .s-word2 { --x: 1168; --y: 807; --w: 136 } .s-flower2 { --x: 276.5; --y: 766; --w: 166 } .s-word3 { --x: 320; --y: 973; --w: 138 }
+  .s-oval { --x: 1246; --y: 1893.5; --w: 214 } .s-oval-y { --x: 356; --y: 3460; --w: 432 }
+  .big { left: calc(81 * var(--u)); top: calc(1265 * var(--u)); font-size: calc(128 * var(--u)); line-height: 1.05 }
+  .ring { top: calc(2208 * var(--u)) }
+  .said { left: calc(724 * var(--u)); top: 44.3%; font-size: calc(75 * var(--u)) }
+
+  #faq { height: calc(1407 * var(--u)); height: round(up, 1407 * var(--u), 1px) }
+  #faq .ground { --rest: -203; --amp: calc(71 * var(--u)); --at: calc(240 * var(--u)) }
+  .rows { top: calc(689.5 * var(--u)); --gap: 24.8; --bw: 1045; --bh: 178.7; --bb: 5 }
+  .r1 { --sx: 117 } .r2 { --sx: 89 } .r3 { --sx: -60 } .r4 { --sx: -113 } .r5 { --sx: 23 }
+  .q { font-size: calc(58.13 * var(--u)); line-height: .96 }
+  .a { font-size: max(14px, 26.67 * var(--u)); line-height: .96; padding: 0 calc(150 * var(--u)) }
+
+  #reviews { height: calc(1446 * var(--u)); height: round(up, 1446 * var(--u), 1px) }
+  #reviews .ground { --rest: -202; --amp: calc(58.5 * var(--u)); --at: calc(208 * var(--u)); --px: calc(60 * var(--u)) }
+  .s-oval-o { --x: 1190; --y: -161; --w: 458 }
+  .card { --w: 390; height: calc(363 * var(--u)); padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(6 * var(--u)) calc(20 * var(--u)); font-size: max(14px, 17.4 * var(--u)); line-height: 1.25 }
+  .c1 { --x: 211.5; --y: 428.5; --tilt: -16deg } .c2 { --x: 791.5; --y: 257.5; --tilt: 7deg } .c3 { --x: 690.5; --y: 771; --tilt: 16deg }
+  .card .b { width: calc(18.5 * var(--u)); height: calc(41 * var(--u)) } .card .five { gap: calc(5.5 * var(--u)) }
+  .who { margin-top: calc(12 * var(--u)); gap: calc(20 * var(--u)) } .who img { width: calc(55 * var(--u)); height: auto }
+  .spin { left: calc(-302 * var(--u)); top: calc(830 * var(--u)); width: calc(620 * var(--u)); height: calc(620 * var(--u)) }
+
+  #loop .ground { --rest: -194.5; --amp: calc(58.5 * var(--u)); --at: calc(322 * var(--u)); --l1: calc(54 * var(--u)); --l2: calc(20 * var(--u)) }
+  .end { height: calc(414 * var(--u)); height: round(up, 414 * var(--u), 1px); padding-top: calc(169 * var(--u)) }
+  .demo { font-size: max(14px, 14 * var(--u)); line-height: 1.25 }
+  .links { margin-top: calc(43 * var(--u)); gap: calc(48 * var(--u)); font-size: max(14px, 20 * var(--u)); line-height: 1.34 }
+  .on { margin-top: calc(84 * var(--u)) }
+}
+
+/* short and wide, a phone on its side first of all: the second line and the button move closer together */
+@media (min-aspect-ratio: 193/100) {
+  .hero { --h3: calc(40 * var(--u)) } .punch { top: calc(462 * var(--u)) } .go { bottom: calc(58 * var(--u)) }
+}
+/* wide but small: text stops shrinking at 14px, so what holds it gets roomier */
+@media (max-width: 1000px) and (orientation: landscape) {
+  #ingredients { padding-bottom: calc(45 * var(--u)); grid-template-columns: calc(560 * var(--u)) calc(166 * var(--u)); column-gap: calc(384 * var(--u)) }
+  #ingredients .txt { padding-top: calc(56 * var(--u)) } .short { max-width: calc(450 * var(--u)) } .sub { margin-top: calc(40 * var(--u)) } .curl { margin-top: calc(10 * var(--u)) }
+  .end { height: auto; padding-bottom: 20px }
+  .card { --w: 450; height: calc(400 * var(--u)) } .c1 { --x: 175; --y: 430 } .c2 { --x: 790; --y: 255 } .c3 { --x: 660; --y: 745 }
+}
+@media (max-width: 760px) and (orientation: landscape) { #ingredients .txt p:not(.short) { max-width: calc(525 * var(--u)) } }
+
+/* ================= tall ================= */
+@media (orientation: portrait) and (max-width: 1199.98px) {
+  .stand { left: calc(154 * var(--u)); top: 60.3%; height: calc(697 * var(--u)) }
+  .curl.wide { display: none }
+  .l { display: inline }
+  .hero { --h1: calc(56 * var(--u)); --h2: calc(132 * var(--u)); --h3: calc(47 * var(--u)); --mark: calc(56 * var(--u)) }
+  .top { right: calc(36 * var(--u)); top: calc(18 * var(--u)); font-size: max(14px, 15 * var(--u)); line-height: 1.34 }
+  .claim { left: calc(36 * var(--u)); width: calc(318 * var(--u)); top: calc(157 * var(--u)); font-size: calc(22 * var(--u)); line-height: .86; text-wrap: balance }
+  .punch { top: calc(252.5 * var(--u)) }
+  .go { right: calc(36 * var(--u)); bottom: calc(70 * var(--u)); width: calc(148 * var(--u)); height: calc(40 * var(--u)); gap: .6em; font-size: max(14px, 14.5 * var(--u)) }
+
+  #intro { min-height: calc(820 * var(--u)); min-height: round(up, 820 * var(--u), 1px); padding: calc(41 * var(--u)) calc(35 * var(--u)) 0 }
+  .lead { font-size: max(14px, 14.5 * var(--u)); line-height: 1.34 }
+  #intro h2 { max-width: calc(320 * var(--u)); font-size: calc(38 * var(--u)); line-height: 1 }
+  .small { margin-top: calc(10 * var(--u)); font-size: max(14px, 14 * var(--u)); line-height: 1.34 }
+  .sticker { left: auto; right: calc((390 - var(--x)) * var(--u)); margin: 0 calc(var(--w) * var(--u) / -2) 0 0 }
+  .s-badge { --x: 320; --y: 288; --w: 138 } .s-bottle { --x: 294.5; --y: 445; --w: 153 } .s-flower { --x: 320; --y: 662; --w: 99 }
+
+  #ingredients { min-height: calc(1618 * var(--u)); min-height: round(up, 1618 * var(--u), 1px); padding: calc(171 * var(--u)) calc(35 * var(--u)) calc(73 * var(--u)) }
+  .s-smiley { --x: 304; --y: 27; --w: 107 }
+  #ingredients h2 { max-width: calc(320 * var(--u)); font-size: calc(34 * var(--u)); line-height: .86 }
+  #ingredients .txt { max-width: calc(320 * var(--u)); margin-top: calc(512 * var(--u)) }
+  #ingredients .txt p { margin-top: calc(4 * var(--u)); font-size: max(14px, 14.5 * var(--u)); line-height: 1.34 }
+  .sub { margin-top: calc(38 * var(--u)); font-size: max(14px, 14.5 * var(--u)); line-height: 1.1 } .sub .l { display: block }
+  .scores { margin-top: calc(46 * var(--u)); display: grid; grid-template-columns: repeat(2, calc(135 * var(--u))); column-gap: calc(40 * var(--u)); row-gap: calc(19 * var(--u)) }
+  .n { font-size: max(14px, 14 * var(--u)); line-height: 1.34 }
+  .scores .five { margin-top: calc(10 * var(--u)); justify-content: space-between }
+  .scores .b { width: calc(21.8 * var(--u)); height: calc(49 * var(--u)) }
+  .curl { margin: calc(26 * var(--u)) 0 0 calc(58 * var(--u)); width: calc(68 * var(--u)); height: calc(142 * var(--u)); stroke-width: 4 }
+  .pour { margin: calc(13 * var(--u)) auto 0; display: flex; width: calc(250 * var(--u)); height: calc(45 * var(--u)); gap: .6em; font-size: calc(18 * var(--u)) }
+
+  .ground { --len: calc(378 * var(--u)); --pw: calc(286 * var(--u)) }
+  #claims { height: calc(2800 * var(--u)); height: round(up, 2800 * var(--u), 1px); background-size: 1px calc(70 * var(--u)) }
+  #claims .ground { --rest: 0; --amp: calc(75 * var(--u)); --at: calc(123 * var(--u)); --px: calc(40 * var(--u)) }
+  .pill { --pb: 2.4 }
+  .p1 { --x: 133; --y: 151.5; --w: 260; --h: 42; --f: 24 } .p2 { --x: 250; --y: 333.5; --w: 290; --h: 41; --f: 23.4 } .p3 { --x: 203; --y: 506; --w: 340; --h: 41; --f: 25 } .p4 { --x: 164; --y: 659.5; --w: 254; --h: 34; --f: 19 } .p5 { --x: 234; --y: 798; --w: 230; --h: 33; --f: 17.5 }
+  .s-carrot { --x: 320; --y: 165; --w: 137 } .s-word1 { --x: 61; --y: 400; --w: 84 } .s-word2 { --x: 334; --y: 677; --w: 84 } .s-flower2 { --x: 55; --y: 705; --w: 90 } .s-word3 { --x: 93.5; --y: 869; --w: 88 }
+  .s-oval { --x: 312; --y: 1367; --w: 134 } .s-oval-y { --x: 117; --y: 2528; --w: 178 }
+  .s-word1, .s-flower2, .s-word3, .s-oval-y { right: auto; left: calc(var(--x) * var(--u)); margin: 0 0 0 calc(var(--w) * var(--u) / -2) }
+  .big { left: calc(23 * var(--u)); top: calc(1004 * var(--u)); width: calc(343 * var(--u)); font-size: calc(42 * var(--u)); line-height: 1.05 }
+  .ring { top: calc(1541 * var(--u)) }
+  .said { left: 50%; top: 50%; font-size: calc(26 * var(--u)) } .said .l { display: block }
+
+  #faq { height: calc(720 * var(--u)); height: round(up, 720 * var(--u), 1px) }
+  #faq .ground { --rest: -102; --amp: calc(75 * var(--u)); --at: calc(260 * var(--u)) }
+  .rows { top: calc(330 * var(--u)); --gap: 11; --bw: 336; --bh: 84; --bb: 3 } .strip { gap: calc(9 * var(--u)) }
+  .r1 { --sx: 44 } .r2 { --sx: 18 } .r3 { --sx: 60 } .r4 { --sx: 26 } .r5 { --sx: 70 }
+  .q { font-size: calc(20 * var(--u)); line-height: .96 }
+  .a { font-size: max(14px, 14.5 * var(--u)); line-height: 1.02; padding: 0 calc(18 * var(--u)) }
+
+  #reviews { height: calc(1520 * var(--u)); height: round(up, 1520 * var(--u), 1px) }
+  #reviews .ground { --rest: -102; --amp: calc(62 * var(--u)); --at: calc(90 * var(--u)); --px: calc(-30 * var(--u)) }
+  .s-oval-o { --x: 270; --y: 12; --w: 264 }
+  .card { --w: 318; min-height: calc(296 * var(--u)); padding: calc(17 * var(--u)) calc(17 * var(--u)) calc(8 * var(--u)); border-width: calc(5 * var(--u)); border-radius: calc(29 * var(--u)); font-size: max(14px, 14.5 * var(--u)); line-height: 1.34 }
+  .c1 { --x: 24; --y: 246; --tilt: -7deg } .c2 { --x: 46; --y: 590; --tilt: 5deg } .c3 { --x: 28; --y: 934; --tilt: 7deg }
+  .c2 { left: auto; right: calc(26 * var(--u)) }
+  .card .b { width: calc(15.2 * var(--u)); height: calc(34 * var(--u)) } .card .five { gap: calc(4.5 * var(--u)) }
+  .who { margin-top: calc(12 * var(--u)); gap: calc(14 * var(--u)) } .who img { width: calc(46 * var(--u)); height: auto }
+  .spin { left: calc(-130 * var(--u)); top: calc(1245 * var(--u)); width: calc(360 * var(--u)); height: calc(360 * var(--u)) }
+
+  #loop .ground { --rest: -102; --amp: calc(62 * var(--u)); --at: calc(290 * var(--u)); --l1: calc(58 * var(--u)); --l2: calc(20 * var(--u)) }
+  .end { height: calc(365 * var(--u)); height: round(up, 365 * var(--u), 1px); padding: calc(96 * var(--u)) calc(36 * var(--u)) 0 }
+  .demo { font-size: max(14px, 14 * var(--u)); line-height: 1.34 }
+  .links { margin: calc(28 * var(--u)) auto; display: grid; grid-template-columns: auto auto; gap: calc(6 * var(--u)) calc(34 * var(--u)); width: max-content; text-align: left; font-size: calc(17 * var(--u)); line-height: 2 }
+}
+
+/* portrait tablet: the phone order with wider type; the word is as wide as the screen, so what is under it moves down */
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1199.98px) {
+  .hero { --h2: calc(175.5 * var(--u)) }
+  .claim { width: calc(500 * var(--u)); top: calc(203 * var(--u)); font-size: calc(30 * var(--u)) } .punch { top: calc(300 * var(--u)) }
+  #intro h2, #ingredients h2 { max-width: calc(515 * var(--u)); text-wrap: balance } #intro h2 { font-size: calc(48 * var(--u)) } #ingredients h2 { font-size: calc(46 * var(--u)) }
+  #ingredients .txt { max-width: calc(410 * var(--u)); margin-top: calc(490 * var(--u)) }
+  .scores { grid-template-columns: repeat(2, calc(190 * var(--u))); column-gap: calc(70 * var(--u)) } .scores .b { width: calc(30 * var(--u)); height: calc(67 * var(--u)) } .n { font-size: calc(17 * var(--u)) }
+  .curl { margin-left: calc(150 * var(--u)) }
+  .p1 { --x: 180; --y: 160; --w: 320; --h: 52; --f: 29.5 } .p2 { --x: 400; --y: 345; --w: 350; --h: 50; --f: 28.5 } .p3 { --x: 285; --y: 520; --w: 420; --h: 51; --f: 31.5 } .p4 { --x: 245; --y: 690; --w: 312; --h: 42; --f: 23.5 } .p5 { --x: 395; --y: 805; --w: 285; --h: 41; --f: 22 }
+  .big { left: calc(30 * var(--u)); width: auto; font-size: calc(58 * var(--u)) } .big .l { display: block }
+  .said { font-size: calc(35 * var(--u)) }
+  .rows { top: calc(365 * var(--u)); --gap: 12; --bw: 420; --bh: 94 } .q { font-size: calc(25 * var(--u)) } .a { font-size: calc(16 * var(--u)) }
+}
+
+/* calmer version: nothing pinned, the questions stand still and are all in view */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+  .ring { height: var(--hero) }
+  .rows { left: 0; width: 100% } .strip { margin: 0 auto } .bar[aria-hidden] { display: none } html:not(.js) .row { overflow: visible }
+}
+@media (prefers-reduced-motion: reduce) and (orientation: landscape), (prefers-reduced-motion: reduce) and (min-width: 1200px) {
+  .rows { --bw: 640 } .q { font-size: calc(46 * var(--u)); padding: 0 calc(40 * var(--u)) } .a { padding: 0 calc(60 * var(--u)) }
+}
+@media (prefers-reduced-motion: reduce) and (orientation: portrait) and (max-width: 1199.98px) {
+  #faq { height: calc(1330 * var(--u)); height: round(up, 1330 * var(--u), 1px) } .rows { top: calc(640 * var(--u)); rotate: none } .bar { rotate: -7deg } .strip { flex-direction: column; gap: calc(var(--gap) * var(--u)) }
+}
+
+/* The brief's orange on paper is 2.9:1. Anyone who asks their device for more contrast gets a darker orange (5.5:1). */
+@media (prefers-contrast: more) { :root { --orange: #B34500 } .go { color: #3B1508 } .pattern { display: none } }

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050506">
+<title>36 Views of Mount Fuji</title>
+<meta name="description" content="Walk through a flooded gallery at night and look at Hokusai's views of Mount Fuji.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && location.protocol !== 'file:') document.documentElement.classList.add('cinema', 'locked');</script>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<canvas id="bloom" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <nav aria-label="Sections">
+    <a class="a1" href="#gallery" data-go="gallery">Gallery</a>
+    <a class="a2" href="#wave" data-go="wave">The Great Wave</a>
+    <a class="mark" href="#gate" data-go="gate" aria-label="36 Views, back to the gate">36<span>Views</span></a>
+    <a class="a3" href="#works" data-go="works">All works</a>
+  </nav>
+</header>
+
+<main>
+  <section id="gate">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/gate/gate-p.webp"><img class="plate" src="img/gate/gate-l.webp" alt="The front of an old wooden house in Japan at dusk, with a sliding door in the middle" fetchpriority="high"></picture>
+    <video class="l" src="img/gate/enter-l.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video class="p" src="img/gate/enter-p.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="shade"></div>
+    <div class="branches" aria-hidden="true"><img class="t" src="img/gate/branch-t1.webp" alt="" width="1404" height="453"><img class="l" src="img/gate/branch-l1.webp" alt="" width="858" height="1378"><img class="r" src="img/gate/branch-r1.webp" alt="" width="858" height="1378"></div>
+    <h1><span class="n">36</span><span class="v">Views</span><span class="of">of Mount Fuji</span></h1>
+    <button class="enter" type="button">Enter</button>
+    <button class="sound" type="button" data-sound aria-pressed="false"><i class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><span>Sound off</span></button>
+    <p class="tiny">A demo site made for a portfolio. No museum had a part in it.</p>
+  </section>
+
+  <div id="walk" aria-hidden="true"></div>
+
+  <section id="story" class="layer story" aria-label="His life">
+    <article class="s1" data-name="Edo"><img src="img/story/scene1-l.webp" alt="" loading="lazy"><p>Hokusai was born in Edo, the city we now call Tokyo, in 1760. At about fourteen he was cutting printing blocks. In 1778 he joined the studio of Katsukawa Shunshō and began to design the prints himself.</p></article>
+    <article class="s2" data-name="The road"><img src="img/story/scene2-l.webp" alt="" loading="lazy"><p>Wrestlers, actors, picture books, waterfalls: he drew them all, and kept changing the name he signed. He was about seventy when Nishimura Eijudō published his prints of Mount Fuji.</p></article>
+    <article class="s3" data-name="Sky and water"><img src="img/story/scene3-l.webp" alt="" loading="lazy"><p>In 1834 he published One Hundred Views of Mount Fuji, and then turned mostly to painting. He was still painting in 1849, the year he died, at about eighty-nine.</p></article>
+    <output id="year" aria-hidden="true">1760</output>
+    <p class="progress" aria-hidden="true"><span>I · Edo</span><i><b></b></i></p>
+    <button class="skip" type="button" data-go="gallery">Skip</button>
+  </section>
+  <p class="wait" aria-hidden="true">Lighting the lamps</p>
+  <p class="hint" aria-hidden="true"><i></i>Scroll to walk</p>
+
+  <section id="gallery" class="layer" aria-label="Gallery"><div id="labels"></div>
+    <div class="hang">
+      <figure><img src="img/prints/red-fuji-m.webp" width="1536" height="1046" alt="South Wind, Clear Sky (Red Fuji)" loading="lazy"><h3>South Wind, Clear Sky (Red Fuji)</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/57007">The Metropolitan Museum of Art, New York</a></p><p>The mountain takes up almost the whole sheet, and there is nobody in the picture. A red slope cools to green where the forest starts. Thin snow lines run down from the peak, and rows of small clouds cross a blue sky. The title means South Wind, Clear Sky. Most people call it Red Fuji.</p></figure>
+      <figure><img src="img/prints/ejiri-m.webp" width="1536" height="1020" alt="Ejiri in Suruga Province" loading="lazy"><h3>Ejiri in Suruga Province</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/55735">The Metropolitan Museum of Art, New York</a></p><p>A gust hits the road at Ejiri. A hat has already gone, and somebody’s papers are flying off across the fields. Everyone else leans into the wind and holds on. Behind them Mount Fuji is one thin line, the only thing here that the wind cannot move.</p></figure>
+      <figure><img src="img/prints/kajikazawa-m.webp" width="1536" height="1039" alt="Kajikazawa in Kai Province" loading="lazy"><h3>Kajikazawa in Kai Province</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/39800">The Metropolitan Museum of Art, New York</a></p><p>A fisherman leans out from a rock and holds his lines tight while the waves break underneath. A smaller figure crouches behind. Follow the rock and the lines with your eye: together they make the same shape as Mount Fuji above them. Almost everything is printed in blue.</p></figure>
+      <figure><img src="img/prints/fujimigahara-m.webp" width="1536" height="1019" alt="Fujimigahara in Owari Province" loading="lazy"><h3>Fujimigahara in Owari Province</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/36500">The Metropolitan Museum of Art, New York</a></p><p>A barrel maker kneels inside the tub he is building and works on the wood from within. Look through the ring. The small white peak on the horizon is Mount Fuji, so the biggest thing in the picture is a frame for the smallest.</p></figure>
+      <figure><img src="img/prints/storm-m.webp" width="1536" height="1041" alt="Storm below Mount Fuji" loading="lazy"><h3>Storm below Mount Fuji</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/56229">The Metropolitan Museum of Art, New York</a></p><p>The top of the mountain is calm, with snow lying in its cracks and clouds below it. Further down it is nearly black, and lightning cuts across the slope. It is close to the same view as Red Fuji, with the weather changed.</p></figure>
+      <figure><img src="img/prints/mishima-m.webp" width="1536" height="987" alt="Mishima Pass in Kai Province" loading="lazy"><h3>Mishima Pass in Kai Province</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/56346">The Metropolitan Museum of Art, New York</a></p><p>Travellers stretch their arms around a giant tree to see how big it is. The trunk is so tall that it leaves the picture at the top. Mount Fuji stands behind it in blue, with a small cloud on its peak, and for once it is not the largest thing in view.</p></figure>
+      <figure><img src="img/prints/mannen-bridge-m.webp" width="1536" height="1016" alt="Under the Mannen Bridge at Fukagawa" loading="lazy"><h3>Under the Mannen Bridge at Fukagawa</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/55289">The Metropolitan Museum of Art, New York</a></p><p>The bridge bends over the river like a hill, and a crowd is crossing it, one of them under a dark umbrella. Now look under the arch, beside the left post. Mount Fuji is there, small and white on the horizon. On the rocks somebody is fishing.</p></figure>
+      <figure><img src="img/prints/honganji-m.webp" width="1536" height="1035" alt="Honganji at Asakusa in Edo" loading="lazy"><h3>Honganji at Asakusa in Edo</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/56396">The Metropolitan Museum of Art, New York</a></p><p>We are up on the temple roof with the workmen, level with a kite. The houses of Edo lie far below, half hidden in cloud. The gable on the right and Mount Fuji in the distance have the same shape, and the men on the tiles are almost too small to see.</p></figure>
+      <figure><img src="img/prints/tama-river-m.webp" width="1536" height="1019" alt="Tama River in Musashi Province" loading="lazy"><h3>Tama River in Musashi Province</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/56392">The Metropolitan Museum of Art, New York</a></p><p>A ferry crosses the Tama River with its cargo piled in the middle. On the near bank somebody leads a loaded horse. The water is drawn line by line. Then a band of mist wipes out the far shore, and Mount Fuji seems to float above it.</p></figure>
+      <figure><img src="img/prints/misaka-m.webp" width="1536" height="1003" alt="Reflection in Lake at Misaka in Kai Province" loading="lazy"><h3>Reflection in Lake at Misaka in Kai Province</h3><p class="meta">About 1830 to 1832. <a href="https://www.metmuseum.org/art/collection/search/54868">The Metropolitan Museum of Art, New York</a></p><p>Look twice. The mountain is bare and brown, but its reflection in the lake wears snow. The reflection is also in the wrong place, further left than a mirror would put it. A small boat crosses the still water on the right.</p></figure>
+    </div>
+  </section>
+
+  <section id="wave" class="layer wave"><img src="img/prints/wave-m.webp" alt="The Great Wave: a tall wave curls over three boats, with Mount Fuji small in the distance" loading="lazy">
+    <div class="words">
+      <p class="small">About 1830 to 1832</p>
+      <h2>Under the Wave off Kanagawa</h2>
+      <p>Three long boats meet a wave that is about to break over them, and the rowers bend low. Mount Fuji, the subject of the whole series, sits in the hollow behind, small enough to be taken for one more wave.</p>
+    </div>
+  </section>
+
+  <section id="last" class="layer last"><div class="words">
+    <p class="small">Edo, 1849</p>
+    <h2>Still painting at eighty-nine</h2>
+    <p>The Met keeps a scroll dated 1849, the year he died. In his late years he signed as Gakyō Rōjin Manji: Old Man Mad About Painting.</p>
+  </div></section>
+
+  <section id="end">
+    <div class="line">
+      <h2>Same mountain. Look again.</h2>
+      <p>Every print here is in the public domain, and the museum shows all of them online.</p>
+    </div>
+    <footer>
+      <div><h3>See the originals at The Met</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/57007" target="_blank" rel="noopener">Red Fuji</a></li><li><a href="https://www.metmuseum.org/art/collection/search/55735" target="_blank" rel="noopener">Ejiri</a></li><li><a href="https://www.metmuseum.org/art/collection/search/39800" target="_blank" rel="noopener">Kajikazawa</a></li><li><a href="https://www.metmuseum.org/art/collection/search/36500" target="_blank" rel="noopener">Fujimigahara</a></li><li><a href="https://www.metmuseum.org/art/collection/search/56229" target="_blank" rel="noopener">Storm below Mount Fuji</a></li><li><a href="https://www.metmuseum.org/art/collection/search/56346" target="_blank" rel="noopener">Mishima Pass</a></li><li><a href="https://www.metmuseum.org/art/collection/search/55289" target="_blank" rel="noopener">Mannen Bridge</a></li><li><a href="https://www.metmuseum.org/art/collection/search/56396" target="_blank" rel="noopener">Honganji</a></li><li><a href="https://www.metmuseum.org/art/collection/search/56392" target="_blank" rel="noopener">Tama River</a></li><li><a href="https://www.metmuseum.org/art/collection/search/54868" target="_blank" rel="noopener">Lake at Misaka</a></li><li><a href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener">The Great Wave</a></li><li><a href="https://www.metmuseum.org/art/collection/search/55225" target="_blank" rel="noopener">Tatekawa in Honjo</a></li><li><a href="https://www.metmuseum.org/art/collection/search/55369" target="_blank" rel="noopener">Hodogaya</a></li><li><a href="https://www.metmuseum.org/art/collection/search/55739" target="_blank" rel="noopener">Noboto</a></li></ul></div>
+      <div><h3>Where the facts come from</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener">The Met</a></li><li><a href="https://hokusai-museum.jp/modules/Page/pages/view/402" target="_blank" rel="noopener">Sumida Hokusai Museum</a></li><li><a href="https://www.moaart.or.jp/en/?p=37151" target="_blank" rel="noopener">MOA Museum of Art</a></li><li><a href="https://risdmuseum.org/node/1621421" target="_blank" rel="noopener">RISD Museum</a></li></ul></div>
+      <div class="cr"><p>A demo site made for a portfolio. No museum had a part in it. Layout inspired by 100yearsmonet.com. Prints: The Met, Open Access, public domain.</p><button type="button" data-go="gate">Back to the gate</button></div>
+    </footer>
+  </section>
+
+  <section id="works" aria-label="All works">
+    <div class="wtop"><output></output><div><h2></h2><p></p></div><p class="count small"></p></div>
+    <div class="rail" role="group" aria-label="Works by year. Drag, or use the arrow keys."></div>
+  </section>
+</main>
+
+<button class="corner" type="button" data-sound aria-pressed="false" aria-label="Sound"><i class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></i></button>
+
+<dialog id="print" aria-label="Print">
+  <div class="body"><div class="head"><h2></h2><p class="meta"></p></div><p class="tale"></p><p class="tip">Move across the print</p></div>
+  <button class="shut" type="button">Close</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

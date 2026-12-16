@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brimfell Group | Grain by sea, from farm gate to flour mill</title>
+<meta name="description" content="Brimfell buys, stores, loads and ships wheat, barley and maize through four divisions that share one schedule. Demo site for a made-up company.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfe6ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%232D628C'%3E%3Cpath d='M18 1l4 5h-8zM12.4 8H19l.2 2H25l1.6 2H9.2zM7.6 14h11.2l.3 2h10.7l1.6 2H4.4zM2.8 20h16.4l.3 2H34v0H1.2zM4 25h14v2H4zM21 25h8v2h-8zM10 29.5h14v2H10z'/%3E%3C/svg%3E">
+<script>
+// No intro for reduced motion or for a link straight to a section.
+document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash ? 'js' : 'js intro';
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 66 61"><path fill="currentColor" d="M38 0L42 6H33zM31.33 8H39.33L39.67 10H44.67L46 12H28zM26.25 14H39.33L38.67 16H48L49 18H22.75zM21 20H37.33L36.67 22H52L53.5 24H17.5zM15.5 26H36.78L37.56 28H56.5L58 30H11.5zM9.5 32H39.11L39.89 34H60.67L62 36H5.67zM3.78 38H41.44L42.22 40H64.67L66 42H0zM5 47H37V49H5zM42 47H61V49H42zM13 53H26V55H13zM31 53H53V55H31zM22 59H44V61H22z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 12 12"><path d="M1.5 6h9M6.6 2.1 10.5 6l-3.9 3.9"/></symbol>
+  <symbol id="chev" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></symbol>
+  <!-- Line icons: one set, 28 grid, 1.25 stroke -->
+  <symbol id="i-speed" viewBox="0 0 28 28"><path d="M5.9 21.5a10.5 10.5 0 1 1 16.2 0M12.9 13.7 8.6 9.6"/><circle cx="14" cy="14.8" r="1.6"/><path d="M14 4.4v2.4M24.4 14.8H22M3.6 14.8H6"/></symbol>
+  <symbol id="i-hull" viewBox="0 0 28 28"><path d="M3.5 12.8h21l-2.7 7.7H7.2zM2.8 24.4c1.9 0 1.9 1 3.7 1s1.9-1 3.8-1 1.9 1 3.7 1 1.9-1 3.8-1 1.8 1 3.7 1 1.8-1 3.7-1M14 2.6c1.8 2.1 2.7 3.5 2.7 4.6a2.7 2.7 0 0 1-5.4 0c0-1.1.9-2.5 2.7-4.6zM9.8 16.6h5.4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 28 28"><path d="M10.2 3.5v5.2M17.8 3.5v5.2M7.2 8.7h13.6v3.8a6.8 6.8 0 0 1-13.6 0zM14 19.3v2.4a2.8 2.8 0 0 0 2.8 2.8h7.7"/></symbol>
+  <symbol id="i-route" viewBox="0 0 28 28"><circle cx="5.4" cy="22.6" r="1.9"/><circle cx="22.6" cy="5.4" r="1.9"/><path d="M5.4 20.2c0-8.8 5.6-13.7 14.6-14.4" stroke-dasharray="2.6 2.6"/><path d="M15.2 23.2h6.6a2.9 2.9 0 0 0 .4-5.8 4.4 4.4 0 0 0-8.4-.4 3.2 3.2 0 0 0 1.4 6.2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.4"/><path d="M14 7.6V14l4.3 2.7"/></symbol>
+  <symbol id="i-silo" viewBox="0 0 28 28"><path d="M4 24.5V10l5-4.8 5 4.8v14.5zM4 14.8h10M4 19.6h10M14 13.2l5-4.3 5 4.3v11.3H14M14 17.4h10M14 21h10"/></symbol>
+  <symbol id="i-belt" viewBox="0 0 28 28"><rect x="3.4" y="16.6" width="21.2" height="6.6" rx="3.3"/><circle cx="8" cy="19.9" r=".9"/><circle cx="14" cy="19.9" r=".9"/><circle cx="20" cy="19.9" r=".9"/><path d="M4.8 13.2C5.2 8 8.6 5 14 5s8.8 3 9.2 8.2M9.6 16.6c.9-2.7 2.3-4 4.4-4s3.5 1.3 4.4 4"/></symbol>
+  <symbol id="i-dust" viewBox="0 0 28 28"><path d="M3.5 10.6h11.2a3.1 3.1 0 1 0-3-3.9M3.5 15h17.1a3.2 3.2 0 1 1-3.1 4.1M3.5 19.4h8.2"/><circle cx="20.4" cy="6.4" r=".7"/><circle cx="24" cy="9" r=".7"/><circle cx="20.6" cy="11" r=".7"/></symbol>
+  <symbol id="i-rail" viewBox="0 0 28 28"><path d="M5 7.5h18l-2 9.2H7zM2.6 13.4h3.6M21.8 13.4h3.6M2.6 24.4h22.8M14 7.5v9.2"/><circle cx="9.4" cy="19.9" r="2"/><circle cx="18.6" cy="19.9" r="2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 28 28"><path d="M23.4 16.8A9.8 9.8 0 1 1 11.2 4.6a7.8 7.8 0 0 0 12.2 12.2z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 28 28"><path d="M5.2 4.5h17.6a1.7 1.7 0 0 1 1.7 1.7v12.1a1.7 1.7 0 0 1-1.7 1.7h-8.4L9 24.4V20H5.2a1.7 1.7 0 0 1-1.7-1.7V6.2a1.7 1.7 0 0 1 1.7-1.7zM9.4 12.2 14 8.3l4.6 3.9M10.9 11.2v4.9h6.2v-4.9"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 28 28"><path d="M14 9.4c-1.7-1.3-3.6-1.6-5.2-.8-2.7 1.1-3.7 4-3.2 7.2.6 4 3.1 8.2 5.6 8.2 1 0 1.8-.6 2.8-.6s1.8.6 2.8.6c2.5 0 5-4.2 5.6-8.2.5-3.2-.5-6.1-3.2-7.2-1.6-.8-3.5-.5-5.2.8zM14 9.4c0-2.7 1.1-4.6 3.5-5.6"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 28 28"><circle cx="14" cy="5.8" r="2.3"/><path d="M14 8.1v16.4M9.4 12h9.2M4.4 16c.7 5.1 4.1 8.5 9.6 8.5s8.9-3.4 9.6-8.5M2.8 18.4 4.4 16l2.4 1.6M25.2 18.4 23.6 16l-2.4 1.6"/></symbol>
+</svg>
+
+<a class="skip" href="#divisions">Skip to content</a>
+
+<header class="nav">
+  <nav aria-label="Main">
+    <a href="#top" aria-current="true">Brimfell Group</a>
+    <a href="#grain">Brimfell Grain</a>
+    <a href="#shipping">Brimfell Shipping</a>
+    <a href="#terminals">Brimfell Terminals</a>
+    <a href="#milling">Fell Milling</a>
+  </nav>
+  <button class="news" type="button" data-open="news"><span>News</span><b>4</b><span class="sr">items</span></button>
+  <button class="burger" type="button" data-open="menu">Menu<i></i></button>
+</header>
+
+<div class="ctl">
+  <a class="up" href="#top" aria-label="Back to the top"><svg class="ln-icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <button class="sound" type="button" aria-pressed="false" aria-label="Wind sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M-24 12q6-10 12 0t12 0 12 0 12 0 12 0 12 0"/></svg></button>
+</div>
+
+<!-- Shown while the 3D scene loads, and instead of it when WebGL is off -->
+<div class="stills" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<main>
+  <section id="top" class="hero" data-scene="hero">
+    <h1 class="brand">
+      <span class="sr">Brimfell Group</span>
+      <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+      <i class="hair" aria-hidden="true"></i>
+      <span class="wm" aria-hidden="true"><span>B</span><span>R</span><span>I</span><span>M</span><span>F</span><span>E</span><span>L</span><span>L</span></span>
+    </h1>
+    <p class="down"><span class="lap">Scroll down to discover</span><span class="ph"><svg class="ln-icon" aria-hidden="true"><use href="#arrow"/></svg>Swipe down</span></p>
+  </section>
+
+  <section id="statement" data-scene="statement" style="--s:1350">
+    <h2 class="at h50 hl" style="--x:556;--y:1510;--w:620">Brimfell moves grain by sea, from the farm gate to the flour&nbsp;mill.</h2>
+    <p class="at lead fade" style="--x:265;--y:1990;--w:445">We buy, store, load and ship wheat, barley and maize. The same people follow a cargo from the silo to the quay, so every tonne has one name against it.</p>
+    <a class="at go fade" style="--x:265;--y:2312" href="#divisions"><span>Who we are</span></a>
+  </section>
+
+  <section id="divisions" data-scene="divisions" style="--s:2540">
+    <h2 class="at h50 hl" style="--x:265;--y:2700;--w:720">We run each stage of the journey ourselves, through four divisions that share one schedule.</h2>
+    <div id="plan" class="at fade" style="--x:788;--y:3251;--w:445">
+      <p class="lead clamp" id="plan-text">The four divisions work from one plan. A grain buyer, a ship's master and a crane driver see the same dates on the same morning. When rain holds up a harvest, the ship slows down and the berth goes to someone else. Nobody waits at anchor for a cargo that is still in the field.</p>
+      <button class="more" type="button" aria-expanded="false" aria-controls="plan-text" aria-label="Read the rest"><svg class="ln-icon" aria-hidden="true"><use href="#chev"/></svg></button>
+    </div>
+    <article id="grain" class="at block" style="--x:265;--y:4024;--w:600">
+      <span class="dia fade">1</span>
+      <h3 class="name fade">Brimfell Grain</h3>
+      <p class="h40 hl">Bought at the farm, graded the same day.</p>
+      <button class="go fade" type="button" data-open="s-grain"><span>Brimfell Grain</span></button>
+    </article>
+    <article id="shipping" class="at block" style="--x:670;--y:4669;--w:480">
+      <span class="dia fade">2</span>
+      <h3 class="name fade">Brimfell Shipping</h3>
+      <p class="h40 hl">Dry-bulk ships on routes we know in every season.</p>
+      <button class="go fade" type="button" data-open="s-shipping"><span>Brimfell Shipping</span></button>
+    </article>
+    <article id="terminals" class="at block" style="--x:265;--y:5371;--w:720">
+      <span class="dia fade">3</span>
+      <h3 class="name fade">Brimfell Terminals</h3>
+      <p class="h40 hl">From quay to silo in one covered move.</p>
+      <button class="go fade" type="button" data-open="s-terminals"><span>Brimfell Terminals</span></button>
+    </article>
+    <article id="milling" class="at block" style="--x:670;--y:6017;--w:600">
+      <span class="dia fade">4</span>
+      <h3 class="name fade">Fell Milling</h3>
+      <p class="h40 hl">Milled close to where the bread is eaten.</p>
+      <button class="go fade" type="button" data-open="s-milling"><span>Fell Milling</span></button>
+    </article>
+  </section>
+
+  <section id="offices" data-scene="offices" style="--s:6758">
+    <h2 class="at h50 hl" style="--x:381;--y:6918;--w:853">Our offices sit beside the water, in eight ports from the North Sea to the Indian Ocean, so someone from Brimfell is on the quay when a ship comes&nbsp;in.</h2>
+    <ul class="offices" aria-label="Our eight offices">
+      <li data-lat="60.39" data-lon="5.32">Bergen</li>
+      <li data-lat="51.92" data-lon="4.48">Rotterdam</li>
+      <li data-lat="54.35" data-lon="18.65">Gdansk</li>
+      <li data-lat="44.17" data-lon="28.63">Constanta</li>
+      <li data-lat="45.65" data-lon="13.77">Trieste</li>
+      <li data-lat="31.20" data-lon="29.90">Alexandria</li>
+      <li data-lat="21.49" data-lon="39.17">Jeddah</li>
+      <li data-lat="18.97" data-lon="72.83">Mumbai</li>
+    </ul>
+  </section>
+
+  <section id="responsibility" data-scene="sustain" style="--s:9458">
+    <p class="at body tight intro-text fade" style="--x:148;--y:9798;--w:620">Grain is food before it is cargo. We keep ours dry, we burn less fuel getting it there, and we try to leave the land and the water at both ends as we would want to find them.</p>
+    <div class="at num first" style="--x:148;--y:10184;--w:1144"><span class="dia">1</span></div>
+    <h2 class="at h50 hl" style="--x:148;--y:10453;--w:500">Our rules for a clean cargo</h2>
+    <p class="at lead fade" style="--x:148;--y:10692;--w:445">Each shipment is checked by someone who did not buy it, did not load it and is not paid by how fast it leaves.</p>
+    <ul class="at notes body" style="--x:672;--y:10692;--w:620">
+      <li class="fade">Samples are taken from every hold and sealed on the quay, with the buyer and the master both present.</li>
+      <li class="fade">Before we charter a ship we read its inspection record and speak to the last company that used it.</li>
+      <li class="fade">We do not carry grain that has been moved to get round a sanction or an export limit. If the papers do not explain a cargo, we turn it down and say why.</li>
+      <li class="fade">Every supplier tells us who owns the farm, who owns the store and who gets paid.</li>
+      <li class="fade">Crew contracts follow the Maritime Labour Convention, including its hours of rest.</li>
+      <li class="fade">Anyone can report a problem, in their own language, to a person outside the division it concerns. We answer within ten days and write down what we changed.</li>
+    </ul>
+  </section>
+
+  <section id="solutions" data-scene="solutions" style="--s:11732">
+    <div class="at num" style="--x:148;--y:11776;--w:1144"><span class="dia">2</span></div>
+    <h2 class="at h50 hl" style="--x:148;--y:12046;--w:560">Using less to move more</h2>
+    <div class="at fade" style="--x:182;--y:12364;--w:410">
+      <p class="body clamp seven" id="less-text">Ships burn less when they go slower and never wait. We plan each voyage around the berth, not the other way round, and we clean hulls and propellers between seasons so every ship slips through the water as it was built to. Ashore the rule is the same. The less often grain is lifted, the less of it is lost, so we look for one move where there used to be three. Where a berth has rail, we use it before we use the road, and empty trucks go home with feed or seed.</p>
+      <button class="more" type="button" aria-expanded="false" aria-controls="less-text" aria-label="Read the rest"><svg class="ln-icon" aria-hidden="true"><use href="#chev"/></svg></button>
+    </div>
+    <div class="at tabs fade" style="--x:669;--y:12364;--w:640">
+      <div class="tablist" role="tablist" aria-label="Where we use less">
+        <button type="button" role="tab" id="t-sea" aria-controls="p-sea" aria-selected="true">At sea</button>
+        <button type="button" role="tab" id="t-land" aria-controls="p-land" aria-selected="false" tabindex="-1">On land</button>
+        <button type="button" role="tab" id="t-board" aria-controls="p-board" aria-selected="false" tabindex="-1">On board</button>
+      </div>
+      <div class="panels">
+        <div role="tabpanel" id="p-sea" aria-labelledby="t-sea" tabindex="0" class="on">
+          <p class="body">A voyage's fuel is mostly decided before it sails. These are the five things we plan for:</p>
+          <ul class="icons">
+            <li><svg aria-hidden="true"><use href="#i-speed"/></svg>Slower speeds</li>
+            <li><svg aria-hidden="true"><use href="#i-hull"/></svg>Clean hulls</li>
+            <li><svg aria-hidden="true"><use href="#i-plug"/></svg>Shore power</li>
+            <li><svg aria-hidden="true"><use href="#i-route"/></svg>Weather routing</li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Timed arrivals</li>
+          </ul>
+        </div>
+        <div role="tabpanel" id="p-land" aria-labelledby="t-land" tabindex="0">
+          <p class="body">Grain spoils when it sits still and spills when it is moved twice. Our terminals work on:</p>
+          <ul class="icons">
+            <li><svg aria-hidden="true"><use href="#i-silo"/></svg>Dry storage</li>
+            <li><svg aria-hidden="true"><use href="#i-belt"/></svg>Covered belts</li>
+            <li><svg aria-hidden="true"><use href="#i-dust"/></svg>Dust control</li>
+            <li><svg aria-hidden="true"><use href="#i-rail"/></svg>Rail before road</li>
+          </ul>
+        </div>
+        <div role="tabpanel" id="p-board" aria-labelledby="t-board" tabindex="0">
+          <p class="body">A rested crew makes fewer mistakes. On every ship we look after:</p>
+          <ul class="icons">
+            <li><svg aria-hidden="true"><use href="#i-moon"/></svg>Hours of rest</li>
+            <li><svg aria-hidden="true"><use href="#i-call"/></svg>Calls home</li>
+            <li><svg aria-hidden="true"><use href="#i-apple"/></svg>Fresh food</li>
+            <li><svg aria-hidden="true"><use href="#i-anchor"/></svg>Time ashore</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equality" data-scene="equality" style="--s:13433">
+    <div class="at num" style="--x:148;--y:13478;--w:1144"><span class="dia">3</span></div>
+    <h2 class="at h50 hl" style="--x:148;--y:13747;--w:1000">A fair place on&nbsp;board</h2>
+    <p class="at lead fade" style="--x:148;--y:13915;--w:445">We hire for skill and pay by rank, at sea and ashore, whoever you are.</p>
+    <p class="at body fade" style="--x:672;--y:13914;--w:620">Cadets train beside the people they will one day replace. Cabins, kit and shift patterns are set up so that women and men can make a whole career at sea, and every master learns to run a ship where nobody eats alone.</p>
+  </section>
+
+  <section id="community" data-scene="community" style="--s:14283">
+    <div class="at num" style="--x:148;--y:14327;--w:1144"><span class="dia">4</span></div>
+    <h2 class="at h50 hl" style="--x:148;--y:14596;--w:470">Our share in the harbour</h2>
+    <p class="at lead fade" style="--x:672;--y:14836;--w:620">A port is a town first. We put time and money into the three things the towns we work in asked for: sailing schools, safer quays and a fair price for small farms.</p>
+    <div class="at trio" style="--x:138;--y:15244;--w:918" role="group" aria-roledescription="carousel" aria-label="Sailing schools, safer quays and small farms. Drag, or use the arrow keys." tabindex="0">
+      <figure class="on">
+        <img src="img/community-1.webp" width="800" height="398" loading="lazy" draggable="false" alt="A child sailing a small dinghy with a cargo ship behind">
+        <figcaption><h3>Sailing schools</h3><p class="body">Children in our harbour towns learn to sail for nothing, in boats our crews repair over the winter. Most of them never go to sea. All of them learn to read the weather.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="img/community-2.webp" width="800" height="398" loading="lazy" draggable="false" alt="A lifebuoy on a harbour wall">
+        <figcaption><h3>Safer quays</h3><p class="body">We pay for lifebuoys, ladders and swimming lessons in the towns around our berths, and any Brimfell ship will turn round for a call.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="img/community-3.webp" width="800" height="398" loading="lazy" draggable="false" alt="A woman cutting wheat by hand with a harvester behind her">
+        <figcaption><h3>Small farms</h3><p class="body">Farms too small to fill a truck can sell to us together, at the price a large one gets.</p></figcaption>
+      </figure>
+    </div>
+    <div class="at dots" style="--x:304;--y:15546">
+      <button type="button" aria-label="Show sailing schools" aria-pressed="true"></button>
+      <button type="button" aria-label="Show safer quays" aria-pressed="false"></button>
+      <button type="button" aria-label="Show small farms" aria-pressed="false"></button>
+    </div>
+    <p class="sr" id="trio-live" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer id="contact" data-scene="footer" style="--s:16063">
+  <nav class="at links" style="--x:148;--y:16219" aria-label="Footer">
+    <a href="#top">Brimfell Group</a>
+    <a href="#grain">Brimfell Grain</a>
+    <a href="#shipping">Brimfell Shipping</a>
+    <a href="#terminals">Brimfell Terminals</a>
+    <a href="#milling">Fell Milling</a>
+  </nav>
+  <nav class="at links small" style="--x:148;--y:16446" aria-label="More">
+    <button type="button" data-open="news">News</button>
+    <a href="#offices">Offices</a>
+    <a href="#responsibility">Responsibility</a>
+  </nav>
+  <address class="at" style="--x:556;--y:16226">
+    <h2>Bergen,<br>Norway</h2>
+    <p>Brimfell House<br>Quay 3, second floor<br>Bergen, Norway</p>
+    <a href="mailto:norway@brimfell.example">norway@brimfell.example</a>
+  </address>
+  <address class="at" style="--x:851;--y:16226">
+    <h2>Rotterdam,<br>Netherlands</h2>
+    <p>The Grain Hall<br>Pier 12, east side<br>Rotterdam, Netherlands</p>
+    <a href="mailto:netherlands@brimfell.example">netherlands@brimfell.example</a>
+  </address>
+  <address class="at" style="--x:1146;--y:16226">
+    <h2>Mumbai,<br>India</h2>
+    <p>Brimfell House<br>Harbour Road, gate 5<br>Mumbai, India</p>
+    <a href="mailto:india@brimfell.example">india@brimfell.example</a>
+  </address>
+  <div class="at base" style="--x:148;--y:16671;--w:1144">
+    <div class="logo" role="img" aria-label="Brimfell">
+      <svg class="mark" aria-hidden="true"><use href="#mark"/></svg><i class="hair"></i>
+      <span class="wm" aria-hidden="true"><span>B</span><span>R</span><span>I</span><span>M</span><span>F</span><span>E</span><span>L</span><span>L</span></span>
+    </div>
+    <p>Demo site for a made-up company. Layout inspired by mont-fort.com.</p>
+    <p>© 2026 Brimfell</p>
+  </div>
+</footer>
+
+<div class="ring" aria-hidden="true"></div>
+
+<dialog id="menu" class="menu" aria-label="Menu">
+  <div class="tools">
+    <button class="news" type="button" data-open="news"><span>News</span><b>4</b><span class="sr">items</span></button>
+    <button class="burger" type="button" data-close>Close<i></i></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="#top">Brimfell Group</a>
+    <a href="#grain">Brimfell Grain</a>
+    <a href="#shipping">Brimfell Shipping</a>
+    <a href="#terminals">Brimfell Terminals</a>
+    <a href="#milling">Fell Milling</a>
+  </nav>
+  <div class="minor">
+    <a href="#contact">Contact</a>
+    <button type="button" data-open="news">News</button>
+    <a href="#offices">Offices</a>
+    <a href="#responsibility">Responsibility</a>
+  </div>
+</dialog>
+
+<dialog id="s-grain" class="sheet" aria-labelledby="h-grain">
+  <button class="burger" type="button" data-close>Close<i></i></button>
+  <h2 id="h-grain">Brimfell Grain</h2>
+  <p>We buy wheat, barley, maize and oilseeds from growers and co-operatives, grade each load at the gate and pay on the day it passes. Our buyers walk the fields they buy from, so a wet week is in the price before it is in the news.</p>
+</dialog>
+<dialog id="s-shipping" class="sheet" aria-labelledby="h-shipping">
+  <button class="burger" type="button" data-close>Close<i></i></button>
+  <h2 id="h-shipping">Brimfell Shipping</h2>
+  <p>Our ships are dry-bulk carriers, small enough for river ports and large enough to cross an ocean. We also charter, and a chartered ship has to pass the same inspection as our own.</p>
+</dialog>
+<dialog id="s-terminals" class="sheet" aria-labelledby="h-terminals">
+  <button class="burger" type="button" data-close>Close<i></i></button>
+  <h2 id="h-terminals">Brimfell Terminals</h2>
+  <p>We run the berths, belts and silos where grain changes from road or rail to sea. Everything between the quay and the store is covered, so rain can stop the loading but never reaches the cargo.</p>
+</dialog>
+<dialog id="s-milling" class="sheet" aria-labelledby="h-milling">
+  <button class="burger" type="button" data-close>Close<i></i></button>
+  <h2 id="h-milling">Fell Milling</h2>
+  <p>Fell Milling turns part of what we carry into flour and feed, in mills within a day's drive of the bakeries and farms that use it. It is the smallest division, and the one that tells the others what good grain is.</p>
+</dialog>
+<dialog id="news" class="sheet" aria-labelledby="h-news">
+  <button class="burger" type="button" data-close>Close<i></i></button>
+  <h2 id="h-news">News</h2>
+  <article><time datetime="2026-12-09">9 December 2026</time><h3>New covered berth opens in Constanta</h3><p>Trucks and trains now tip under one roof, and the belt is covered all the way to the ship.</p></article>
+  <article><time datetime="2026-11-21">21 November 2026</time><h3>Winter sailings from Gdansk are set</h3><p>Dates are fixed to the berth, so each ship slows down early instead of waiting outside the port.</p></article>
+  <article><time datetime="2026-10-30">30 October 2026</time><h3>Barley buying closes for the season</h3><p>The last loads were graded and paid for at the gate on the same day.</p></article>
+  <article><time datetime="2026-10-12">12 October 2026</time><h3>The Trieste mill starts a night shift</h3><p>Bakeries nearby asked for flour before dawn, so the first bags now leave at four.</p></article>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="js/page.js" defer onerror="document.documentElement.className=''"></script>
+<script type="module" src="js/scene.js" onerror="document.documentElement.classList.add('no-gl');document.documentElement.dataset.sceneReady='1';window.dispatchEvent(new Event('scene-ready'))"></script>
+</body>
+</html>
